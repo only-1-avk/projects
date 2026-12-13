@@ -1,0 +1,129 @@
+{
+ "title": "Finance & Economics Bible: The Wealth Engine",
+ "subtitle": "The order of operations, compounding, investments, insurance and behaviour that actually build wealth.",
+ "cards": [
+  {
+   "id": "order-of-operations",
+   "title": "Financial Order of Operations: Protect → Buffer → Kill Debt → Invest",
+   "tags": [
+    "framework",
+    "priorities",
+    "foundation"
+   ],
+   "body": "<p>Money decisions have an <em>order</em>. Skipping a step is how people lose money in “good” investments. Think of it as building a house: foundation first, decoration last.</p>\n<table><tr><th>Step</th><th>What</th><th>Target</th></tr>\n<tr><td>1. Protect</td><td>Term life insurance (if anyone depends on you) + health insurance (self + family) + basic accident cover</td><td>Cover 10–15× annual income; health ₹10 lakh+ base (metro)</td></tr>\n<tr><td>2. Buffer</td><td>Emergency fund in a savings account / liquid fund / sweep FD</td><td>6 months of <em>essential</em> expenses (9–12 if freelance / single-income)</td></tr>\n<tr><td>3. Kill high-interest debt</td><td>Credit-card dues, personal loans, “buy-now-pay-later”, loans above ~12%</td><td>Zero. Guaranteed “return” of 14–42% beats any investment</td></tr>\n<tr><td>4. Invest</td><td>EPF/NPS match → SIP in index funds → PPF/debt → gold/real estate as extras</td><td>20%+ of income, increased yearly</td></tr></table>\n<h3>Why this order?</h3>\n<ul><li>A hospital bill or job loss without steps 1–2 forces you to sell investments at the worst time or take a 24% loan.</li><li>Paying off a 36% card is a guaranteed 36% return, risk-free. No SIP does that.</li><li>Cheap home loans (8–9%) can wait; you may invest more aggressively than prepaying them.</li></ul>\n<div class=\"example\">Rohan, ₹60,000 take-home, buys a ₹5,000/month SIP while carrying ₹80,000 on a credit card (~40%). Annual interest ≈ ₹32,000 vs expected SIP gain ≈ ₹7,000. Order matters.</div>",
+   "so_what": "Write your 4 steps with status today: Term? Health? ____ months buffer? Any debt above 12%? Pick the first unfinished step and set one action date within 7 days."
+  },
+  {
+   "id": "rule-50-30-20",
+   "title": "The 50/30/20 Rule — and When to Break It (Elizabeth Warren)",
+   "tags": [
+    "budget",
+    "framework",
+    "savings"
+   ],
+   "body": "<p>Split <strong>after-tax income</strong>: <strong>50% needs</strong> (rent, EMIs, groceries, utilities, insurance, transport), <strong>30% wants</strong> (eating out, travel, shopping, subscriptions), <strong>20% savings &amp; debt repayment</strong> beyond minimums.</p>\n<div class=\"example\">Take-home ₹80,000 → ₹40,000 needs / ₹24,000 wants / ₹16,000 savings.</div>\n<h3>When to break it</h3>\n<ul><li><strong>High-cost city, low pay:</strong> needs may be 65%. Then cut wants to 15%, keep savings at 20% — savings is the line to defend, wants is what flexes.</li><li><strong>Early career / no dependents:</strong> go <strong>50/20/30 reversed</strong> — 30–40% savings while expenses are low (the strongest compounding years).</li><li><strong>High-interest debt:</strong> shift wants to 10% and push 40% into debt payoff until clear.</li><li><strong>Windfall / bonus:</strong> pre-commit 50% to goals, 50% to guilt-free fun.</li><li><strong>Near FIRE / big goal:</strong> 50–70% savings rate is possible with a deliberate low-needs lifestyle.</li></ul>\n<h3>Make it automatic: “pay yourself first”</h3><p>Day 1 of salary: auto-transfer to SIP/RD → remainder is yours to spend. Willpower fails; automation does not.</p>\n<div class=\"bites\">Lifestyle creep: every raise quietly turns into new “needs” (bigger flat, car EMI). Commit to saving half of every raise.</div>",
+   "so_what": "Calculate your three buckets using last month’s statement. Set up a standing instruction right now to move the savings amount on salary day to a separate account."
+  },
+  {
+   "id": "rule-72-114-144",
+   "title": "Rule of 72, 114 & 144: Know How Fast Money Doubles, Triples, Quadruples",
+   "tags": [
+    "math",
+    "compounding",
+    "shortcut"
+   ],
+   "body": "<p>Quick mental maths for years to multiply money at an annual rate (r%):</p>\n<div class=\"formula\">Double: 72 ÷ r &nbsp;|&nbsp; Triple: 114 ÷ r &nbsp;|&nbsp; Quadruple (4×): 144 ÷ r</div>\n<table><tr><th>Return</th><th>2× (72)</th><th>3× (114)</th><th>4× (144)</th></tr>\n<tr><td>6% (FD/inflation-like)</td><td>12 yrs</td><td>19 yrs</td><td>24 yrs</td></tr>\n<tr><td>8% (PPF-like)</td><td>9 yrs</td><td>14 yrs</td><td>18 yrs</td></tr>\n<tr><td>12% (long-run equity guess)</td><td>6 yrs</td><td>9.5 yrs</td><td>12 yrs</td></tr>\n<tr><td>15% (optimistic)</td><td>4.8 yrs</td><td>7.6 yrs</td><td>9.6 yrs</td></tr></table>\n<div class=\"example\">₹5 lakh at 12% doubles to ₹10 lakh at ~6 yrs, ₹20 lakh at ~12 yrs, ₹40 lakh at ~18 yrs. Late years add more than the first 12 combined.</div>\n<h3>Use it in reverse for inflation &amp; debt</h3>\n<ul><li>Inflation at 6% → prices <strong>double in 12 years</strong>: ₹50,000 monthly expenses today need ₹1,00,000 then.</li><li>Credit card at 36% → debt doubles in <strong>2 years</strong>.</li><li>FD at 7% pre-tax with 6% inflation → barely 1% real growth.</li></ul>\n<div class=\"bites\">The rule is approximate (best for 6–15%). Returns are never smooth; 12% “average” hides 30% falls.</div>",
+   "so_what": "Compute doubling time for your current savings return and for your most expensive debt. If the debt’s doubling time is shorter than your savings’, redirect cash to the debt today."
+  },
+  {
+   "id": "compounding-vs-simple",
+   "title": "Compounding vs Simple Interest — A Real Example",
+   "tags": [
+    "compounding",
+    "math",
+    "interest"
+   ],
+   "body": "<p><strong>Simple interest</strong> is earned only on the original amount. <strong>Compound interest</strong> is earned on the original <em>plus</em> past interest. Albert Einstein did not say compounding is the 8th wonder — but the maths makes it feel like one.</p>\n<div class=\"formula\">Simple: A = P(1 + r·t) &nbsp;|&nbsp; Compound: A = P(1 + r)<sup>t</sup></div>\n<div class=\"example\">₹1,00,000 at 10% for 30 years.<br><strong>Simple:</strong> 1,00,000 + (10,000 × 30) = ₹4,00,000.<br><strong>Compound:</strong> 1,00,000 × 1.1<sup>30</sup> ≈ <strong>₹17,45,000</strong>.<br>Same rate, same years — 4× more, purely from “interest on interest”.</div>\n<h3>The two-friends story</h3>\n<ul><li><strong>Asha</strong> invests ₹10,000/month from age 25 to 35 (10 years), then stops. Total ₹12 lakh invested.</li><li><strong>Bala</strong> starts at 35 and invests ₹10,000/month until 60 (25 years). Total ₹30 lakh invested.</li><li>At 12% a year, by 60 Asha’s ₹12 lakh grows to roughly ₹3.5–4 crore, Bala’s ₹30 lakh to roughly ₹1.9 crore. The early starter invests <em>less</em> and ends with <em>more</em>.</li></ul>\n<h3>Where it works against you</h3><p>Loans and cards compound too. A ₹1 lakh card balance at 40% unpaid for 3 years becomes ~₹2.7 lakh.</p>\n<div class=\"bites\">Waiting for the “right time” or “more income” to start. Time is the key ingredient, and you can’t buy it back.</div>",
+   "so_what": "Start (or raise) a SIP of at least ₹500 today. Starting small matters more than starting big — then add a calendar reminder to increase it by 10% every April."
+  },
+  {
+   "id": "investment-types",
+   "title": "Investment Types in Layman English — With Real Risks",
+   "tags": [
+    "investing",
+    "asset-classes",
+    "risk"
+   ],
+   "body": "<table><tr><th>Asset</th><th>What it is (plain English)</th><th>Typical long-run return*</th><th>Main risk</th></tr>\n<tr><td><strong>Equity (stocks)</strong></td><td>You own a slice of a company</td><td>10–14% over 10+ yrs</td><td>Can fall 30–50%; needs 7–10+ yrs; single-stock loss can be permanent</td></tr>\n<tr><td><strong>Mutual fund</strong></td><td>A professional pools many people’s money into stocks/bonds</td><td>Depends on type</td><td>Fund manager underperformance; fees (expense ratio)</td></tr>\n<tr><td><strong>SIP</strong></td><td>Not an investment — a <em>method</em>: invest a fixed amount monthly into a fund</td><td>—</td><td>Stopping during crashes ruins the benefit</td></tr>\n<tr><td><strong>Index fund</strong></td><td>Copies a market list (e.g. Nifty 50) at very low cost; no manager guessing</td><td>Market return minus ~0.1–0.3% cost</td><td>You go down with the market</td></tr>\n<tr><td><strong>FD (fixed deposit)</strong></td><td>Lend money to a bank at a fixed rate</td><td>6.5–7.5%, taxed at slab</td><td>After tax &amp; inflation, ~0–1% real; DICGC insures up to ₹5 lakh per bank</td></tr>\n<tr><td><strong>PPF</strong></td><td>Government savings scheme, 15-year lock-in, tax-free interest, ₹1.5 lakh/yr limit</td><td>~7–7.5% (reset quarterly)</td><td>Low liquidity; rate may fall</td></tr>\n<tr><td><strong>NPS</strong></td><td>Retirement account: equity+debt mix; part must buy annuity at 60</td><td>9–12% (mix-dependent)</td><td>Lock-in till 60; annuity rules; extra deduction under 80CCD(1B) only in old regime, employer contribution benefit in both</td></tr>\n<tr><td><strong>Gold</strong></td><td>Hedge, not a growth engine; use Sovereign Gold Bonds (older tranches), gold ETFs/funds</td><td>~8–10% historically in INR, lumpy</td><td>Long flat periods; jewellery has making charges</td></tr>\n<tr><td><strong>Real estate</strong></td><td>Property for living or rent</td><td>Rent 2–3% + appreciation 4–8%</td><td>Illiquid; large single bet; maintenance; legal/title problems</td></tr>\n<tr><td><strong>Crypto</strong></td><td>Digital tokens with no cash-flow</td><td>Not predictable</td><td>Extreme volatility; unregulated; 30% tax on gains + 1% TDS; scams</td></tr></table>\n<p>*Historical, not guaranteed; past returns are not a promise. Verify current rates on official sites.</p>\n<h3>A simple, sane default</h3><p>EPF/PPF as safe base + <strong>low-cost index fund SIPs</strong> as growth engine + gold 5–10%. Keep individual stocks, crypto and “tips” to small play money (≤5%).</p>",
+   "so_what": "Open your portfolio and write the real % in each asset type. If more than 10% sits in things you can’t explain in one sentence, make a plan to move it to an index fund or FD this month."
+  },
+  {
+   "id": "term-vs-ulip",
+   "title": "Term Insurance vs ULIP vs Endowment — Why Term Wins",
+   "tags": [
+    "insurance",
+    "term",
+    "ulip",
+    "protection"
+   ],
+   "body": "<p><strong>Rule: Buy insurance for protection, buy investments for returns. Don’t mix them (“Buy term and invest the rest”).</strong></p>\n<table><tr><th></th><th>Term plan</th><th>ULIP</th><th>Endowment / money-back</th></tr>\n<tr><td>Purpose</td><td>Pure life cover</td><td>Insurance + market investment</td><td>Insurance + low-return savings</td></tr>\n<tr><td>Premium for ₹1 crore (age 30, non-smoker)</td><td>~₹10,000–14,000/yr</td><td>Cover usually 10× premium — a ₹1 crore cover would need ₹10 lakh/yr</td><td>Cover ~10–20× — heavy premium</td></tr>\n<tr><td>Return</td><td>None if you survive</td><td>Market return minus charges (allocation, admin, mortality, fund)</td><td>~4–6% effective</td></tr>\n<tr><td>Transparency</td><td>High</td><td>Medium</td><td>Low</td></tr>\n<tr><td>Lock-in</td><td>—</td><td>5 years</td><td>Until maturity; surrender hurts</td></tr></table>\n<div class=\"example\">Spend ₹1,00,000/yr. <strong>Endowment:</strong> ~₹10–15 lakh cover; ~5% return. <strong>Term + SIP:</strong> ₹12,000 for ₹1 crore cover; ₹88,000 into an index fund at 12% for 20 years ≈ ₹70 lakh+. You get 7–10× more cover <em>and</em> a larger corpus.</div>\n<div class=\"bites\">Agents earn higher commission on ULIPs/endowments, so they pitch those. Ask: “What is the commission and the total charges in year 1?”</div>\n<h3>Note on taxes</h3><p>Maturity proceeds of high-premium policies (above ₹5 lakh/year in a ULIP) can be taxed; term payouts to nominees are generally tax-free under Section 10(10D). Check current rules.</p>",
+   "so_what": "Check every policy you own: is it term or something else? If you have no term cover and anyone depends on you, get 3 quotes today on a policy-comparison portal or from insurer sites (not through a broker’s call)."
+  },
+  {
+   "id": "health-insurance-basics",
+   "title": "Health Insurance Basics (Finance View)",
+   "tags": [
+    "insurance",
+    "health",
+    "protection"
+   ],
+   "body": "<p>A single hospitalisation in a metro can cost ₹3–15 lakh. Health insurance transfers that risk to an insurer for a small yearly premium.</p>\n<h3>Terms to understand</h3>\n<ul><li><strong>Sum insured</strong> — the maximum the insurer pays per year.</li><li><strong>Deductible / co-pay</strong> — your share of the bill. Avoid high co-pay.</li><li><strong>Room-rent cap</strong> — a cap can proportionally reduce the whole claim. Prefer “no cap”.</li><li><strong>Waiting periods</strong> — initial 30 days; pre-existing diseases up to 3 yrs; specific diseases up to 2 yrs (IRDAI reduced the maximum PED waiting to 3 years).</li><li><strong>Cashless network</strong> — treatment at network hospitals without paying upfront.</li><li><strong>Restoration / no-claim bonus</strong> — sum insured refilled / increased annually.</li></ul>\n<h3>How much</h3><p>Metro: ₹10–25 lakh base for family. Add a cheap <strong>super top-up</strong> (e.g. ₹1 crore over a ₹5 lakh deductible) — very cost-efficient.</p>\n<h3>Rules</h3><ol><li>Disclose every medical condition honestly — non-disclosure is the #1 reason claims get rejected.</li><li>Buy young; premiums rise with age and conditions.</li><li>Employer cover is not enough: it ends with the job.</li><li>Check <strong>claim settlement ratio</strong> and <strong>incurred claim ratio</strong> (IRDAI annual report).</li><li>Individual premiums for senior citizens/health cover: check the current GST rate on the official notification.</li></ol>",
+   "so_what": "Read your own health policy’s “wait period”, “room-rent limit” and “exclusions” pages. Write them in a note and email it to yourself and a family member so they know how to use it in an emergency."
+  },
+  {
+   "id": "morgan-housel",
+   "title": "Morgan Housel: The Psychology of Money — Room for Error, Enough, Survival",
+   "tags": [
+    "housel",
+    "behaviour",
+    "mindset"
+   ],
+   "body": "<p>Housel’s core claim: <strong>doing well with money has little to do with how smart you are and a lot to do with how you behave</strong>. Behaviour is hard to teach, even to very smart people.</p>\n<h3>Five ideas that matter</h3>\n<ol><li><strong>Survival beats cleverness.</strong> “The ability to do what you want, when you want, with who you want, for as long as you want” is the highest dividend. You can’t compound if you get wiped out.</li><li><strong>Room for error (margin of safety).</strong> Plan on being wrong: keep cash buffer, avoid leverage, assume your plan has holes. Housel says the best plans are those that work even if you are wrong about the future.</li><li><strong>Enough.</strong> Chasing more with no finish line leads to risk-taking that can destroy what you have. The story of the hedge-fund manager who risked it all for a bit more is the example. Define “enough” in numbers.</li><li><strong>Tails drive everything.</strong> A few big winners and losses create most outcomes — so you must survive the bad ones and stay invested for the rare great ones.</li><li><strong>Wealth is what you don’t see.</strong> A new car is spending; wealth is the car you didn’t buy. Savings is invisible; it gives you options.</li></ol>\n<div class=\"example\">Ronald Read, a gas-station attendant and janitor, died with ~$8 million, built by saving and buying blue-chip stocks for decades. Richard Fuscone, a Harvard-trained Merrill Lynch executive, went bankrupt on leverage. Behaviour beat résumé.</div>\n<div class=\"bites\">Comparing yourself to others’ lifestyles. The lifestyle you see could be on a large loan.</div>",
+   "so_what": "Write one sentence defining “enough” for you: monthly income, home type, retirement corpus. Put it on your phone’s lock screen. Next time you feel tempted by a “once-in-a-lifetime” scheme, read it first."
+  },
+  {
+   "id": "rbi-sebi-inflation",
+   "title": "RBI, SEBI, Inflation & Repo Rate: How They Touch Your Money",
+   "tags": [
+    "rbi",
+    "sebi",
+    "inflation",
+    "macro"
+   ],
+   "body": "<h3>RBI (Reserve Bank of India)</h3><p>India’s central bank. Prints notes, regulates banks, manages the rupee, and sets the <strong>repo rate</strong> through the Monetary Policy Committee (meets about every two months).</p>\n<h3>Repo rate — the “price” of money</h3><p>The rate at which RBI lends to banks. When it falls, banks can lend cheaper: home/car loan rates (linked to an external benchmark such as repo) drop, FD rates fall later. When it rises, loans get costlier and FD rates rise.</p>\n<table><tr><th>Repo ↓</th><th>Repo ↑</th></tr><tr><td>EMIs fall; FDs earn less; growth supported; bond prices rise</td><td>EMIs rise; FDs earn more; inflation cooled; bond prices fall</td></tr></table>\n<h3>Inflation</h3><p>The yearly rise in prices (CPI). RBI’s target: <strong>4% ± 2%</strong>. At 6% inflation, ₹100 buys ₹94 of goods next year. Savings earning less than inflation <em>lose</em> value. “Real return” ≈ your return − inflation.</p>\n<h3>SEBI (Securities and Exchange Board of India)</h3><p>Regulates stock markets, mutual funds, brokers and advisers. Protects you via disclosure rules and complaint systems.</p>\n<ul><li>Only <strong>SEBI-registered Investment Advisers (RIA)</strong> can give paid advice — check on SEBI’s “Intermediaries” search.</li><li>Telegram/WhatsApp “guaranteed returns” tipsters are unregistered and mostly scams.</li><li>Complaints: <strong>SCORES</strong> portal (scores.sebi.gov.in) and the ODR platform.</li></ul>\n<h3>Banks &amp; your deposits</h3><p>DICGC insures up to <strong>₹5 lakh per depositor per bank</strong> (principal + interest combined). Spread large deposits.</p>\n<div class=\"bites\">Locking a long FD just before RBI starts hiking rates; relying on one bank for everything.</div>",
+   "so_what": "Check your home/personal loan’s interest type (repo-linked or MCLR). If repo-linked and rates have fallen since you took it, ask your lender in writing today to confirm your rate has been passed down — or compare transfer options."
+  },
+  {
+   "id": "business-basics",
+   "title": "Business Basics: Revenue vs Profit vs Cash Flow & a Simple P&L",
+   "tags": [
+    "business",
+    "startup",
+    "accounting"
+   ],
+   "body": "<p>Three words people confuse — and that explain why “profitable” companies still die.</p>\n<ul><li><strong>Revenue (top line)</strong> — total sales. “Vanity.”</li><li><strong>Profit (bottom line)</strong> — what is left after all costs. “Sanity.”</li><li><strong>Cash flow</strong> — actual money entering vs leaving your bank account. “Reality.”</li></ul>\n<h3>Basic P&amp;L (Profit &amp; Loss statement)</h3>\n<table><tr><th>Line</th><th>Example (monthly, ₹)</th></tr>\n<tr><td>Revenue</td><td>5,00,000</td></tr><tr><td>– Cost of goods / delivery (COGS)</td><td>2,00,000</td></tr>\n<tr><td><strong>= Gross profit</strong> (60% gross margin)</td><td>3,00,000</td></tr>\n<tr><td>– Operating costs (salary, rent, marketing, tools)</td><td>2,20,000</td></tr>\n<tr><td><strong>= EBITDA / operating profit</strong></td><td>80,000</td></tr>\n<tr><td>– Interest, depreciation, tax</td><td>30,000</td></tr>\n<tr><td><strong>= Net profit</strong></td><td>50,000 (10% net margin)</td></tr></table>\n<h3>Why cash flow can kill a profitable firm</h3>\n<div class=\"example\">You invoice ₹5 lakh with 60-day payment terms, but salaries (₹2 lakh) and rent are due this month. The P&amp;L shows profit; the bank balance is ₹0. Fix: collect advances, shorten payment terms, keep 3 months’ operating costs in reserve.</div>\n<h3>Useful numbers</h3><ul><li><strong>Unit economics</strong> — does each customer earn more than they cost? (Lifetime value &gt; 3× acquisition cost.)</li><li><strong>Break-even</strong> = Fixed costs ÷ (price − variable cost per unit).</li><li>Freelancers: GST threshold, presumptive tax (44ADA) and advance-tax due dates apply.</li></ul>",
+   "so_what": "If you earn from any side work, open a simple 3-column sheet today: Money in / Money out / Date. Fill in last month. Do one line of break-even: fixed monthly costs ÷ profit per sale."
+  },
+  {
+   "id": "debt-and-credit",
+   "title": "Debt, Credit Score & Loans: The Framework for Good vs Bad Debt",
+   "tags": [
+    "debt",
+    "credit-score",
+    "loans"
+   ],
+   "body": "<h3>Good vs bad debt</h3>\n<table><tr><th>Good debt</th><th>Bad debt</th></tr><tr><td>Buys or builds an asset that grows or earns more than the interest (education with strong job outcome, a reasonably priced home, a productive business loan)</td><td>Buys things that lose value or are just consumption (cards revolving, gadget EMIs, wedding loans, loans to “look rich”)</td></tr></table>\n<h3>Credit score (CIBIL / Experian / Equifax / CRIF, 300–900)</h3>\n<ul><li><strong>Payment history</strong> (most important) — never miss a due date; set auto-pay.</li><li><strong>Utilisation</strong> — keep card use below 30% of limit.</li><li><strong>Length of history</strong> — don’t close your oldest card.</li><li><strong>Hard enquiries</strong> — avoid applying to many lenders at once.</li><li>750+ gets the best rates; the gap between 700 and 780 on a ₹50 lakh loan can be lakhs in interest.</li><li>Free annual report from each bureau — check for errors.</li></ul>\n<h3>Debt payoff methods</h3><ul><li><strong>Avalanche</strong> — pay highest-interest first: mathematically best.</li><li><strong>Snowball</strong> — pay smallest balance first: psychologically motivating. Choose the one you will actually follow.</li></ul>\n<div class=\"bites\">Paying only the “minimum due” on a card — the rest compounds at 36–42%. “No-cost EMI” often hides the discount you lost or processing fee.</div>\n<h3>EMI rule of thumb</h3><p>All EMIs together ≤ <strong>35–40% of take-home pay</strong>; ideally ≤ 30%.</p>",
+   "so_what": "Download your free credit report from one bureau today. Check every account is yours and there is no unknown loan. Set auto-pay for the <em>total</em> due on every credit card."
+  }
+ ]
+}

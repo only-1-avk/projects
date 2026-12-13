@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button id="menu" class="icon" aria-label="Toggle menu">Menu</button>
+  <a class="brand" href="#/today">Study Hub</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search topics, tools, links (press /)" autocomplete="off" aria-label="Search">
+    <div id="results" hidden></div>
+  </div>
+  <div class="overall" title="Overall progress"><div class="bar"><span id="overallBar" class="fill"></span></div><span id="overallPct">0%</span></div>
+  <button id="themeBtn" class="icon" aria-label="Switch light or dark theme">Theme</button>
+</header>
+<div class="shell">
+  <nav id="rail" aria-label="Sections"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script src="data/config.js"></script>
+<script src="data/resources.js"></script>
+<script src="data/resources2.js"></script>
+<script src="data/programs.js"></script>
+<script src="data/w1.js"></script><script src="data/w2.js"></script><script src="data/w3.js"></script><script src="data/w4.js"></script>
+<script src="data/w5.js"></script><script src="data/w6.js"></script><script src="data/w7.js"></script><script src="data/w8.js"></script>
+<script src="data/dsa.js"></script>
+<script src="data/design.js"></script>
+<script src="data/tools.js"></script>
+<script src="data/glossary.js"></script>
+<script src="data/standards.js"></script>
+<script src="data/skills.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views.js"></script>
+<script src="js/views2.js"></script>
+<script>HUB.boot();</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Backend // 90</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="topbar">
+      <a class="brand" href="#today"><span class="brand-mark">B</span><span>BACKEND<span class="muted">//90</span></span></a>
+      <nav><a href="#today">Today</a><a href="#roadmap">Roadmap</a><a href="#rituals">Rituals</a></nav>
+      <button class="outline-btn" id="resetProgress" title="Clear saved progress">Reset data</button>
+    </header>
+
+    <main>
+      <section class="hero" id="today">
+        <div>
+          <p class="eyebrow" id="dateLabel">DAY 01 · MON, NOV 16</p>
+          <h1>Build the <em>habit.</em><br />Then the backend.</h1>
+          <p class="lede" id="weekSummary"></p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="jumpToday">Open today <span>↗</span></button>
+            <div class="streak"><b id="streakValue">0</b><span>day streak</span></div>
+          </div>
+        </div>
+        <div class="orbit-card">
+          <div class="ring"><div class="ring-center"><strong id="overallProgress">0%</strong><span>complete</span></div></div>
+          <div class="orbit-meta"><span>90-day mission</span><b id="doneDays">0 / 91 days</b></div>
+          <div class="mini-bar"><i id="miniProgress"></i></div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel daily-panel">
+          <div class="panel-head"><div><p class="section-tag">DAILY MISSION</p><h2 id="dailyTitle">Choose a day</h2></div><button class="date-button" id="datePicker">Change day</button><input id="dateInput" type="date" /></div>
+          <p class="focus-copy" id="dailyFocus"></p>
+          <div class="source-link" id="sourceLink"></div>
+          <div class="tasks" id="taskList"></div>
+          <div class="daily-footer"><button class="complete-btn" id="completeDay">Mark day complete</button><span id="taskCount">0 / 0 missions</span></div>
+        </div>
+
+        <aside class="panel timer-panel">
+          <p class="section-tag">FOCUS MODE</p>
+          <div class="timer" id="timer">25:00</div>
+          <div class="timer-label" id="timerStatus">POMODORO · READY</div>
+          <div class="timer-controls"><button class="timer-main" id="timerToggle">Start</button><button class="timer-reset" id="timerReset">↺</button></div>
+          <div class="preset-row"><button data-minutes="25" class="active">25</button><button data-minutes="45">45</button><button data-minutes="60">60</button></div>
+          <p class="timer-note">Phone away. One tab. Type every line yourself.</p>
+        </aside>
+      </section>
+
+      <section class="schedule-section" id="rituals">
+        <div class="section-heading"><div><p class="section-tag">YOUR OPERATING SYSTEM</p><h2>Time blocks that respect real life.</h2></div><span class="schedule-key">WEEKDAYS</span></div>
+        <div class="schedule-grid" id="scheduleGrid"></div>
+        <div class="weekend-note"><span>✦</span><div><b>Weekend expansion mode</b><p>Keep the same core rhythm, then use the extra open hours for your project build, weekly review, 5 DSA problems, and one system-design practice.</p></div></div>
+      </section>
+
+      <section class="roadmap-section" id="roadmap">
+        <div class="section-heading"><div><p class="section-tag">13-WEEK FLIGHT PLAN</p><h2>Every week ends with proof.</h2></div><span class="schedule-key" id="activeWeekLabel">WEEK 1</span></div>
+        <div class="roadmap-grid" id="roadmapGrid"></div>
+      </section>
+    </main>
+    <footer><span>BACKEND // 90</span><span>Based on your 13-week roadmap · Progress stays in this browser.</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>

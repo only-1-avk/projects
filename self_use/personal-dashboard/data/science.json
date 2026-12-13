@@ -1,0 +1,163 @@
+{
+ "title": "Science & Psychology: The Operating System",
+ "subtitle": "The mental models, biases, physics, maths and biology that quietly run every decision you make.",
+ "cards": [
+  {
+   "id": "first-principles",
+   "title": "First Principles Thinking (Aristotle → Musk)",
+   "tags": [
+    "mental-model",
+    "thinking"
+   ],
+   "body": "<p><strong>The idea:</strong> Instead of copying what everyone does, break a problem down to the facts that are undeniably true, then rebuild a solution from those facts. Most of what we do is <em>reasoning by analogy</em> (“others do it this way”). First principles is <em>reasoning from the ground up</em>.</p>\n<h3>The 3-step method</h3>\n<ol><li><strong>Write down the problem</strong> and your current assumptions.</li><li><strong>Ask “why is this true?” until you hit a physical, mathematical or legal fact</strong> you cannot split further.</li><li><strong>Rebuild</strong> a solution using only those facts.</li></ol>\n<div class=\"example\">Battery packs were “always” ~$600 per kWh. Elon Musk asked what a battery is made of — cobalt, nickel, carbon, aluminium, a steel can. Bought as raw materials on the commodity market, they cost a fraction of the pack price. The rest was habit, not physics. That gap is where the opportunity was.</div>\n<div class=\"example\">Personal version: “I need a ₹1 crore flat to be settled.” Why? Security, stable address, a place to raise kids. Fact: those needs can also be met with a long-term rental plus investing the difference. You may still buy — but now it is a choice, not a script.</div>\n<div class=\"bites\">Beginners “first-principles” things they have no domain knowledge in (e.g. re-inventing medicine). The method needs real facts at the bottom, not guesses.</div>",
+   "so_what": "Pick one recurring expense or habit you do “because everyone does” (phone upgrade, wedding spend, a subscription). Write 5 “why?” answers in a row on paper. Stop at the first answer that is a real fact, then decide to keep, shrink or kill it today."
+  },
+  {
+   "id": "inversion",
+   "title": "Inversion: “Invert, always invert” (Jacobi, Munger)",
+   "tags": [
+    "mental-model",
+    "decision"
+   ],
+   "body": "<p><strong>The idea:</strong> Solve problems backwards. Instead of “how do I succeed?”, ask <em>“what would guarantee failure?”</em> — then avoid exactly that. Charlie Munger credits this habit for much of his edge: “All I want to know is where I’m going to die, so I’ll never go there.”</p>\n<h3>How to use it</h3>\n<ul><li>Goal: a healthy body → Invert: what reliably wrecks a body? Smoking, chronic sleep loss, sitting 10 hrs, ultra-processed diet. Remove those first; that beats any supplement.</li><li>Goal: a good career → Invert: what gets people stuck? Never learning, burning bridges, no savings, one skill, one employer.</li><li>Goal: a happy marriage → Invert: contempt, silence, hidden money, keeping score.</li></ul>\n<div class=\"example\">A pre-mortem: before launching a project, imagine it is 6 months later and it failed badly. Everyone writes why. You will list real risks (unclear owner, no budget, no testing) that optimism hid.</div>\n<div class=\"bites\">You plan only for the success path. Most financial ruin comes from avoidable blow-ups (leverage, scams, no insurance), not from missing a hot stock.</div>",
+   "so_what": "Take your single most important goal this year. Write a “How to guarantee I fail” list of 5 items. Circle the one you are currently doing partly — fix that one this week."
+  },
+  {
+   "id": "second-order",
+   "title": "Second-Order Thinking (Howard Marks)",
+   "tags": [
+    "mental-model",
+    "decision"
+   ],
+   "body": "<p><strong>The idea:</strong> First-order thinking asks “what happens next?” Second-order asks <em>“and then what?”</em> — and keeps asking. Most bad decisions feel great at order one and terrible at order two or three.</p>\n<h3>Examples</h3>\n<ul><li><strong>Credit card EMI:</strong> 1st order — I get the phone today. 2nd — 36–42% a year interest. 3rd — less money for investing, more stress, a lower credit score.</li><li><strong>Skipping sleep to work more:</strong> 1st — +3 hours. 2nd — worse memory and judgment next day. 3rd — more errors, more rework, less total output.</li><li><strong>Saying yes to everything at work:</strong> 1st — people like me. 2nd — I become the dumping ground. 3rd — no time for work that gets promoted.</li></ul>\n<div class=\"example\">Delhi’s “odd-even” car rule: 1st order — fewer cars. 2nd — some families bought a second car with the other number. Always check how people will <em>respond</em> to the rule.</div>\n<div class=\"bites\">Cheap deals, free trials, shortcuts and “limited offers” are engineered so you only see the first order.</div>",
+   "so_what": "Before your next purchase over ₹5,000 or any commitment, write “And then?” three times underneath it. If the third answer is bad, walk away or restructure."
+  },
+  {
+   "id": "pareto",
+   "title": "Pareto Principle — the 80/20 Rule",
+   "tags": [
+    "mental-model",
+    "productivity"
+   ],
+   "body": "<p><strong>The idea:</strong> Economist Vilfredo Pareto noticed ~80% of Italy’s land was owned by ~20% of people. The pattern repeats: roughly <em>80% of results come from 20% of causes</em>. It is not an exact law — it is a reminder that effort and results are wildly unequal.</p>\n<h3>Where it shows up</h3>\n<ul><li>20% of your tasks create most of your career value.</li><li>20% of your expenses (rent, EMIs, food, transport) are ~80% of your spending.</li><li>20% of customers bring most of a business’s revenue — and also most of the headaches.</li><li>A few exercises (squat, push, pull, walk) give most of the fitness benefit.</li></ul>\n<h3>How to use it</h3>\n<ol><li>List everything in an area (tasks, expenses, friends, subjects).</li><li>Mark the top 20% by <em>impact</em>, not by effort.</li><li>Double down on those; delegate, delay or delete the bottom.</li></ol>\n<div class=\"bites\">Doing 100 low-impact tasks feels productive. Busy ≠ effective.</div>",
+   "so_what": "Open your last month’s bank/UPI statement. Sort by amount. Highlight the top 5 spends — those are your “20%”. Ask for each: can I cut 10–20% of this? That beats cancelling ten ₹99 subscriptions."
+  },
+  {
+   "id": "circle-competence",
+   "title": "Circle of Competence (Buffett & Munger)",
+   "tags": [
+    "mental-model",
+    "investing"
+   ],
+   "body": "<p><strong>The idea:</strong> Everyone has areas they truly understand (inside the circle) and a vast area they don’t. Success is less about the size of the circle than about <em>knowing exactly where its edge is</em> and staying inside when money or health is on the line. Buffett: “You don’t have to be an expert on everything. You have to know the boundary.”</p>\n<h3>Test yourself</h3>\n<ul><li>Can I explain this in plain words to a 12-year-old?</li><li>Can I list what would make me wrong?</li><li>Do I know how the other side makes money from me?</li></ul>\n<h3>Three ways to act</h3>\n<ol><li><strong>Stay inside</strong> for big bets.</li><li><strong>Expand slowly</strong> — learn one adjacent thing at a time.</li><li><strong>Outsource honestly</strong> — hire a fee-only adviser, a lawyer, a doctor — and still ask “why?”.</li></ol>\n<div class=\"bites\">A tip from a cousin about a “sure-shot” penny stock or crypto coin. If you cannot explain how it makes money, you are outside your circle — and you are probably the product.</div>",
+   "so_what": "Write three lists on a page: “Things I know well”, “Things I partly know”, “Things I don’t know but have money in / decisions on”. Pick one item from the third list and either learn the basics this week or reduce exposure."
+  },
+  {
+   "id": "razors",
+   "title": "Occam’s Razor & Hanlon’s Razor",
+   "tags": [
+    "mental-model",
+    "relationships"
+   ],
+   "body": "<h3>Occam’s Razor</h3><p>When several explanations fit the facts, the one needing the <em>fewest assumptions</em> is usually right. It is a tie-breaker, not a proof.</p>\n<div class=\"example\">Your Wi-Fi stops. Simple explanation: router needs a restart or the ISP is down. Complicated: neighbours are jamming your signal. Test the simple one first.</div>\n<h3>Hanlon’s Razor</h3><p>“Never attribute to malice that which is adequately explained by carelessness (or stupidity, or being busy).” Most people are not plotting against you — they are distracted by their own lives.</p>\n<div class=\"example\">A colleague didn’t reply to your mail. Malice story: “he is ignoring me.” Simpler: his inbox has 400 unread mails. Send a one-line nudge.</div>\n<div class=\"bites\">Hanlon fails with repeated patterns. One missed deadline = carelessness. The same “mistake” always in their favour = pay attention. Also, don’t use Occam to dismiss real complexity (diseases, markets).</div>",
+   "so_what": "Think of one person you are currently annoyed at. Write the most boring, innocent explanation for what they did. Then act on that version — send a friendly clarifying message instead of a cold one."
+  },
+  {
+   "id": "map-territory",
+   "title": "The Map Is Not the Territory (Alfred Korzybski)",
+   "tags": [
+    "mental-model",
+    "models"
+   ],
+   "body": "<p><strong>The idea:</strong> A model, plan, résumé, spreadsheet, credit score or news headline is a <em>map</em> — a simplified picture. Reality (the territory) is always messier. Problems start when we trust the map more than the ground.</p>\n<h3>Common maps</h3>\n<ul><li><strong>Org chart</strong> vs how work actually gets done.</li><li><strong>Financial projection</strong> (“12% a year”) vs real markets that fall 30% in a year.</li><li><strong>BMI</strong> vs your real health (waist, fitness, blood markers).</li><li><strong>Google Maps ETA</strong> vs the flooded road in front of you.</li></ul>\n<div class=\"example\">Long-Term Capital Management (1998) ran Nobel-winning models. The maps said a loss this size was practically impossible. The territory disagreed and the fund collapsed.</div>\n<div class=\"bites\">Plans made at a desk. If reality contradicts your map, update the map — do not argue with reality.</div>",
+   "so_what": "Pick one plan you are following (budget, study plan, diet). Spend 10 minutes comparing it to what <em>actually</em> happened last month. Change one line of the plan to match reality."
+  },
+  {
+   "id": "system1-system2",
+   "title": "Kahneman: System 1 vs System 2 (Thinking, Fast and Slow)",
+   "tags": [
+    "kahneman",
+    "psychology",
+    "decision"
+   ],
+   "body": "<p>Daniel Kahneman (Nobel, 2002) showed the mind runs two modes:</p>\n<table><tr><th></th><th>System 1 — “Fast”</th><th>System 2 — “Slow”</th></tr>\n<tr><td>Style</td><td>Automatic, instant, emotional, effortless</td><td>Deliberate, logical, effortful, lazy</td></tr>\n<tr><td>Good at</td><td>Recognising faces, driving a known road, gut reads</td><td>Maths, planning, comparing options, resisting temptation</td></tr>\n<tr><td>Fails at</td><td>Statistics, long-term thinking, ignoring emotion</td><td>Being always on — it tires (decision fatigue)</td></tr>\n<tr><td>Example</td><td>2 + 2 = ?</td><td>17 × 24 = ?</td></tr></table>\n<p><strong>Key insight:</strong> System 2 believes it is in charge, but System 1 runs most of your day and feeds System 2 its “facts”. Biases are System 1 shortcuts misfiring in situations it was never built for (money, probability, big life choices).</p>\n<h3>Rules for using both</h3>\n<ul><li>High-stakes + irreversible + emotional → <strong>force System 2</strong>: sleep on it, write it down, use a checklist.</li><li>Low-stakes + repeated → <strong>let System 1 run</strong>, automate it (fixed SIP, fixed workout time).</li><li>Never decide big things when hungry, angry, lonely or tired (HALT).</li></ul>",
+   "so_what": "Make a personal “24-hour rule”: any purchase over ₹10,000 or any life commitment waits a full day. Put it in your phone notes right now so future-you has to obey it."
+  },
+  {
+   "id": "biases-1",
+   "title": "Cognitive Biases I: Anchoring, Availability, Confirmation",
+   "tags": [
+    "bias",
+    "kahneman",
+    "cialdini"
+   ],
+   "body": "<h3>Anchoring</h3><p>The first number you see drags every later judgment toward it, even if it is random.</p>\n<div class=\"bites\">“MRP ₹4,999 → today ₹1,799!” You judge ₹1,799 against the anchor, not against its real value. Salary talks: whoever names the first figure tends to set the range.</div>\n<h3>Availability</h3><p>We judge how likely something is by how easily examples come to mind. Dramatic, recent, vivid events feel common.</p>\n<div class=\"bites\">After a plane crash on the news people fear flying more — while road travel is far riskier per km. After a friend’s stock tip works, you overestimate your skill.</div>\n<h3>Confirmation bias</h3><p>We look for, notice and remember evidence that supports what we already believe, and wave away what doesn’t.</p>\n<div class=\"bites\">You “research” a stock by reading only bullish posts. You search “is X good for health?” and never open the study that says no.</div>\n<h3>Antidotes</h3><ul><li>Anchoring: form your own number <em>before</em> seeing the price; ask “what is it worth on its own?”.</li><li>Availability: ask “what are the base-rate numbers?” (see the Math card).</li><li>Confirmation: deliberately search “why <em>wouldn’t</em> this work?” and give that side 50% of your time.</li></ul>",
+   "so_what": "Think of a belief behind a pending decision. Spend 15 minutes today reading the best argument against it — written by someone smart who disagrees. Note one thing that changed your mind, even slightly."
+  },
+  {
+   "id": "biases-2",
+   "title": "Cognitive Biases II: Sunk Cost, Loss Aversion, Dunning-Kruger, Survivorship",
+   "tags": [
+    "bias",
+    "kahneman",
+    "money"
+   ],
+   "body": "<h3>Sunk cost fallacy</h3><p>Continuing something because of what you’ve already spent (money, time) — which is gone either way. Only the <em>future</em> costs and benefits should count.</p>\n<div class=\"bites\">Finishing a bad movie, staying in a degree or job you hate, holding a losing investment “until it comes back to my buying price”.</div>\n<h3>Loss aversion (Kahneman & Tversky)</h3><p>A loss hurts roughly 2× as much as an equal gain feels good. So we avoid risk when winning and gamble when losing.</p>\n<div class=\"bites\">Selling winners too early, holding losers too long, refusing any equity because “it might fall”, keeping all money in a 6.5% FD that loses to inflation.</div>\n<h3>Dunning-Kruger effect</h3><p>People with little skill in an area often overrate themselves because they lack the skill to see their mistakes; experts often underrate themselves.</p>\n<div class=\"bites\">Three months of YouTube and you are sure you can beat the market, or diagnose a disease.</div>\n<h3>Survivorship bias</h3><p>We study the winners and forget the many who did the same and failed.</p>\n<div class=\"bites\">“Dropouts like Gates/Jobs became billionaires” — you don’t hear about the thousands of dropouts who didn’t. Mutual fund ads show only the funds that survived.</div>",
+   "so_what": "Find one thing you keep doing only because you already invested in it. Ask: “If I had not started yet, would I begin today?” If no, schedule the exit this week."
+  },
+  {
+   "id": "physics-daily",
+   "title": "Physics You Live In: Energy, Entropy, Momentum, Relativity",
+   "tags": [
+    "physics",
+    "systems"
+   ],
+   "body": "<h3>Conservation of energy</h3><p>Energy is never created or destroyed — only converted. <em>There is no free lunch.</em> A “miracle” that gives output without input (guaranteed 3% a month returns, detox teas) breaks the same logic.</p>\n<div class=\"example\">Food → chemical energy → movement + heat. You cannot out-run a diet because the arithmetic is brutal: a 300 kcal samosa ≈ 45–60 min of brisk walking.</div>\n<h3>Entropy (second law of thermodynamics)</h3><p>Left alone, ordered things drift to disorder: rooms get messy, bodies age, machines wear, relationships drift, code rots. Order costs <em>continuous energy</em>.</p>\n<div class=\"example\">Maintenance beats repair: a ₹3,000 yearly bike service avoids a ₹25,000 engine job. A weekly 15-min tidy beats a 6-hour clean-up.</div>\n<h3>Momentum (Newton’s 1st &amp; 2nd laws)</h3><p>Things at rest stay at rest; things in motion stay in motion. Force = mass × acceleration.</p>\n<div class=\"example\">Driving: stopping distance grows with the <em>square</em> of speed — 80 km/h needs about 4× the braking distance of 40 km/h. Habits: starting is the hardest step, which is why “just put on your shoes” works.</div>\n<h3>Relativity basics</h3><p>Nothing travels faster than light (≈3 lakh km/s). Time runs slightly slower in stronger gravity or at high speed. GPS satellites must correct for this; without it your map would drift by ~10 km a day. Practical lesson: <em>measurements depend on the observer</em> — two honest people can see the same event differently.</p>",
+   "so_what": "Do one “entropy audit” today: pick the one thing (laptop backups, medicine cabinet, important documents folder, tyre pressure) that decays if ignored. Put a repeating monthly reminder on your phone to maintain it."
+  },
+  {
+   "id": "math-probability",
+   "title": "Math for Life I: Probability, Expected Value & Compounding",
+   "tags": [
+    "math",
+    "decision",
+    "money"
+   ],
+   "body": "<h3>Probability in plain English</h3><p>The chance something happens, from 0 (never) to 1 (certain). Independent events multiply: two 50% coin flips both land heads = 0.5 × 0.5 = 25%. A series of “small risks” adds up — a 1% chance per year of a catastrophe becomes ~10% over a decade.</p>\n<h3>Expected value (EV)</h3><p>The average outcome if you could repeat a bet many times: <strong>EV = Σ (probability × payoff)</strong>.</p>\n<div class=\"formula\">EV = (chance of win × win amount) − (chance of loss × loss amount)</div>\n<div class=\"example\">A lottery ticket costs ₹100. A 1-in-10,00,000 chance to win ₹50,000,000 → EV = 50 − 100 ≈ −₹50. You “lose” ₹50 each time on average. Insurance has negative EV too — but it protects you from ruin, so it is worth it. Rule: <strong>never take a bet that can wipe you out, however good the EV.</strong></div>\n<h3>Compounding</h3><p>Growth on growth. ₹10,000 at 12% a year → ₹96,463 after 20 years and ₹2,99,600 after 30. Most of the money arrives in the last decade, so <em>time</em> matters more than amount. The same maths works against you on debt at 36–42%.</p>\n<div class=\"bites\">Treating a 30% chance of ruin as “only 30%”. Ruin is not an average; you only get one life.</div>",
+   "so_what": "Compute the EV of one decision you face now (a job switch, a side business, an offer). Put 3 outcomes, rough % and money value on paper. If the worst case is not survivable, redesign it so it is."
+  },
+  {
+   "id": "math-bayes",
+   "title": "Math for Life II: Base Rates & Bayes in Plain English",
+   "tags": [
+    "math",
+    "bias",
+    "health"
+   ],
+   "body": "<h3>Base rate</h3><p>How common something is in the whole population <em>before</em> you look at the specific case. Ignoring it is the most common probability mistake.</p>\n<h3>Bayes’ theorem, in one sentence</h3><p>New evidence should <em>update</em> what you believed before, in proportion to how reliable the evidence is and how common the thing is to begin with.</p>\n<div class=\"example\"><strong>The test paradox.</strong> A disease affects 1 in 1,000 people. A test is 99% accurate (99% of sick test positive; 1% of healthy test positive). You test positive. Chance you are sick?<br>Out of 100,000 people: 100 are sick → 99 test positive. 99,900 healthy → ~999 test positive (false alarms). So of ~1,098 positives, only 99 are truly sick ≈ <strong>9%</strong>, not 99%. A positive result is a reason to <em>re-test</em>, not to panic.</div>\n<h3>Quick method (“natural frequencies”)</h3><ol><li>Imagine 1,000 or 100,000 people.</li><li>Split by base rate.</li><li>Apply the test’s hit rate and false-alarm rate to each group.</li><li>Compare the true positives with all positives.</li></ol>\n<div class=\"bites\">Medical screening, fraud alerts, hiring tests, “this startup has a 90% founder success profile”, a tip claiming 90% accuracy.</div>",
+   "so_what": "Next time you read “X% accurate” or “X% more risk”, ask two questions out loud: “Out of how many people?” and “How common is it to start with?” Practice by redoing the disease example with a base rate of 1 in 100."
+  },
+  {
+   "id": "biology-health",
+   "title": "Biology: Cells, DNA & Evolution — Why They Matter for Your Health Choices",
+   "tags": [
+    "biology",
+    "health",
+    "evolution"
+   ],
+   "body": "<h3>Cells</h3><p>You are ~30–40 trillion cells. Each is a tiny factory using <strong>mitochondria</strong> to turn food + oxygen into ATP (energy). When cells get damaged or stop dividing properly, disease follows (e.g. cancer = cells ignoring stop signals). <em>So what:</em> sleep, movement and food are not “wellness” — they are maintenance instructions for trillions of workers.</p>\n<h3>DNA</h3><p>A 3-billion-letter instruction manual in almost every cell. Genes load the gun (risk); lifestyle often pulls the trigger. Family history of diabetes, heart disease or certain cancers means <em>earlier and more frequent screening</em>, not fate.</p>\n<h3>Evolution by natural selection</h3><p>Traits that helped ancestors survive and reproduce got passed on. We are built for scarcity, movement, social groups and short bursts of danger — not for sugar on tap, chairs and infinite scrolling. <strong>Evolutionary mismatch</strong> explains cravings for sweets, stress from notifications and the epidemic of lifestyle disease.</p>\n<h3>Why it matters for decisions</h3><ul><li>Antibiotics: bacteria evolve resistance. Finishing the prescribed course and not demanding antibiotics for viral colds protects you and others.</li><li>Vaccines train the immune system without the disease.</li><li>“Natural” ≠ safe, “chemical” ≠ harmful. Check evidence, not labels.</li></ul>",
+   "so_what": "Ask one older relative on each side of your family about major illnesses (heart disease, diabetes, cancers, thyroid) and at what age. Save it in a note and share it with your doctor at your next check-up."
+  },
+  {
+   "id": "earth-space",
+   "title": "Earth & Space Context: Gravity, Weather, Climate & The Scale of the Universe",
+   "tags": [
+    "earth",
+    "space",
+    "perspective"
+   ],
+   "body": "<h3>Gravity</h3><p>The attraction between masses. It holds the Atmosphere, oceans and you to Earth, keeps Earth orbiting the Sun, and shapes your body (bones and muscles need load or they weaken — why astronauts lose bone density).</p>\n<h3>Weather vs climate</h3><table><tr><th>Weather</th><th>Climate</th></tr><tr><td>What the atmosphere does today or this week</td><td>The average pattern over 30+ years</td></tr><tr><td>“It rained yesterday”</td><td>“Monsoon rainfall is getting more erratic”</td></tr></table>\n<p>The Indian monsoon is driven by land heating faster than the ocean, pulling moist air inland. Heat waves, floods and uneven rainfall affect food prices, health, insurance and property values.</p>\n<h3>Climate in one paragraph</h3><p>Gases like CO₂ and methane trap heat (greenhouse effect). The planet has warmed about 1.1–1.3 °C since the late 1800s according to major scientific agencies (IPCC, NASA, IMD). Practical: choose homes outside flood plains, check heat/flood risk before buying, and factor cooling costs.</p>\n<h3>Scale of the universe</h3><ul><li>Earth is ~12,700 km across.</li><li>Light from the Sun takes ~8 min 20 s to reach us.</li><li>The Milky Way holds 100–400 billion stars; the observable universe holds ~2 trillion galaxies.</li><li>Known age of the universe: ~13.8 billion years. Humans: ~300,000 years. Modern civilisation: a blink.</li></ul>\n<p><em>Perspective:</em> most worries are tiny against this scale — which is freeing, not depressing.</p>",
+   "so_what": "Tonight, step outside for 5 minutes with no phone and look at the sky. When a worry arises, label it: “scale: next 5 years or 5 days?” Then decide if it deserves tomorrow’s energy."
+  }
+ ]
+}

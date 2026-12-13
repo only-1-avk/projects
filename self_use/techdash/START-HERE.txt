@@ -1,0 +1,53 @@
+TECHDASH - START HERE (plain steps)
+====================================
+
+WHAT THIS IS
+A website on your computer that shows the whole tech world: a tree from stone tools to quantum and AI,
+plus tabs for tools, companies, people, glossary, space and extras. It fills itself from Wikipedia,
+Wikidata and SEC (all free).
+
+ONE-TIME SETUP
+1. Unzip. Right-click the zip -> Extract All. When asked for the folder, choose the folder that already
+   holds your old "techdash" folder (your TechDash-v1.1 folder) and click "Replace" if Windows asks.
+   (Your old downloaded data is kept.)
+2. Open the "techdash" folder and double-click  SETUP.bat
+3. When it asks for a key, paste your Gemini key and press Enter.
+   No key yet? Just press Enter. Everything still works, only the AI polish is skipped.
+   Get a free key at aistudio.google.com/apikey
+
+EVERY DAY (or whenever you want new data)
+1. Double-click  UPDATE.bat
+2. Wait. It collects, fills the tabs and opens the website when done.
+   First run: about 10 to 30 minutes. Later runs: a few minutes.
+   You may close the window any time. Nothing is lost. Run it again to continue.
+
+GROW THE TECH TREE (optional, needs your free key)
+Double-click  EXPAND-TREE.bat
+It asks the free AI for new sub-topics, about 30 calls per run, working from the top of the tree downward.
+Run it again on another day to keep growing. Then double-click UPDATE.bat or just refresh docs\index.html.
+New nodes are labelled ai-draft. Verify before relying on them.
+
+AFTER UNZIPPING A NEW VERSION
+Always double-click UPDATE.bat once. It rebuilds the website data from your saved data (fast).
+
+OPEN THE WEBSITE ANY TIME
+Double-click  docs\index.html
+
+TABS
+Tech Tree, Tools & Hardware, Companies, People, Glossary & Standards, Space, Extras, Supply Chains, My Notes.
+Supply Chains (hand-written by Claude, 5 chains): semiconductors, smartphones, cloud and AI compute, EVs and batteries, space.
+Each shows the steps from raw material to customer, main companies, how each step earns money, and how money flows for retail, bulk and government buyers.
+Select any text on the site to highlight it or add a note (saved in your browser; use Export in My Notes to back up).
+
+LABELS ON ENTRIES
+wikipedia-extract = first lines of the Wikipedia article (not checked by anyone)
+ai-draft          = polished by the free AI from Wikipedia text (verify before relying on it)
+seed-needs-review = my own tree entries, verify the latest items
+Revenue / CEO / owners / ticker = from Wikidata and SEC filings when available. CFO is rarely public data, so it is often empty.
+
+IF SOMETHING GOES WRONG
+- "Python was not found": install Python from python.org and tick "Add to PATH".
+- A step says "Skipped": ignore it, the rest continues. Run UPDATE.bat again later.
+- "daily limit reached": the free AI quota is used up. Run UPDATE.bat again tomorrow.
+- Want to change the key: double-click SETUP.bat again.
+If you are stuck, send the last 15 lines shown in the window to Claude.

@@ -1,0 +1,65 @@
+# Verifies every mode of Get-SysStats.ps1. Run: powershell -NoProfile -ExecutionPolicy Bypass -File devkit\status\Test-SysStats.ps1
+$ErrorActionPreference = 'Stop'
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$script = Join-Path $here 'Get-SysStats.ps1'
+$fail = 0
+
+function Check($name, $ok, $detail) {
+    if ($ok) { Write-Host ("  PASS  {0}" -f $name) -ForegroundColor Green }
+    else { Write-Host ("  FAIL  {0}  -> {1}" -f $name, $detail) -ForegroundColor Red; $script:fail++ }
+}
+
+Write-Host "Get-SysStats verification" -ForegroundColor Cyan
+
+# 1. Parse cleanly
+$errors = $null
+[void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$null, [ref]$errors)
+$msg = if ($errors) { ($errors | ForEach-Object { $_.Message } | Select-Object -First 3) -join '; ' } else { '' }
+Check 'parses without syntax errors' (-not $errors) $msg
+
+# 2. Each mode runs and exits 0
+foreach ($mode in 'Line', 'Panel', 'Json', 'Widget') {
+    $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $script -Mode $mode -NoColor 2>&1 | Out-String
+    Check "mode $mode exits 0" ($LASTEXITCODE -eq 0) "exit=$LASTEXITCODE"
+    Check "mode $mode produced output" ($out.Trim().Length -gt 0) 'empty output'
+}
+
+# 3. Line mode contains the required signals
+$line = (& powershell -NoProfile -ExecutionPolicy Bypass -File $script -Mode Line -NoColor | Out-String)
+foreach ($needle in 'CPU', 'RAM', 'NET', 'SSD') {
+    Check "line mode reports $needle" ($line -match $needle) $line.Trim()
+}
+
+# 4. JSON mode is valid JSON with the documented keys
+$json = & powershell -NoProfile -ExecutionPolicy Bypass -File $script -Mode Json -NoColor | Out-String
+try { $o = $json | ConvertFrom-Json; $okJson = $true } catch { $okJson = $false }
+Check 'json mode is parseable' $okJson $json
+if ($okJson) {
+    foreach ($k in 'cpu_pct', 'ram_pct', 'net_rx_bps', 'net_tx_bps', 'disk_free_gb', 'gpu_pct', 'power_plan', 'battery_pct') {
+        Check "json has key $k" ($null -ne $o.$k) "missing $k"
+    }
+    Check 'cpu_pct in 0..100' ($o.cpu_pct -ge 0 -and $o.cpu_pct -le 100) $o.cpu_pct
+    Check 'ram_pct in 0..100' ($o.ram_pct -ge 0 -and $o.ram_pct -le 100) $o.ram_pct
+    Check 'disk_free_gb > 0' ($o.disk_free_gb -gt 0) $o.disk_free_gb
+}
+
+# 5. Loop mode terminates and emits exactly N blocks
+$loopOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $script -Mode Panel -NoColor -Loop 2 -Interval 1 | Out-String
+$blocks = ([regex]::Matches($loopOut, 'DEV STATUS')).Count
+Check 'loop 2 emits 2 panels' ($blocks -eq 2) "got $blocks"
+
+# 6. Network sampler moves under load (raw-counter differencing, not the broken formatted class)
+$before = (& powershell -NoProfile -ExecutionPolicy Bypass -File $script -Mode Json -NoColor | Out-String | ConvertFrom-Json).net_rx_bps
+$dl = Start-Job { try { Invoke-WebRequest 'https://speed.cloudflare.com/__down?bytes=6000000' -UseBasicParsing -TimeoutSec 30 | Out-Null } catch { } }
+Start-Sleep -Seconds 2
+$under = (& powershell -NoProfile -ExecutionPolicy Bypass -File $script -Mode Json -NoColor | Out-String | ConvertFrom-Json).net_rx_bps
+Wait-Job $dl -Timeout 45 | Out-Null; Remove-Job $dl -Force
+Check 'network rx increases during a download' ($under -gt 100000) "under-load rx=$under (idle baseline $before)"
+
+# 7. Invalid mode is rejected rather than silently accepted
+$global:LASTEXITCODE = 0
+& powershell -NoProfile -ExecutionPolicy Bypass -File $script -Mode Bogus 2>&1 | Out-Null
+Check 'invalid mode rejected' ($LASTEXITCODE -ne 0) "exit=$LASTEXITCODE"
+
+if ($fail -eq 0) { Write-Host "All checks passed." -ForegroundColor Green; exit 0 }
+else { Write-Host "$fail check(s) failed." -ForegroundColor Red; exit 1 }

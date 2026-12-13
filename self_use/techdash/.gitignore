@@ -1,0 +1,5 @@
+API-KEY.txt
+.env
+__pycache__/
+*.pyc
+last_run.txt

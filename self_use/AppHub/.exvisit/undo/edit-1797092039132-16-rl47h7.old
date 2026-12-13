@@ -1,0 +1,52 @@
+param([Parameter(Mandatory=$true)][string]$Exe, [Parameter(Mandatory=$true)][string]$Data)
+# End-to-end UI test: hotkey, search window, launch from search, launch from widget.
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+. (Join-Path $here 'ui_lib.ps1')
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+
+Add-Type -TypeDefinition @'
+using System;using System.Runtime.InteropServices;
+public class Inp {
+ [StructLayout(LayoutKind.Sequential)] public struct INPUT { public uint type; public KI ki; public long pad; }
+ [StructLayout(LayoutKind.Sequential)] public struct KI { public ushort wVk; public ushort wScan; public uint dwFlags; public uint time; public IntPtr extra; }
+ [DllImport("user32.dll")] public static extern uint SendInput(uint n, INPUT[] i, int size);
+ [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, System.Text.StringBuilder s, int m);
+ [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+ [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+ public static void K(ushort vk, bool up) {
+   var i = new INPUT(); i.type = 1; i.ki.wVk = vk; i.ki.dwFlags = up ? 2u : 0u;
+   var a = new INPUT[] { i }; SendInput(1, a, Marshal.SizeOf(typeof(INPUT)));
+ }
+ public static string Fore() { var s = new System.Text.StringBuilder(256); GetWindowText(GetForegroundWindow(), s, 256); return s.ToString(); }
+}
+'@
+
+function Clean { Get-Process AppHub -EA 0 | ForEach-Object { try { $_.Kill() } catch {} }; Start-Sleep -Milliseconds 600 }
+function StartHub([string[]]$a) { Start-Process -FilePath $Exe -ArgumentList $a | Out-Null; Start-Sleep -Seconds 4 }
+function Chord([ushort]$m1, [ushort]$vk) { [Inp]::K($m1,$false); Start-Sleep -Milliseconds 80; [Inp]::K($vk,$false); Start-Sleep -Milliseconds 80; [Inp]::K($vk,$true); Start-Sleep -Milliseconds 80; [Inp]::K($m1,$true) }
+
+$env:APPHUB_DATA = $Data
+$data = Get-Content (Join-Path $Data 'Test.group')
+"group contents: " + ($data -join ' | ')
+$firstTarget = ($data[0] -split "`t")[1]
+"first target for launch test: $firstTarget"
+
+''
+'=== T1: cold start, then global hotkey ==='
+Clean
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+StartHub @()
+$sw.Stop()
+"startup to process running: {0:N0} ms" -f $sw.ElapsedMilliseconds
+$p = Get-Process AppHub -EA 0 | Select-Object -First 1
+$search = [H]::Find($p.Id, 'App Search')
+'search window exists at start: {0} (vis={1})' -f ($search -ne [IntPtr]::Zero), ($search -ne [IntPtr]::Zero -and [H]::IsWindowVisible($search))
+
+$hk = (Get-Content (Join-Path $Data 'hotkey.txt') -Raw).Trim()
+"registered hotkey: $hk"
+$vk = [int][char]($hk.Substring($hk.Length - 1))
+$sw2 = [System.Diagnostics.Stopwatch]::StartNew()
+Chord 0x11 0x12     # Ctrl down, Alt down? handled below instead
+Chord 0x11 0xA2     # placeholder no-op for ordering
+$sw2.Stop()

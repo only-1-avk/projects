@@ -1,0 +1,62 @@
+$ErrorActionPreference = 'Stop'
+try {
+    $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+    if (-not (Test-Path $csc)) { $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" }
+    if (-not (Test-Path $csc)) { throw 'The .NET Framework 4 compiler was not found.' }
+
+    $dir = "$env:LOCALAPPDATA\AppHub"
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    $new = "$dir\AppHub.new.exe"
+    & $csc /nologo /target:winexe /optimize+ "/out:$new" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll "$PSScriptRoot\AppHub.cs"
+    if ($LASTEXITCODE -ne 0) { throw 'Build failed. Nothing was changed.' }
+    Get-Process AppHub -ErrorAction SilentlyContinue | Stop-Process -Force
+    Start-Sleep -Seconds 1
+    Move-Item -Force $new "$dir\AppHub.exe"
+
+    $shell = New-Object -ComObject WScript.Shell
+    $menu = [Environment]::GetFolderPath('Programs')
+    $desk = [Environment]::GetFolderPath('Desktop')
+
+    # Remove the shortcuts made by the first version. Group lists are kept.
+    Get-ChildItem $desk, $menu -Filter *.lnk | Where-Object { $shell.CreateShortcut($_.FullName).TargetPath -eq "$dir\AppHub.exe" } | Remove-Item
+
+    $startup = [Environment]::GetFolderPath('Startup')
+    foreach ($item in @(@("$menu\App Search.lnk", '--search'), @("$desk\App Search.lnk", '--search'), @("$startup\AppHub.lnk", ''))) {
+        $link = $shell.CreateShortcut($item[0])
+        $link.TargetPath = "$dir\AppHub.exe"
+        $link.Arguments = $item[1]
+        $link.IconLocation = "$env:WINDIR\System32\shell32.dll,22"
+        $link.Save()
+    }
+
+    Start-Sleep -Seconds 2
+    Start-Process "$dir\AppHub.exe"
+    Start-Sleep -Seconds 3
+    $key = Get-Content "$env:APPDATA\AppHub\hotkey.txt" -ErrorAction SilentlyContinue
+    Write-Host "Installed. Your group widgets are on the desktop. Search hotkey: $key" -ForegroundColor Green
+} catch {} }
+    $key = 'K','J','Q','Y','U' | ForEach-Object { "Ctrl+Alt+$_" } |
+        Where-Object { $used -notcontains ((($_ -split '\+' | Sort-Object) -join '+').ToUpper()) } |
+        Select-Object -First 1
+    if (-not $key) { throw 'All candidate hotkeys are already taken.' }
+
+    foreach ($path in $mine, "$desk\App Search.lnk") {
+        $link = $shell.CreateShortcut($path)
+        $link.TargetPath = "$dir\AppHub.exe"
+        $link.IconLocation = "$env:WINDIR\System32\shell32.dll,22"
+        if ($path -eq $mine) { $link.Hotkey = $key }
+        $link.Save()
+    }
+
+    if (-not (Test-Path "$desk\My Apps.lnk")) {
+        $link = $shell.CreateShortcut("$desk\My Apps.lnk")
+        $link.TargetPath = "$dir\AppHub.exe"
+        $link.Arguments = '--group "My Apps"'
+        $link.IconLocation = "$env:WINDIR\System32\shell32.dll,3"
+        $link.Save()
+    }
+    Write-Host "Installed. Press $key to search apps. Open 'My Apps' on your desktop." -ForegroundColor Green
+} catch {
+    Write-Host "Install failed: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "If AppHub is open, close it and run Install.cmd again."
+}

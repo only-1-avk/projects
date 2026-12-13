@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Life Bible</title>
+  <meta name="description" content="A zero-build personal dashboard: science, law, finance, necessities, body and elite mindset.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <script>
+    // Apply saved theme before paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem('plb:theme');
+        if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div class="brand-text">
+          <strong>Life Bible</strong>
+          <small>Your personal operating manual</small>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg>
+        <input id="searchInput" type="search" placeholder="Search this module…  ( press / )" autocomplete="off" aria-label="Search cards in the current module">
+        <kbd class="kbd-hint">/</kbd>
+      </div>
+
+      <div class="header-actions">
+        <button id="highlightsBtn" class="icon-btn" type="button" title="My highlights" aria-label="Open my highlights">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 11l-6 6v3h3l6-6M22 5.5l-3.5-3.5-9.5 9.5 3.5 3.5z"/></svg>
+          <span id="hlCount" class="badge">0</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle dark / light" aria-label="Toggle dark or light mode">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="module-nav" id="moduleNav" aria-label="Modules">
+      <button type="button" class="nav-btn" data-module="science"><span class="nav-emoji">🧠</span><span>Science</span></button>
+      <button type="button" class="nav-btn" data-module="government"><span class="nav-emoji">⚖️</span><span>Law &amp; Gov</span></button>
+      <button type="button" class="nav-btn" data-module="finance"><span class="nav-emoji">💰</span><span>Finance</span></button>
+      <button type="button" class="nav-btn" data-module="necessities"><span class="nav-emoji">🏠</span><span>Necessities</span></button>
+      <button type="button" class="nav-btn" data-module="body"><span class="nav-emoji">🫀</span><span>Body &amp; Mind</span></button>
+      <button type="button" class="nav-btn" data-module="elite"><span class="nav-emoji">🏔️</span><span>Elite Mindset</span></button>
+    </nav>
+  </header>
+
+  <main class="container" id="main">
+    <section class="module-hero" id="moduleHero" aria-live="polite">
+      <h1 id="moduleTitle">Loading…</h1>
+      <p id="moduleSubtitle"></p>
+      <div class="hero-meta">
+        <span id="cardCount" class="pill"></span>
+        <span class="pill pill-hint">Select any text in a card to highlight it</span>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="cards" class="cards"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Disclaimer:</strong> This dashboard is for education and personal organisation only. It is not legal, tax, financial, investment, insurance or medical advice. Laws, rates and rules change — always verify on the official source and consult a qualified professional (CA, lawyer, SEBI-registered adviser, doctor) before acting.</p>
+    <p class="muted">Your highlights and theme are stored only in this browser (localStorage). Nothing is sent anywhere.</p>
+  </footer>
+
+  <!-- Highlight toolbar (positioned by js/highlight.js) -->
+  <div id="hlToolbar" class="hl-toolbar" hidden>
+    <button type="button" class="hl-dot hl-yellow" data-color="yellow" title="Highlight yellow" aria-label="Highlight yellow"></button>
+    <button type="button" class="hl-dot hl-green" data-color="green" title="Highlight green" aria-label="Highlight green"></button>
+    <button type="button" class="hl-dot hl-pink" data-color="pink" title="Highlight pink" aria-label="Highlight pink"></button>
+    <button type="button" class="hl-erase" data-action="erase" title="Remove highlight" aria-label="Remove highlight" hidden>✕</button>
+  </div>
+
+  <!-- Highlights drawer -->
+  <aside id="hlDrawer" class="drawer" hidden aria-label="My highlights">
+    <div class="drawer-head">
+      <h2>My highlights</h2>
+      <div>
+        <button type="button" id="hlClearAll" class="btn-ghost">Clear all</button>
+        <button type="button" id="hlClose" class="icon-btn" aria-label="Close highlights">✕</button>
+      </div>
+    </div>
+    <div class="drawer-tabs">
+      <button type="button" class="drawer-tab active" data-tab="highlights">Highlights</button>
+      <button type="button" class="drawer-tab" data-tab="bookmarks">Bookmarks</button>
+      <span id="hlTabBadge" class="tab-badge">0</span>
+      <span id="bmTabBadge" class="tab-badge">0</span>
+    </div>
+    <div id="hlList" class="drawer-body tab-panel active" data-tab="highlights"></div>
+    <div id="bmList" class="drawer-body tab-panel" data-tab="bookmarks" hidden></div>
+  </aside>
+  <div id="drawerScrim" class="scrim" hidden></div>
+
+  <script src="js/highlight.js"></script>
+  <script src="js/bookmarks.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Service Worker registration (PWA) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').then(function (reg) {
+          console.log('PLB: Service Worker registered', reg.scope);
+        }).catch(function (err) {
+          console.log('PLB: Service Worker registration failed', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

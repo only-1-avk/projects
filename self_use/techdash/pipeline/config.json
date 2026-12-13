@@ -1,0 +1,177 @@
+{
+  "user_agent": "TechDash/1.0 (personal learning project; contact: you@example.com)",
+  "gemini_model_default": "gemini-flash-latest",
+  "MAX_CALLS_PER_RUN": 100,
+  "SECONDS_BETWEEN_CALLS": 6,
+  "MAX_ITEMS_PER_PAGE": 400,
+  "schemas": {
+    "tools": [
+      "name",
+      "kind",
+      "category",
+      "summary",
+      "specs",
+      "made_of",
+      "uses",
+      "example"
+    ],
+    "companies": [
+      "name",
+      "sector",
+      "founded",
+      "hq",
+      "ceo",
+      "cfo",
+      "owners",
+      "how_it_makes_money",
+      "supply_chain",
+      "ticker"
+    ],
+    "people": [
+      "name",
+      "years",
+      "field",
+      "known_for",
+      "how_made_money"
+    ],
+    "glossary": [
+      "term",
+      "type",
+      "definition"
+    ],
+    "space": [
+      "name",
+      "kind",
+      "year",
+      "summary"
+    ],
+    "extras": [
+      "name",
+      "type",
+      "year",
+      "summary"
+    ]
+  },
+  "field_hints": {
+    "tools": "kind must be one of hardware, software, language, method, architecture. specs: key technical specs if stated in the text.",
+    "companies": "Only fill ceo, cfo, owners, ticker if stated in the text; otherwise null.",
+    "people": "how_made_money: only if stated in the text; for prehistoric people write 'no money economy'.",
+    "glossary": "type must be one of term, standard, law, sop, method.",
+    "space": "kind must be one of mission, spacecraft, company, agency.",
+    "extras": "type must be one of award, event, failure, funding, compare, news."
+  },
+  "sources": {
+    "tools": {
+      "pages": [
+        "List of emerging technologies",
+        "Outline of technology",
+        "List of programming languages",
+        "List of algorithms",
+        "List of data structures",
+        "Outline of software engineering",
+        "Electronic component",
+        "Outline of computer engineering",
+        "Outline of artificial intelligence",
+        "Outline of robotics",
+        "Outline of nanotechnology",
+        "Outline of biotechnology",
+        "Outline of electrical engineering",
+        "List of computer hardware",
+        "Outline of electronics",
+        "Outline of space science",
+        "List of file formats",
+        "List of network protocols (OSI model)",
+        "List of operating systems",
+        "List of database management systems",
+        "List of software development philosophies"
+      ],
+      "categories": []
+    },
+    "companies": {
+      "pages": [
+        "List of largest technology companies by revenue",
+        "List of semiconductor fabrication plants",
+        "List of semiconductor companies",
+        "List of aerospace companies",
+        "List of unicorn startup companies",
+        "List of largest Internet companies",
+        "List of public corporations by market capitalization",
+        "List of Indian IT companies",
+        "List of private spaceflight companies",
+        "List of biotechnology companies",
+        "List of cryptocurrency exchanges",
+        "List of electronics companies"
+      ],
+      "categories": []
+    },
+    "people": {
+      "pages": [
+        "List of inventors",
+        "List of computer scientists",
+        "List of Internet pioneers",
+        "List of astronauts by name",
+        "List of pioneers in computer science",
+        "List of programmers",
+        "List of Internet entrepreneurs",
+        "List of computer science pioneers",
+        "List of physicists",
+        "List of rocket scientists",
+        "List of Turing Award laureates",
+        "List of Nobel laureates in Physics",
+        "List of biotechnologists"
+      ],
+      "categories": []
+    },
+    "glossary": {
+      "pages": [
+        "Glossary of computer science",
+        "Glossary of artificial intelligence",
+        "Glossary of electrical and electronics engineering",
+        "Glossary of engineering: A-L",
+        "List of ISO standards",
+        "List of IEEE standards",
+        "List of RFCs",
+        "Glossary of computer hardware terms",
+        "Glossary of cryptographic terms",
+        "Glossary of aerospace engineering terms",
+        "Glossary of nanotechnology",
+        "Glossary of blockchain terms",
+        "List of computing and IT abbreviations"
+      ],
+      "categories": []
+    },
+    "space": {
+      "pages": [
+        "List of space telescopes",
+        "List of orbital launch systems",
+        "List of government space agencies",
+        "List of missions to the Moon",
+        "List of missions to Mars",
+        "List of crewed spacecraft",
+        "List of space probes",
+        "List of space stations",
+        "List of Space Shuttle missions",
+        "List of crewed Mars mission proposals",
+        "List of artificial satellites"
+      ],
+      "categories": []
+    },
+    "extras": {
+      "pages": [
+        "Turing Award",
+        "List of software bugs",
+        "List of failed and overbudget custom software projects",
+        "List of technology conferences",
+        "Timeline of computing",
+        "Timeline of artificial intelligence",
+        "List of tech companies that had IPOs",
+        "List of largest mergers and acquisitions",
+        "List of computer-related awards"
+      ],
+      "categories": []
+    }
+  },
+  "BATCH_SIZE": 10,
+  "TREE_CALLS_PER_RUN": 30,
+  "TREE_MAX_DEPTH": 3
+}

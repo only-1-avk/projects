@@ -1,0 +1,48 @@
+param([string]$Out = 'C:\STACK\dev\projects\self_use\AppHub\_evidence')
+. "$env:APPHUB_SCRATCH\ui_lib.ps1"
+Add-Type -AssemblyName System.Drawing
+
+$p = Get-Process AppHub -EA 0 | Select-Object -First 1
+if (-not $p) { 'AppHub not running'; exit 1 }
+$w = [H]::Find($p.Id, 'Test')
+
+$s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+'monitor: {0}x{1} at {2},{3}' -f $s.Width, $s.Height, $s.X, $s.Y
+'widget before: vis={0} iconic={1}' -f [H]::IsWindowVisible($w), [H]::IsIconic($w)
+
+function Snap([string]$name) {
+    $b = New-Object System.Drawing.Bitmap $s.Width, $s.Height
+    $g = [System.Drawing.Graphics]::FromImage($b)
+    $g.CopyFromScreen($s.X, $s.Y, 0, 0, $b.Size)
+    $path = Join-Path $Out $name
+    $b.Save($path)
+    $g.Dispose(); $b.Dispose()
+    return ('{0} ({1}x{2})' -f $path, $b.Width, $b.Height)
+}
+
+Snap 'b1_before_wind.png'
+
+# Win+D exactly as a user would: the taskbar button (WM_COMMAND 419 = MinimizeAll).
+Add-Type -TypeDefinition @'
+using System;using System.Runtime.InteropServices;
+public class TB {
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string c,string t);
+ [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
+}
+'@
+$tray = [TB]::FindWindow('Shell_TrayWnd', $null)
+[TB]::SendMessage($tray, 0x0111, [IntPtr]419, [IntPtr]0) | Out-Null
+Start-Sleep -Milliseconds 1500
+'widget after Win+D: vis={0} iconic={1}' -f [H]::IsWindowVisible($w), [H]::IsIconic($w)
+Snap 'b2_after_wind.png'
+
+# Where is the widget actually painted? sample the screen at its rect corners.
+$r = New-Object H+RECT
+[H]::GetWindowRect($w, [ref]$r) | Out-Null
+'widget rect: {0},{1} - {2},{3}' -f $r.L, $r.T, $r.R, $r.B
+$bb = New-Object System.Drawing.Bitmap $s.Width, $s.Height
+$gg = [System.Drawing.Graphics]::FromImage($bb)
+$gg.CopyFromScreen($s.X, $s.Y, 0, 0, $bb.Size)
+$c = $bb.GetPixel([Math]::Max(0,$r.L + 5), [Math]::Max(0,$r.T + 5))
+'pixel at widget top-left: R={0} G={1} B={2}' -f $c.R, $c.G, $c.B
+$gg.Dispose(); $bb.Dispose()

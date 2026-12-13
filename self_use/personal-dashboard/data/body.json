@@ -1,0 +1,142 @@
+{
+ "title": "Body & Mind: The Vessel",
+ "subtitle": "How your body systems work and fail, how to sleep and focus better, and where to get help — educational, never a substitute for a doctor.",
+ "cards": [
+  {
+   "id": "medical-disclaimer",
+   "title": "IMPORTANT — Medical Disclaimer (Read First)",
+   "tags": [
+    "disclaimer",
+    "safety",
+    "read-first"
+   ],
+   "body": "<div class=\"disclaimer\"><p><strong>This module is educational only. It is NOT medical advice, diagnosis or treatment.</strong></p>\n<ul><li>Nothing here replaces a qualified doctor, psychologist or emergency service.</li><li>Do not start, stop or change any medicine, supplement, diet or exercise programme based on this page — especially if you are pregnant, a child, elderly, or have a medical condition.</li><li>Symptom information is general; the same symptom can have many causes, including serious ones.</li><li><strong>In an emergency</strong> — chest pain, trouble breathing, stroke signs (face droop, arm weakness, slurred speech), severe bleeding, loss of consciousness, thoughts of harming yourself — <strong>call 112 (India emergency) or 108 (ambulance) immediately.</strong></li><li>Mental-health support in India: <strong>Tele-MANAS 14416 / 1-800-891-4416</strong> (free, 24×7, government), <strong>KIRAN 1800-599-0019</strong>.</li></ul>\n<p>Evidence in this module is distilled from widely accepted guidance (WHO, ICMR, NIH, major reviews). Science updates — confirm with your doctor.</p></div>",
+   "so_what": "Save 112, 108 and 14416 in your phone favourites right now, and tell your family where your medical documents and medicine list are."
+  },
+  {
+   "id": "cardiovascular",
+   "title": "Cardiovascular System: Heart & Blood Vessels — What It Does and How It Fails",
+   "tags": [
+    "body-systems",
+    "heart",
+    "bp"
+   ],
+   "body": "<h3>What it does</h3><p>The heart is a ~300 g muscle pump (~100,000 beats/day) that sends oxygen-rich blood through ~100,000 km of vessels and returns it for re-oxygenation. Arteries carry blood out under pressure; veins return it; capillaries exchange oxygen and nutrients.</p>\n<h3>How it fails</h3>\n<ul><li><strong>Atherosclerosis</strong> — fatty plaque builds inside artery walls (cholesterol, inflammation, high BP, smoking, high sugar). When a plaque ruptures a clot forms → <strong>heart attack</strong> (heart muscle starved) or <strong>stroke</strong> (brain blood flow blocked).</li><li><strong>Hypertension (high blood pressure)</strong> — silent damage to vessels, kidneys, heart, eyes. Typically ≥ 130/80 mmHg is considered elevated and ≥ 140/90 is hypertension (guidelines vary).</li><li><strong>Heart failure, arrhythmias</strong> — weak pump or electrical rhythm problems.</li></ul>\n<h3>Why it matters for Indians</h3><p>South Asians develop heart disease about a decade earlier on average, with a higher risk at lower BMI and waist sizes. Knowing your numbers matters more than guessing.</p>\n<h3>Numbers to know (ask your doctor for your targets)</h3>\n<table><tr><th>Marker</th><th>Generally healthy range</th></tr><tr><td>Blood pressure</td><td>&lt; 120/80 (optimal), &lt; 130/80 acceptable</td></tr><tr><td>Resting heart rate</td><td>60–100 bpm (athletes lower)</td></tr><tr><td>LDL cholesterol</td><td>Often &lt; 100 mg/dL; lower for high risk</td></tr><tr><td>Fasting glucose / HbA1c</td><td>&lt; 100 mg/dL / &lt; 5.7%</td></tr><tr><td>Waist (South Asians)</td><td>&lt; 90 cm men, &lt; 80 cm women</td></tr></table>\n<h3>Evidence-backed protection</h3><ul><li>150+ min/week moderate exercise (brisk walking).</li><li>No tobacco; limit alcohol.</li><li>Cut ultra-processed foods and excess salt (&lt;5 g/day by WHO).</li><li>Sleep 7–9 hours; manage stress.</li><li>Screen BP and lipids from age 30–35 (earlier with family history).</li></ul>",
+   "so_what": "Measure your blood pressure today at a pharmacy or with a validated home cuff. Write the number and date in a note and set a reminder to repeat it every 6 months."
+  },
+  {
+   "id": "respiratory",
+   "title": "Respiratory System: Lungs & Breathing",
+   "tags": [
+    "body-systems",
+    "lungs",
+    "breathing"
+   ],
+   "body": "<h3>What it does</h3><p>You breathe ~20,000 times a day. The diaphragm pulls air in; ~480 million tiny air sacs (<strong>alveoli</strong>) pass oxygen into blood and take CO₂ out. Total surface area is roughly the size of a tennis court.</p>\n<h3>How it fails</h3>\n<ul><li><strong>Asthma</strong> — airways inflame and tighten; wheeze, cough, breathlessness. Triggers: dust, pollution, pollen, cold air, infections.</li><li><strong>COPD</strong> — long-term lung damage mainly from smoking and biomass/chulha smoke; progressive breathlessness.</li><li><strong>Pneumonia / TB</strong> — infections; TB is still a major disease in India — a cough lasting &gt; 2 weeks needs testing (free under the National TB Elimination Programme).</li><li><strong>Air-pollution damage</strong> — fine particles (PM2.5) reach deep into the lungs and bloodstream, raising heart and lung disease risk.</li></ul>\n<h3>Evidence-backed habits</h3>\n<ul><li>Don’t smoke or vape; avoid second-hand smoke.</li><li>On high-AQI days, limit outdoor exercise; use a well-fitted N95/FFP2 mask outdoors; use HEPA air purifiers in the bedroom.</li><li>Use proper ventilation when cooking; avoid burning waste.</li><li>Vaccines: flu yearly, pneumococcal for high risk, as advised by a doctor.</li><li>Breathing training (diaphragmatic/slow breathing at ~6 breaths per minute) can reduce stress and calm the nervous system.</li></ul>\n<div class=\"bites\">Warning signs: breathlessness at rest, blue lips, coughing blood, chest pain, wheeze that doesn’t respond to your inhaler — seek urgent care.</div>",
+   "so_what": "Check the AQI app tonight. Set a rule: AQI above 150 → indoor workout and mask outside. If you cough for more than 2 weeks, book a doctor visit this week."
+  },
+  {
+   "id": "digestive",
+   "title": "Digestive System & Gut: Food In, Energy (and Immunity) Out",
+   "tags": [
+    "body-systems",
+    "gut",
+    "nutrition"
+   ],
+   "body": "<h3>What it does</h3><p>Mouth → oesophagus → stomach (acid breaks food) → small intestine (absorbs ~90% of nutrients) → large intestine (water, gut bacteria) → exit. The liver and pancreas supply bile and enzymes. About <strong>70% of immune cells live around the gut</strong>, and trillions of microbes (microbiome) help digest fibre and train immunity.</p>\n<h3>How it fails</h3>\n<ul><li><strong>Acid reflux/GERD</strong> — burning chest and sour taste.</li><li><strong>Gastroenteritis</strong> — contaminated food/water; main danger is dehydration (use ORS).</li><li><strong>Fatty liver (NAFLD)</strong> — very common in Indians; linked to belly fat, sugar and inactivity; often silent until advanced.</li><li><strong>Diabetes</strong> — body can’t manage blood sugar (insulin resistance).</li><li><strong>Constipation / IBS</strong> — low fibre, low water, stress.</li></ul>\n<h3>Evidence-backed eating framework</h3>\n<ul><li><strong>Mostly whole foods:</strong> vegetables, fruit, dal/pulses, whole grains, nuts, curd; adequate protein (≈0.8–1.2 g/kg/day; more if strength training).</li><li><strong>Fibre</strong> 25–30 g/day feeds good gut bacteria.</li><li><strong>Limit</strong> sugary drinks, ultra-processed snacks, deep-fried foods, excess refined flour and salt.</li><li><strong>Plate method:</strong> ½ vegetables, ¼ protein, ¼ whole grains; Indian thali often has too much rice/roti and too little protein and vegetables.</li><li>Eat slowly; avoid heavy meals 2–3 hours before bed.</li></ul>\n<div class=\"bites\">Warning signs: blood in stool, black stools, unexplained weight loss, trouble swallowing, persistent vomiting, yellow eyes — see a doctor promptly.</div>",
+   "so_what": "For one day, use the plate method at your biggest meal: half the plate vegetables, a palm-sized protein (dal, egg, paneer, chicken), the rest whole grains. Note how you feel 2 hours later."
+  },
+  {
+   "id": "nervous-system",
+   "title": "Nervous System: Brain, Spinal Cord & Nerves",
+   "tags": [
+    "body-systems",
+    "brain",
+    "nerves"
+   ],
+   "body": "<h3>What it does</h3><p>The brain (~86 billion neurons) and spinal cord are the control centre; nerves are the wires. It runs thinking, movement, senses and automatic functions (breathing, heartbeat). The <strong>autonomic</strong> branch has a “gas pedal” (sympathetic: fight/flight) and a “brake” (parasympathetic: rest/digest).</p>\n<h3>How it fails</h3>\n<ul><li><strong>Stroke</strong> — blocked or burst brain blood vessel. Use <strong>FAST</strong>: Face drooping, Arm weakness, Speech difficulty, Time to call 108. Each minute destroys ~2 million neurons.</li><li><strong>Migraines, epilepsy, Parkinson’s, dementia</strong> — different mechanisms; early diagnosis helps.</li><li><strong>Neuropathy</strong> — nerve damage (often from diabetes or B12 deficiency): tingling, numbness.</li><li><strong>Chronic stress</strong> — keeps the sympathetic “gas pedal” on: poor sleep, high BP, anxiety.</li></ul>\n<h3>What reliably helps the brain</h3>\n<ul><li>Regular aerobic exercise (increases BDNF, supports memory).</li><li>Sleep (clears metabolic waste during deep sleep).</li><li>Protect from head injury: helmets, seat belts.</li><li>Control BP, sugar, cholesterol — “what is good for the heart is good for the brain”.</li><li>Keep learning and social ties (cognitive reserve).</li><li>Get B12 checked if vegetarian or tingling.</li></ul>\n<h3>Quick tool — activating the “brake”</h3><p>Slow exhale breathing: inhale 4 sec, exhale 6–8 sec for 2–5 minutes. It increases vagal tone and lowers heart rate within minutes.</p>",
+   "so_what": "Learn FAST (stroke signs) and teach it to one family member today. Then do 5 slow breaths (inhale 4s, exhale 7s) before your next stressful task."
+  },
+  {
+   "id": "immune-system",
+   "title": "Immune System: Your Defence Force",
+   "tags": [
+    "body-systems",
+    "immunity",
+    "vaccines"
+   ],
+   "body": "<h3>What it does</h3><p><strong>Innate immunity</strong> (skin, stomach acid, white blood cells like neutrophils) responds fast and generically. <strong>Adaptive immunity</strong> (T cells and B cells that make antibodies) learns specific invaders and remembers them — the basis of vaccines.</p>\n<h3>How it fails</h3>\n<ul><li><strong>Too weak</strong> — frequent severe infections: malnutrition, certain medicines, HIV, cancers, uncontrolled diabetes, chronic stress, poor sleep.</li><li><strong>Too strong / misdirected</strong> — allergies (harmless things attacked), <strong>autoimmune disease</strong> (own tissue attacked: type-1 diabetes, rheumatoid arthritis, thyroiditis).</li><li><strong>Overreaction</strong> — severe inflammation.</li></ul>\n<h3>“Boosting immunity” — myth vs reality</h3>\n<ul><li>You can’t “boost” immunity with a single juice or supplement; it’s a balanced system.</li><li><strong>What actually supports it:</strong> vaccination, 7–9 h sleep, regular moderate exercise, adequate protein and micronutrients, not smoking, moderate alcohol (or none), stress management, hand-washing, clean water.</li><li>Vitamin D deficiency is common in India; test before supplementing and follow the dose your doctor advises.</li></ul>\n<h3>Vaccines (talk to your doctor / refer to the national schedule)</h3><p>Childhood series (UIP), yearly flu, tetanus booster every 10 years, hepatitis B, HPV (recommended for girls/women in many guidelines), and others as advised for your age and risk. Keep a vaccination record.</p>",
+   "so_what": "Check your vaccination record: is your tetanus booster (every 10 years) up to date? Ask your doctor about flu/hepatitis B/HPV at your next visit and note the date in your phone."
+  },
+  {
+   "id": "endocrine-system",
+   "title": "Endocrine System: Hormones — The Body’s Chemical Messaging",
+   "tags": [
+    "body-systems",
+    "hormones",
+    "diabetes",
+    "thyroid"
+   ],
+   "body": "<h3>What it does</h3><p>Glands (pituitary, thyroid, pancreas, adrenals, ovaries/testes) release hormones — chemical messages carried by blood — that regulate energy, growth, mood, sleep, appetite, reproduction and stress.</p>\n<table><tr><th>Hormone</th><th>Job</th><th>When it misfires</th></tr>\n<tr><td><strong>Insulin</strong> (pancreas)</td><td>Moves sugar from blood into cells</td><td>Insulin resistance → prediabetes → type 2 diabetes. India is among the highest-burden countries.</td></tr>\n<tr><td><strong>Thyroid</strong> (T3/T4)</td><td>Sets metabolic speed</td><td>Low: tired, cold, weight gain, low mood. High: palpitations, weight loss, anxiety.</td></tr>\n<tr><td><strong>Cortisol</strong> (adrenals)</td><td>Stress response, wakefulness (peaks in the morning)</td><td>Chronically high with stress or poor sleep → belly fat, high BP, poor immunity.</td></tr>\n<tr><td><strong>Melatonin</strong> (pineal)</td><td>Signals night</td><td>Suppressed by bright light/screens at night.</td></tr>\n<tr><td><strong>Sex hormones</strong></td><td>Reproduction, muscle, bone, mood</td><td>PCOS, low testosterone, menopause transitions.</td></tr></table>\n<h3>Practical, evidence-based levers</h3>\n<ul><li><strong>Blood sugar:</strong> walking 10–15 min after meals significantly lowers post-meal glucose; strength training improves insulin sensitivity.</li><li>Eat protein and fibre before carbohydrates in a meal to flatten spikes.</li><li>Get tested: <strong>HbA1c</strong> yearly after 30 (earlier if family history/overweight); TSH if symptoms or family history.</li><li>Sleep and stress are hormonal levers: 1 week of poor sleep measurably worsens insulin sensitivity.</li></ul>",
+   "so_what": "Book a basic annual health check including HbA1c, lipid profile, TSH, vitamin B12 and D, creatinine and liver tests if you haven’t had one in 12 months — and take a 10-minute walk after your next meal."
+  },
+  {
+   "id": "sleep-science",
+   "title": "Sleep Science: Cycles, Debt & What Actually Improves It (Matthew Walker, Huberman-era consensus)",
+   "tags": [
+    "sleep",
+    "recovery",
+    "habits"
+   ],
+   "body": "<h3>How sleep works</h3>\n<p>Two forces control sleep: <strong>sleep pressure</strong> (adenosine builds up the longer you’re awake; caffeine blocks it) and the <strong>circadian clock</strong> (a ~24-hour body clock set mainly by light).</p>\n<h3>Sleep cycles</h3>\n<table><tr><th>Stage</th><th>Role</th></tr><tr><td>Light sleep (N1–N2)</td><td>Transition; memory sorting; ~50% of the night</td></tr><tr><td>Deep sleep (N3)</td><td>Physical repair, growth hormone, brain waste clearance; mostly first half of night</td></tr><tr><td>REM</td><td>Dreaming, emotional processing, learning; mostly second half</td></tr></table>\n<p>A cycle is ~90 minutes; you do 4–6 per night. Cutting sleep short removes mostly REM; staying up late shifts deep sleep.</p>\n<h3>What the evidence supports</h3>\n<ol><li><strong>Consistent wake time</strong> every day (±30 min) — anchors the body clock.</li><li><strong>Morning light</strong> within an hour of waking (10–30 min outdoors).</li><li><strong>Caffeine cut-off</strong> ~8–10 hours before bed (half-life ~5–6 h).</li><li><strong>Cool, dark, quiet room</strong> (about 18–22 °C; use blackout curtains/eye mask).</li><li><strong>Dim lights and screens</strong> in the last hour; no heavy meal or alcohol close to bed (alcohol fragments sleep).</li><li><strong>Bed only for sleep</strong>; if awake &gt; 20 min, get up and do something dull in dim light, then return.</li><li><strong>Exercise</strong> daily (not intense right before bed for some).</li><li><strong>CBT-I</strong> (cognitive behavioural therapy for insomnia) is the first-line treatment for chronic insomnia — better long-term than pills.</li></ol>\n<div class=\"bites\">Most adults need 7–9 hours. “I function fine on 5 hours” is almost always a sleep-deprived person unable to notice the damage. Loud snoring + daytime sleepiness may indicate sleep apnoea — see a doctor.</div>",
+   "so_what": "Tonight: fix a wake time you can hold seven days a week, set a phone alarm for “wind-down” 60 minutes before bed, and put caffeine’s last cup before 2 pm."
+  },
+  {
+   "id": "focus-dopamine",
+   "title": "Focus & Dopamine: How Attention Works & How to Protect It",
+   "tags": [
+    "focus",
+    "dopamine",
+    "attention",
+    "digital"
+   ],
+   "body": "<h3>Attention is a limited energy</h3>\n<p>Your brain can hold roughly 4 chunks of information in working memory. Every switch between tasks costs time and mental energy (<strong>attention residue</strong> — Sophie Leroy). Research by Gloria Mark found people take ~23 minutes to fully return after an interruption.</p>\n<h3>Dopamine — the “wanting” chemical, not the “pleasure” chemical</h3>\n<p>Dopamine drives <strong>anticipation and motivation</strong>: it spikes when a reward is <em>possible</em>, especially if unpredictable (slot machines, infinite scroll, notifications, pull-to-refresh). Repeated high-stimulation hits reset your baseline, making slow, effortful tasks (reading, studying, deep work) feel dull.</p>\n<h3>Protect it — evidence-informed practices</h3>\n<ol><li><strong>Friction design:</strong> remove apps from the home screen, log out, use grayscale, silence non-human notifications.</li><li><strong>Phone out of the room</strong> when working; the mere presence of a phone reduces cognitive capacity (Ward et al., 2017).</li><li><strong>Time-block deep work</strong> (90 min) with a clear target; take real breaks (walk, no screen) between blocks.</li><li><strong>Single-task:</strong> one tab, one document.</li><li><strong>Batch the pings:</strong> check mail/messages at set times.</li><li><strong>Boredom practice:</strong> stand in a queue without your phone; let the mind wander.</li><li><strong>Earn dopamine, don’t borrow it:</strong> exercise, completing small tasks, time in nature, in-person social time restore a healthy baseline.</li><li>Sleep, hydration and movement matter more than any “dopamine detox” trend; evidence for supplements is weak.</li></ol>\n<div class=\"bites\">Doomscrolling at night: it steals sleep, which directly lowers next-day focus and impulse control.</div>",
+   "so_what": "Today: move social-media apps off your home screen, turn off all badge/notification alerts except calls and messages from people, and do one 45-minute work block with your phone in another room."
+  },
+  {
+   "id": "brain-tuning",
+   "title": "Brain Tuning: Exercise, Nutrition & Meditation (Evidence-Backed Only)",
+   "tags": [
+    "brain",
+    "exercise",
+    "nutrition",
+    "meditation"
+   ],
+   "body": "<h3>1. Exercise — the strongest brain intervention we have</h3>\n<ul><li>Aerobic exercise (brisk walk, cycling, swimming) 150 min/week increases hippocampal volume and improves memory and mood (Erickson et al., 2011; many meta-analyses).</li><li>Strength training 2×/week supports cognition, bone and insulin sensitivity.</li><li>Even a 10–20 minute walk acutely improves attention.</li></ul>\n<h3>2. Nutrition basics</h3>\n<ul><li>Dietary patterns linked with better brain ageing: <strong>Mediterranean / MIND-style</strong> — vegetables (esp. leafy greens), berries, nuts, legumes, whole grains, fish, olive/mustard oil; less red meat, sugar and ultra-processed food.</li><li>Omega-3 from fish, walnuts, flax; Indian veg diets often lack B12 → test and supplement if low.</li><li>Stay hydrated: even mild dehydration (~1–2%) can hurt concentration.</li><li>Evidence for most “brain supplements” is weak. Don’t start without a doctor’s advice.</li></ul>\n<h3>3. Meditation</h3>\n<ul><li>Mindfulness training (e.g. 8-week MBSR) shows moderate evidence for reducing stress, anxiety, and chronic-pain distress; small improvements in attention.</li><li><strong>Start:</strong> 5 minutes daily — sit, follow your breath, when the mind wanders gently return. Increase to 10–20 minutes.</li><li>Not a cure for clinical depression or anxiety; use with, not instead of, professional care.</li></ul>\n<h3>4. Learning &amp; social</h3><p>Learning new complex skills and maintaining close relationships are linked with cognitive resilience.</p>\n<div class=\"bites\">Skip: “brain games” hype (little transfer to real life), brain-boost pills, extreme fasting for cognition.</div>",
+   "so_what": "Add one 20-minute brisk walk to today, and do a 5-minute breath-focus session before bed. Track both for 7 days in a simple habit grid."
+  },
+  {
+   "id": "mental-health",
+   "title": "Mental Health Basics: Stress, Anxiety & Practical Steps",
+   "tags": [
+    "mental-health",
+    "stress",
+    "anxiety",
+    "cbt"
+   ],
+   "body": "<h3>Stress vs anxiety vs depression</h3>\n<table><tr><th></th><th>Feels like</th><th>Typical pattern</th></tr><tr><td>Stress</td><td>Pressure from a clear external demand</td><td>Fades when the demand ends</td></tr><tr><td>Anxiety disorder</td><td>Excessive worry, restlessness, racing heart, avoidance</td><td>Persistent, even without a clear trigger</td></tr><tr><td>Depression</td><td>Low mood or loss of interest, fatigue, sleep/appetite change, hopelessness</td><td>2+ weeks, impairs daily life</td></tr></table>\n<p>These are common, treatable medical conditions — not weakness.</p>\n<h3>Practical, evidence-based steps</h3>\n<ol><li><strong>Name it:</strong> “I’m noticing anxiety” reduces the intensity (affect labelling).</li><li><strong>Move:</strong> exercise is comparable to medication for mild–moderate depression in some trials.</li><li><strong>CBT thinking tools:</strong> catch the thought → ask “what’s the evidence for/against?” → write a balanced alternative.</li><li><strong>Behavioural activation:</strong> when low, schedule small, doable activities (a walk, calling a friend); action comes before motivation.</li><li><strong>Slow breathing</strong> (long exhale) to calm the body quickly.</li><li><strong>Worry window:</strong> 15 minutes daily to write worries, rest of the day parked.</li><li><strong>Sleep, sunlight, regular meals</strong>; reduce alcohol and heavy caffeine.</li><li><strong>Connect:</strong> speak to a trusted person; loneliness raises risk.</li></ol>\n<h3>When to get professional help</h3>\n<ul><li>Symptoms lasting 2+ weeks or hurting work/relationships.</li><li>Panic attacks, trauma symptoms, substance misuse.</li><li><strong>Any thoughts of self-harm or suicide: reach out now</strong> — Tele-MANAS 14416, KIRAN 1800-599-0019, or 112. You’re not a burden; help works.</li></ul>\n<p>Therapists (clinical psychologists, psychiatrists) are available via government hospitals, NIMHANS e-resources and private clinics. Medication, if needed, is a medical decision.</p>",
+   "so_what": "Write down the three biggest stressors on your mind. For each: “Can I control it? → one action today. Can’t → one way to let it go”. If you’ve felt persistently low for 2+ weeks, book a consult this week."
+  },
+  {
+   "id": "symptom-lookup",
+   "title": "Symptom → Possible Causes Lookup (Educational Only — See a Doctor)",
+   "tags": [
+    "symptoms",
+    "lookup",
+    "disclaimer"
+   ],
+   "body": "<div class=\"disclaimer\"><p><strong>STRICT NOTICE:</strong> This table is a general educational list of <em>possible</em> causes, not a diagnosis. Many serious conditions begin with mild symptoms. Do not self-treat based on this page. <strong>Any symptom that is severe, sudden, persistent (&gt; 1–2 weeks), worsening or worrying you needs a doctor.</strong> Red-flag symptoms require emergency care at once (call 112 / 108).</p></div>\n<table><tr><th>Symptom</th><th>Some possible causes (not exhaustive)</th><th>See a doctor soon if…</th><th>Emergency (call 112/108) if…</th></tr>\n<tr><td>Headache</td><td>Tension, dehydration, poor sleep, migraine, eye strain, sinusitis, high BP</td><td>Frequent, worsening, wakes you at night</td><td>Sudden “worst ever” headache, with fever + stiff neck, confusion, weakness, vision loss</td></tr>\n<tr><td>Fatigue</td><td>Poor sleep, anaemia, thyroid, low vitamin B12/D, diabetes, depression, infections, sleep apnoea</td><td>Lasts &gt; 2 weeks, with weight change, breathlessness</td><td>With chest pain, fainting</td></tr>\n<tr><td>Chest pain / pressure</td><td>Acid reflux, muscle strain, anxiety, heart problems, lung issues</td><td>Any recurring chest discomfort on exertion</td><td>Pressure/pain with sweating, breathlessness, pain spreading to arm/jaw — treat as a heart attack</td></tr>\n<tr><td>Shortness of breath</td><td>Asthma, infection, anaemia, heart or lung disease, anxiety</td><td>New or progressive</td><td>At rest, blue lips, can’t speak full sentences</td></tr>\n<tr><td>Persistent cough</td><td>Viral infection, allergy, asthma, reflux, smoking, TB</td><td>&gt; 2 weeks; fever, night sweats, weight loss</td><td>Coughing blood, severe breathlessness</td></tr>\n<tr><td>Stomach pain</td><td>Gas, acidity, infection, ulcer, gallstones, appendicitis, IBS</td><td>Recurring, with weight loss or blood</td><td>Severe pain, rigid abdomen, repeated vomiting, black/bloody stool</td></tr>\n<tr><td>Dizziness</td><td>Dehydration, low BP, anaemia, inner-ear issues, medication</td><td>Repeated episodes, falls</td><td>With slurred speech, face droop, weakness, severe headache</td></tr>\n<tr><td>Unexplained weight loss</td><td>Thyroid, diabetes, depression, infections, digestive disease, cancer</td><td>&gt; 5% in 6 months without trying</td><td>—</td></tr>\n<tr><td>Frequent urination / thirst</td><td>Diabetes, UTI, excess fluids/caffeine, prostate issues</td><td>Persisting; blood in urine</td><td>With confusion, vomiting, fruity breath</td></tr>\n<tr><td>Palpitations</td><td>Caffeine, anxiety, thyroid, anaemia, arrhythmias</td><td>Recurrent</td><td>With chest pain, fainting, breathlessness</td></tr>\n<tr><td>Low mood / loss of interest</td><td>Depression, thyroid, vitamin deficiency, life stress</td><td>&gt; 2 weeks</td><td>Thoughts of self-harm → Tele-MANAS 14416 / 112</td></tr></table>\n<p>Bring to your appointment: symptom timeline, medicines (including supplements), family history, and questions.</p>",
+   "so_what": "Write a one-page “medical profile” note: allergies, current medicines, past surgeries, family history, blood group, doctor’s number. Keep it on your phone’s emergency card."
+  }
+ ]
+}

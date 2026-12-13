@@ -1,0 +1,204 @@
+{
+ "title": "Elite Mindset: Top of the World",
+ "subtitle": "Seventeen canonical frameworks distilled into rules you can use today — plus a quotes wall.",
+ "cards": [
+  {
+   "id": "atomic-habits",
+   "title": "Atomic Habits (James Clear): 1% Better, the Habit Loop & Identity",
+   "tags": [
+    "habits",
+    "james-clear",
+    "systems"
+   ],
+   "body": "<p><strong>Core law:</strong> You don’t rise to the level of your goals; you fall to the level of your <em>systems</em>. 1% better daily = 37× better in a year (1.01<sup>365</sup> ≈ 37.8); 1% worse = nearly zero.</p>\n<h3>The habit loop</h3><p><strong>Cue → Craving → Response → Reward.</strong> The 4 Laws to build a habit, and their inversions to break one:</p>\n<table><tr><th>Build a good habit</th><th>Break a bad habit</th></tr>\n<tr><td>1. Make it <strong>obvious</strong> (cue, implementation intention: “I will [action] at [time] in [place]”)</td><td>Make it invisible</td></tr>\n<tr><td>2. Make it <strong>attractive</strong> (temptation bundling)</td><td>Make it unattractive</td></tr>\n<tr><td>3. Make it <strong>easy</strong> (2-minute rule, reduce friction)</td><td>Make it difficult</td></tr>\n<tr><td>4. Make it <strong>satisfying</strong> (habit tracker, immediate reward)</td><td>Make it unsatisfying (accountability partner)</td></tr></table>\n<h3>Identity layers</h3><p>Outcome (“I want to read a book”) → Process (“I read 10 pages a day”) → <strong>Identity</strong> (“I am a reader”). Every action is a vote for who you are. Never miss twice.</p>\n<div class=\"example\">Want to run? Habit stacking: “After I pour my morning tea, I will put on my running shoes.” Two-minute version: just put on shoes and step outside.</div>",
+   "so_what": "Pick one habit. Write: “After [existing habit], I will [tiny 2-minute version] in [place].” Do it today and tick a box on paper — the tick is the reward."
+  },
+  {
+   "id": "deep-work",
+   "title": "Deep Work (Cal Newport): Focus as a Superpower — The 4 Rules",
+   "tags": [
+    "focus",
+    "cal-newport",
+    "career"
+   ],
+   "body": "<p><strong>Deep work</strong> = professional activity done in distraction-free concentration that pushes your cognitive abilities to the limit. It creates new value and is hard to copy. <strong>Shallow work</strong> (email, meetings, admin) is logistical. As AI and automation do more shallow work, the ability to focus deeply gets <em>more</em> valuable.</p>\n<h3>The 4 rules</h3>\n<ol><li><strong>Work deeply.</strong> Pick a rhythm: <em>monastic</em> (long stretches), <em>bimodal</em> (days of deep work), <em>rhythmic</em> (same daily slot — best for most), <em>journalistic</em> (slot in when you can). Use rituals: place, duration, rules, fuel.</li><li><strong>Embrace boredom.</strong> Train your attention muscle: avoid reaching for your phone at every gap; schedule your internet time instead of scheduling offline time.</li><li><strong>Quit social media</strong> (or apply the <em>craftsman approach</em>): keep only tools whose benefits clearly outweigh their costs for your goals.</li><li><strong>Drain the shallows.</strong> Schedule every minute of the day; set a shallow-work budget (30–50%); finish work by a fixed time (“fixed-schedule productivity”); become hard to reach.</li></ol>\n<div class=\"example\">A developer blocks 6–9 am for coding with the phone off and chat closed, handles messages at 12:30 and 4:30. Three focused hours often beat a full scattered day.</div>\n<div class=\"bites\">An always-on inbox gives constant dopamine from “being busy” while deep skills stagnate.</div>",
+   "so_what": "Block tomorrow’s first 90 minutes on your calendar as “Deep Work — [one specific deliverable]”. Decide today where you’ll sit and what you’ll turn off (phone, mail, chat)."
+  },
+  {
+   "id": "growth-mindset",
+   "title": "Growth Mindset (Carol Dweck)",
+   "tags": [
+    "dweck",
+    "learning",
+    "mindset"
+   ],
+   "body": "<p><strong>Fixed mindset:</strong> “I’m either smart/talented or not.” Challenges threaten your image; you avoid failure and effort.<br><strong>Growth mindset:</strong> “Abilities develop through effort, strategy and feedback.” Challenges are chances to improve.</p>\n<table><tr><th>Situation</th><th>Fixed</th><th>Growth</th></tr><tr><td>Failure</td><td>“I’m bad at this.”</td><td>“What can I learn? What strategy do I change?”</td></tr><tr><td>Feedback</td><td>Defensive</td><td>Seeks it</td></tr><tr><td>Others’ success</td><td>Threatened</td><td>Inspired; copies method</td></tr><tr><td>Effort</td><td>Sign of low ability</td><td>Path to mastery</td></tr></table>\n<h3>The magic word: “yet”</h3><p>“I can’t do this <em>yet</em>.” Praise <strong>process</strong> (effort, strategy, persistence) not talent: Dweck’s studies showed children praised as “smart” avoided harder tasks; those praised for effort chose challenges.</p>\n<h3>Honest caveats</h3><p>Later large replications show the effects of school mindset interventions are modest. The idea is still a useful lens: treat abilities as trainable and pair beliefs with <em>deliberate practice</em> (specific, feedback-driven practice), not just positivity. Beware “false growth mindset” — praising effort without changing strategy.</p>",
+   "so_what": "Take one skill you tell yourself “I’m not good at.” Write “…yet” after it. Pick one tiny practice rep (20 minutes) and one source of feedback (mentor, recording, review) for this week."
+  },
+  {
+   "id": "naval-leverage",
+   "title": "Naval Ravikant: Specific Knowledge × Leverage × Judgment",
+   "tags": [
+    "naval",
+    "wealth",
+    "career"
+   ],
+   "body": "<p>From <em>The Almanack of Naval Ravikant</em> (Eric Jorgenson): <strong>Seek wealth, not money or status.</strong> Wealth = assets that earn while you sleep. You won’t get rich renting out your time.</p>\n<h3>Formula</h3><div class=\"formula\">Wealth ≈ Specific Knowledge × Leverage × Accountability × Judgment (over long time, with compounding)</div>\n<ul><li><strong>Specific knowledge</strong> — can’t be trained for easily; found by following your genuine curiosity; looks like play to you but work to others. If society can train you, society can replace you.</li><li><strong>Accountability</strong> — put your own name and reputation on the work; take risk with your own name.</li></ul>\n<h3>Three kinds of leverage</h3>\n<table><tr><th>Type</th><th>Permission?</th><th>Example</th></tr><tr><td><strong>Labour</strong> (people)</td><td>Needed; oldest, fading</td><td>Employees, outsourcing</td></tr><tr><td><strong>Capital</strong> (money)</td><td>Needed; requires judgment</td><td>Investing, businesses</td></tr><tr><td><strong>Code &amp; media</strong></td><td><strong>Permissionless</strong>; zero marginal cost</td><td>Software, books, videos, podcasts, social media, AI agents</td></tr></table>\n<h3>Other Naval rules</h3><ul><li>“Play long-term games with long-term people.”</li><li>“Earn with your mind, not your time.”</li><li>Build something and <strong>productise yourself</strong>: package your skills into something scalable.</li><li>Read what you love until you love to read.</li><li>Judgment comes from experience and clear thinking; it’s the most valuable skill when leverage is high.</li></ul>\n<div class=\"bites\">Leverage multiplies both good and bad decisions. Judgment first.</div>",
+   "so_what": "Write the one thing you’re curious about that others find like work (your “specific knowledge” candidate). Spend 30 minutes today creating a small public artefact on it: post, code snippet, note."
+  },
+  {
+   "id": "war-of-art",
+   "title": "The War of Art (Steven Pressfield): Beat Resistance",
+   "tags": [
+    "pressfield",
+    "creativity",
+    "discipline"
+   ],
+   "body": "<p><strong>Resistance</strong> is the invisible force that stops you from starting or finishing meaningful work — writing, starting a business, learning, exercising. Pressfield: “The more important a call or action is to our soul’s evolution, the more Resistance we feel toward pursuing it.”</p>\n<h3>How Resistance attacks</h3>\n<ul><li>Procrastination, “I’ll start Monday”.</li><li>Distraction, busywork, perfectionism, over-research.</li><li>Rationalisation: “I’m not ready,” “It’s too late.”</li><li>Drama, self-sabotage.</li></ul>\n<h3>Weapons</h3>\n<ol><li><strong>Turn pro:</strong> show up daily, no matter how you feel; do it for the work, not the mood. “The amateur waits for inspiration; the professional shows up.”</li><li><strong>Sit down, start.</strong> The hardest part is sitting down. Set a start ritual and a minimum time.</li><li><strong>Ignore the result</strong> — focus on the doing.</li><li><strong>Fear is a compass:</strong> the more fear you feel about a task, the more likely it’s important.</li><li>Don’t talk about your work before doing it (talking spends the energy).</li></ol>\n<div class=\"example\">Writers like Stephen King write a fixed number of words a day regardless of mood. 1,000 words × 100 days = a book.</div>",
+   "so_what": "Identify the one important project you’re avoiding. Set a timer for 25 minutes right now and work on it. Don’t evaluate — just show up; repeat daily at the same hour."
+  },
+  {
+   "id": "how-to-win-friends",
+   "title": "How to Win Friends and Influence People (Dale Carnegie)",
+   "tags": [
+    "carnegie",
+    "relationships",
+    "communication"
+   ],
+   "body": "<p>The oldest, best-selling people-skills framework (1936). Based on a deep truth: people want to feel <strong>important</strong>. Give that sincerely and relationships improve.</p>\n<h3>Core principles</h3>\n<ol><li><strong>Don’t criticise, condemn or complain.</strong> Criticism puts people on the defensive; they rarely blame themselves. “Any fool can criticise.” If correction is needed, do it privately and specifically.</li><li><strong>Give honest, sincere appreciation.</strong> Not flattery (insincere), but specific recognition of effort.</li><li><strong>Arouse in others an eager want.</strong> Frame requests in terms of their goals.</li><li><strong>Become genuinely interested in other people.</strong> Ask questions; remember names and details.</li><li><strong>Smile.</strong></li><li><strong>A person’s name is the sweetest sound</strong> to them.</li><li><strong>Be a good listener;</strong> encourage others to talk about themselves.</li><li><strong>Avoid arguments</strong> — you can’t win: if you lose, you lose; if you win, you lose goodwill.</li><li><strong>Never say “you’re wrong.”</strong> Start with “Let me see if I understand…”.</li><li><strong>Admit your mistakes quickly</strong> and emphatically.</li><li><strong>Let the other person feel the idea is theirs.</strong></li></ol>\n<div class=\"example\">Instead of “You always miss deadlines,” try: “I appreciate your detailed work on X. For next time, could we agree on a Thursday check-in so the deadline stays safe?”</div>\n<h3>Ethical note</h3><p>These are tools of respect, not manipulation. If you use them to hide selfish aims, people eventually sense it.</p>",
+   "so_what": "Today send one specific, sincere appreciation message to someone (“I noticed how you…”). Aim at a colleague, a family member or a service worker; do not ask anything in return."
+  },
+  {
+   "id": "never-split-difference",
+   "title": "Never Split the Difference (Chris Voss): Tactical Empathy & Calibrated Questions",
+   "tags": [
+    "voss",
+    "negotiation",
+    "communication"
+   ],
+   "body": "<p>Former FBI hostage negotiator Chris Voss: negotiation isn’t a battle of arguments; it’s <strong>understanding the other person’s emotional world</strong>. People decide emotionally, then justify logically.</p>\n<h3>Tools</h3>\n<ul><li><strong>Tactical empathy</strong> — understand and voice the other side’s feelings/perspective <em>without</em> agreeing. “It seems like you’re worried about the timeline.”</li><li><strong>Mirroring</strong> — repeat the last 1–3 key words as a question: “…a tight budget?” They elaborate.</li><li><strong>Labelling</strong> — name the emotion: “It sounds like…”, “It seems like…”, “It looks like…”.</li><li><strong>Accusation audit</strong> — state the worst things they may think of you first, to defuse them.</li><li><strong>Calibrated questions</strong> — open “How” and “What” questions that make them solve your problem: “How am I supposed to do that?”, “What about this is important to you?”. Avoid “Why” (feels accusing).</li><li><strong>“No” is the start of negotiation</strong> — people feel safe with “No”. Ask: “Is now a bad time to talk?”, “Would it be ridiculous if…?”</li><li><strong>Aim for “That’s right”</strong> (they feel understood) not “You’re right”.</li><li><strong>Anchor</strong> with extreme but reasonable numbers; the “Ackerman model” for price bargaining: offer 65% → 85% → 95% → 100% of target, with precise non-round final numbers.</li></ul>\n<div class=\"example\">Salary talk: “How am I supposed to accept a number that’s 15% below the market data I’ve seen?” — the employer must now solve the problem aloud.</div>",
+   "so_what": "Pick one upcoming conversation (rent, salary, vendor, family). Write 2 calibrated questions starting with “How” or “What”, and 1 label: “It sounds like you’re concerned about…”. Use them."
+  },
+  {
+   "id": "psychology-of-money",
+   "title": "The Psychology of Money (Morgan Housel): Behaviour Beats Math",
+   "tags": [
+    "housel",
+    "money",
+    "behaviour"
+   ],
+   "body": "<p>See also the Finance module’s Housel card. This elite-mindset distillation focuses on the <strong>rules for a lifetime of money behaviour</strong>.</p>\n<ol><li><strong>No one is crazy.</strong> Everyone’s money decisions reflect their own experiences (the era they grew up in, the crashes they lived through).</li><li><strong>Luck and risk are siblings.</strong> Don’t over-credit skill in wins or blame in losses.</li><li><strong>Never enough.</strong> Chasing more is the quickest route to ruin.</li><li><strong>Confounding compounding.</strong> Warren Buffett made 99% of his wealth after 50 — time + survival.</li><li><strong>Getting wealthy vs staying wealthy.</strong> Getting needs risk and optimism; staying needs frugality and paranoia.</li><li><strong>Tails, you win.</strong> A few events dominate; be OK being wrong often.</li><li><strong>Freedom</strong> — control over your time is the highest dividend money pays.</li><li><strong>Man in the car paradox.</strong> People admire the Ferrari, not the driver; you buy respect less than you think.</li><li><strong>Wealth is what you don’t see.</strong></li><li><strong>Save money.</strong> Saving doesn’t need a specific reason; a high savings rate beats a high return you can’t control.</li><li><strong>Reasonable &gt; rational.</strong> Choose the strategy you can stick to through bad times.</li><li><strong>Surprise!</strong> The biggest events are things nobody predicted.</li><li><strong>Margin of safety.</strong> Plan for the plan failing.</li><li><strong>You’ll change.</strong> Avoid extreme commitments; long goals evolve (“end-of-history illusion”).</li><li><strong>Nothing’s free.</strong> Volatility is the price of returns — pay it as a fee, not a fine.</li></ol>",
+   "so_what": "Decide your “can I stick with this?” test for your plan: if the market fell 40% next month would you still keep your SIP going? If not, reduce equity share until the answer is yes."
+  },
+  {
+   "id": "seven-habits",
+   "title": "The 7 Habits of Highly Effective People (Stephen Covey)",
+   "tags": [
+    "covey",
+    "effectiveness",
+    "priorities"
+   ],
+   "body": "<p>Covey’s shift is from the <strong>personality ethic</strong> (techniques) to the <strong>character ethic</strong> (principles). The habits move you from dependence → independence → interdependence.</p>\n<h3>Private victory (independence)</h3>\n<ol><li><strong>Be proactive.</strong> Between stimulus and response is a space — choose. Focus on your <em>circle of influence</em> not just the circle of concern.</li><li><strong>Begin with the end in mind.</strong> Write a personal mission statement; imagine your own funeral eulogy.</li><li><strong>Put first things first.</strong> The <strong>Eisenhower matrix</strong>: Q1 urgent+important (crises), <strong>Q2 important, not urgent (planning, relationships, health, learning)</strong>, Q3 urgent not important (interruptions), Q4 neither. Effective people live in Q2.</li></ol>\n<h3>Public victory (interdependence)</h3>\n<ol start=\"4\"><li><strong>Think win-win.</strong></li><li><strong>Seek first to understand, then to be understood.</strong> Listen to understand, not to reply.</li><li><strong>Synergise.</strong> Combine differences.</li></ol>\n<h3>Renewal</h3><ol start=\"7\"><li><strong>Sharpen the saw.</strong> Physical, mental, social/emotional, spiritual renewal weekly.</li></ol>\n<div class=\"example\">Weekly planning: list your roles (employee, parent, learner), choose 1–2 Big Rocks per role first (“Q2”), then fit small tasks around them. Rocks before pebbles.</div>",
+   "so_what": "Sunday-style planning, today: write your 3 Big Rocks for this week that are important but not urgent (exercise, a skill, a relationship) and place them on the calendar before anything else."
+  },
+  {
+   "id": "mans-search-meaning",
+   "title": "Man’s Search for Meaning (Viktor Frankl): Meaning as Survival",
+   "tags": [
+    "frankl",
+    "meaning",
+    "resilience"
+   ],
+   "body": "<p>Psychiatrist Viktor Frankl survived Auschwitz and other camps, and observed which prisoners endured. His conclusion: <strong>those who had a “why” could bear almost any “how”</strong> (a line he borrows from Nietzsche).</p>\n<h3>Core ideas</h3>\n<ul><li><strong>“The last of the human freedoms”</strong>: to choose one’s attitude in any given set of circumstances, to choose one’s own way.</li><li><strong>Logotherapy</strong> — the primary human drive is the <em>will to meaning</em> (not pleasure or power).</li><li><strong>Three sources of meaning:</strong> (1) <em>Creating a work or doing a deed</em>, (2) <em>experiencing something or encountering someone</em> (love, beauty, nature), (3) <em>the attitude we take to unavoidable suffering</em>.</li><li><strong>“Don’t aim at success”</strong> — the more you aim at it, the more you’ll miss; it must ensue as a by-product of dedication to a cause greater than oneself.</li><li><strong>Existential vacuum</strong> — boredom and emptiness in modern life; the cure is a concrete task or person, not self-focus.</li><li><strong>Responsibility:</strong> Frankl suggests: “Live as if you were living already for the second time and as if you had acted the first time as wrongly as you are about to act now.”</li></ul>\n<div class=\"bites\">Do not misread this as “suffering is good”. Avoid avoidable suffering; find meaning when suffering can’t be avoided.</div>",
+   "so_what": "Answer in writing: “Who needs me? What is mine to create?” Pick one concrete deed for today (call, a piece of work, a small kindness) that serves the answer."
+  },
+  {
+   "id": "meditations-stoic",
+   "title": "Meditations (Marcus Aurelius) & Stoicism: Daily Rules",
+   "tags": [
+    "stoicism",
+    "marcus-aurelius",
+    "resilience"
+   ],
+   "body": "<p>Marcus Aurelius, Roman emperor, wrote private notes to himself (not for publication) while leading an empire through plague and war. They distil Stoicism (Epictetus, Seneca, Marcus).</p>\n<h3>The core: the <strong>dichotomy of control</strong></h3>\n<p>Some things are up to us (judgments, intentions, actions); others are not (others’ opinions, outcomes, weather, the past). Peace comes from focusing only on the first.</p>\n<h3>Daily rules</h3>\n<ol><li><strong>Morning preview (premeditatio malorum):</strong> “Today I’ll meet interfering, ungrateful, arrogant people.” Expect friction so you’re not surprised.</li><li><strong>Control audit:</strong> “Is this up to me?” If yes, act; if no, accept.</li><li><strong>“The obstacle is the way”</strong> — the impediment to action advances action; what stands in the way becomes the way.</li><li><strong>Judge less; perceive objectively:</strong> “You have power over your mind — not outside events.”</li><li><strong>Amor fati</strong> — love your fate; use what happens.</li><li><strong>Memento mori</strong> — remember you will die: “You could leave life right now. Let that determine what you do and say and think.”</li><li><strong>Act like a citizen</strong> — “What is not good for the hive is not good for the bee.”</li><li><strong>Evening review:</strong> “What did I do well? Where did I fall short? What will I do tomorrow?” (Seneca’s habit).</li></ol>\n<div class=\"example\">Stuck in traffic. Not in your control. In your control: the podcast you’ll play and your reaction. Calm is a skill, practised on small irritations.</div>",
+   "so_what": "Tonight, do a 3-line Stoic review: One thing I handled well. One thing I reacted badly to. One thing I’ll do differently tomorrow. Repeat nightly for 7 days."
+  },
+  {
+   "id": "cialdini-influence",
+   "title": "Influence (Robert Cialdini): The 6 Principles — and Ethical Use",
+   "tags": [
+    "cialdini",
+    "persuasion",
+    "psychology"
+   ],
+   "body": "<p>Cialdini’s 6 shortcuts of persuasion explain why we say “yes”. Knowing them protects you from manipulation and helps you persuade ethically. (A 7th, <em>Unity</em>, was added later.)</p>\n<table><tr><th>Principle</th><th>How it works</th><th>Defence</th><th>Ethical use</th></tr>\n<tr><td><strong>Reciprocity</strong></td><td>We repay favours. (Free samples, “gifts”.)</td><td>Treat a favour as a favour, not a debt, if it was a tactic.</td><td>Give genuine value first.</td></tr>\n<tr><td><strong>Commitment &amp; consistency</strong></td><td>Small yes leads to bigger yes; we act in line with what we’ve said.</td><td>Ask “Would I choose this again knowing what I know?”</td><td>Help people write down their own goals.</td></tr>\n<tr><td><strong>Social proof</strong></td><td>We copy what others do. (Reviews, “best seller”.)</td><td>Check whether the crowd is informed or fake.</td><td>Show real testimonials/data.</td></tr>\n<tr><td><strong>Authority</strong></td><td>We obey experts, titles, uniforms.</td><td>“Is this person truly an expert in <em>this</em>? What’s their incentive?”</td><td>Be credible: share evidence and credentials truthfully.</td></tr>\n<tr><td><strong>Liking</strong></td><td>We say yes to people we like (similar, complimenting us, attractive).</td><td>Separate the person from the deal.</td><td>Find genuine common ground.</td></tr>\n<tr><td><strong>Scarcity</strong></td><td>Limited supply/time raises desire. (“Only 2 left!”)</td><td>Pause, ask if you’d want it without the deadline.</td><td>Report real constraints only.</td></tr></table>\n<div class=\"bites\">Used maliciously these drive scams and high-pressure sales (time-limited “investment offers”, fake reviews, fake officials). The antidote is a 24-hour pause and a second opinion.</div>",
+   "so_what": "Next time something says “Only today!”, “10,000 bought this” or “Doctor recommended”, name the principle out loud (scarcity / social proof / authority). Name it, then wait 24 hours."
+  },
+  {
+   "id": "zero-to-one",
+   "title": "Zero to One (Peter Thiel): Contrarian Truths & Building Monopolies of Value",
+   "tags": [
+    "thiel",
+    "startups",
+    "innovation"
+   ],
+   "body": "<p><strong>Core:</strong> Progress is going from <strong>0 to 1</strong> (creating something new) rather than 1 to n (copying what works). “Horizontal” = copying; “vertical” = new technology.</p>\n<h3>Key ideas</h3>\n<ul><li><strong>The contrarian question:</strong> “What important truth do very few people agree with you on?”</li><li><strong>Monopoly vs competition:</strong> Competition drives profits to zero. Great businesses own a niche so well that they have pricing power (via proprietary technology, network effects, economies of scale, branding).</li><li><strong>Start small and dominate:</strong> Facebook began with Harvard; Amazon with books.</li><li><strong>10× better</strong> than the closest substitute, otherwise customers don’t switch.</li><li><strong>Last-mover advantage:</strong> being the last big player in a category earns durable profits.</li><li><strong>Definite vs indefinite optimism:</strong> a definite plan beats “let’s see what the market wants”.</li><li><strong>Power law:</strong> a few ventures (and decisions) account for most results; ask “where could 100× come from?”.</li><li><strong>Secrets exist:</strong> there are still undiscovered truths; look in neglected places.</li></ul>\n<div class=\"example\">For a career: instead of “become one of 10,000 identical Java developers”, combine two niches (e.g. healthcare compliance + data engineering) where you’re one of a few.</div>",
+   "so_what": "Write your “contrarian truth” in one sentence about your field (something you believe that most peers don’t). Then list one cheap experiment (a prototype, a post, a conversation) that could test it this month."
+  },
+  {
+   "id": "rich-dad-poor-dad",
+   "title": "Rich Dad Poor Dad (Robert Kiyosaki): Assets vs Liabilities",
+   "tags": [
+    "kiyosaki",
+    "assets",
+    "money"
+   ],
+   "body": "<p><strong>Core claim:</strong> The rich acquire <strong>assets</strong> (things that put money in your pocket); the poor and middle class acquire <strong>liabilities</strong> (things that take money out) that they <em>think</em> are assets.</p>\n<div class=\"formula\">Asset = puts money in your pocket &nbsp;|&nbsp; Liability = takes money out of your pocket</div>\n<h3>Examples</h3>\n<table><tr><th>Usually an asset</th><th>Usually a liability</th></tr>\n<tr><td>Index funds / dividend stocks, rental property with positive cash flow, a business you don’t have to run daily, royalties from books/software</td><td>A car on EMI, your own home (maintenance, taxes, interest — but it also provides shelter), gadgets, lifestyle spending</td></tr></table>\n<h3>Lessons</h3>\n<ul><li><strong>Pay yourself first</strong> — buy assets before spending.</li><li><strong>Financial education</strong> — learn to read financial statements.</li><li>Keep your income-expense gap widening: increase income, hold expenses.</li><li>“Work to learn, not just to earn.”</li></ul>\n<h3>Critical reading (important)</h3>\n<p>The book is popular but has detailed criticism: many anecdotes are unverified, advice on real estate and debt is risky, and “don’t buy a home” is oversimplified. In India, a home can be rational for stability. Take the <em>asset-vs-liability lens</em>, not the leverage-heavy advice.</p>",
+   "so_what": "Build a mini balance sheet today: list your assets (with the yearly income they generate) and liabilities (with the yearly cash they cost). Highlight the single biggest cash-draining item and decide: keep, reduce, or exit."
+  },
+  {
+   "id": "ikigai",
+   "title": "Ikigai: Purpose at the Intersection",
+   "tags": [
+    "ikigai",
+    "purpose",
+    "career"
+   ],
+   "body": "<p><strong>Ikigai</strong> (生き甲斐) is a Japanese idea meaning “a reason for being”. Popularised in the West as a Venn diagram of four circles; its more modest Japanese meaning is “small daily joys that make life worth living”, as observed in Okinawan long-lived communities (Hector García &amp; Francesc Miralles).</p>\n<table><tr><th>Circle</th><th>Question</th></tr><tr><td>What you love</td><td>What would you do even unpaid?</td></tr><tr><td>What you are good at</td><td>Where do people ask for your help?</td></tr><tr><td>What the world needs</td><td>Which problem do you care about?</td></tr><tr><td>What you can be paid for</td><td>Where does the market pay?</td></tr></table>\n<p><strong>Overlaps:</strong> Love + good at = <em>passion</em>; Love + needed = <em>mission</em>; Needed + paid = <em>vocation</em>; Good at + paid = <em>profession</em>. Ikigai is the centre. Missing one gives a signal: no pay → hobby/“broke”; no skill → “uncertainty”; no meaning → “empty”.</p>\n<h3>How to use it practically</h3>\n<ol><li>Fill each circle with 10 items in 10 minutes.</li><li>Look for repeating words across circles.</li><li>Pick one overlap and test it as a side project for 90 days.</li><li>Move toward it in small steps — don’t quit your job for a diagram.</li></ol>\n<h3>Okinawan habits of longevity</h3><p>Stay active, keep social ties (<em>moai</em>), eat until ~80% full (<em>hara hachi bu</em>), keep a purpose.</p>",
+   "so_what": "Spend 10 minutes filling in the four circles. Circle the 2–3 words that appear most. Plan a 2-hour “experiment” this weekend that uses them."
+  },
+  {
+   "id": "four-hour-workweek",
+   "title": "The 4-Hour Workweek (Tim Ferriss): Leverage, Not Hustle",
+   "tags": [
+    "ferriss",
+    "leverage",
+    "lifestyle"
+   ],
+   "body": "<p><strong>Core idea:</strong> Time and mobility — not just money — are the real currency. Design a lifestyle by using <strong>elimination, automation and delegation</strong>, rather than working harder.</p>\n<h3>DEAL framework</h3>\n<ol><li><strong>D — Definition:</strong> Define goals and fears (<em>fear-setting</em>: write the worst case, how to prevent it, how to recover). Define “the new rich” as time and mobility.</li><li><strong>E — Elimination:</strong> Apply Pareto (80/20) and Parkinson’s Law (work expands to fill the time). Practice selective ignorance (low-information diet), batch email.</li><li><strong>A — Automation:</strong> Create income streams that don’t need your daily time (products, systems, outsourcing).</li><li><strong>L — Liberation:</strong> Escape the geographic and time-bound job (remote work, mini-retirements).</li></ol>\n<h3>Tools</h3><ul><li><strong>Fear-setting:</strong> define, prevent, repair — decide with data, not dread.</li><li><strong>Minimum effective dose:</strong> the smallest amount that produces the outcome.</li><li><strong>Test before you build:</strong> validate demand cheaply.</li></ul>\n<div class=\"bites\">Treat the title as a provocation. Real businesses still take heavy early effort; outsourcing is not a substitute for judgment, and some tactics (e.g. dropshipping, aggressive affiliate funnels) are outdated or ethically thin.</div>",
+   "so_what": "Do a 10-minute fear-setting exercise for one decision you’re delaying: (1) worst case, (2) how to prevent, (3) how to repair. Then list the one task from your week that you can delete or delegate."
+  },
+  {
+   "id": "jpmorgan-billionaire-habits",
+   "title": "The JPMorgan Billionaire Study: 7 Habits (and Honest Limits)",
+   "tags": [
+    "billionaires",
+    "habits",
+    "jpmorgan"
+   ],
+   "body": "<p>Widely circulated summaries of research by JPMorgan’s private-bank analysts (and Thomas Corley’s “Rich Habits” research) describe common habits among self-made billionaires. Treat these as <strong>correlations</strong>, not guarantees — survivorship bias applies.</p>\n<table><tr><th>Habit</th><th>What it looks like</th><th>Why it plausibly works</th></tr>\n<tr><td><strong>Reading</strong></td><td>30–60+ min a day; Buffett and Gates read for hours</td><td>Cheap access to others’ lifetimes of experience</td></tr>\n<tr><td><strong>Exercise</strong></td><td>Regular, often early</td><td>Energy, mood, stress resilience</td></tr>\n<tr><td><strong>Waking early</strong></td><td>Many start 5–6 am</td><td>Quiet, uninterrupted deep-work time — the benefit is the time, not the clock</td></tr>\n<tr><td><strong>Consistency</strong></td><td>Same routines for years</td><td>Compounding of effort</td></tr>\n<tr><td><strong>Goal-setting</strong></td><td>Written, specific, reviewed</td><td>Directs attention</td></tr>\n<tr><td><strong>Prioritisation</strong></td><td>Ruthless “no”; top 1–3 tasks</td><td>Pareto in action</td></tr>\n<tr><td><strong>Deep thinking</strong></td><td>Scheduled solo thinking (Buffett’s empty calendar, Gates’ “think weeks”)</td><td>Better judgment from reflection</td></tr></table>\n<div class=\"bites\">Don’t copy the clock, copy the principle: a night owl with protected, focused hours can outperform an exhausted 5 am riser. Also, many billionaires started with luck, capital and networks that habits can’t replace.</div>\n<h3>How to apply</h3><ul><li>Pick <strong>one</strong> habit, track it for 30 days, then add the next.</li><li>Use the Atomic Habits laws to install it.</li></ul>",
+   "so_what": "Choose the one habit that’s missing in your day. Commit to 20 minutes of it at a fixed time for the next 7 days — e.g. 20 min reading before bed — and tick it off each day."
+  },
+  {
+   "id": "quotes-wall",
+   "title": "Quotes Wall: High-Leverage Quotes (Each with a Use)",
+   "tags": [
+    "quotes",
+    "wisdom",
+    "reference"
+   ],
+   "body": "<p><em>Quotes are paraphrased or widely attributed; confirm the exact wording and source before quoting publicly.</em></p><ol><li>“You have power over your mind — not outside events. Realise this, and you will find strength.” — <strong>Marcus Aurelius</strong></li><li>“The impediment to action advances action. What stands in the way becomes the way.” — <strong>Marcus Aurelius</strong></li><li>“We suffer more often in imagination than in reality.” — <strong>Seneca</strong></li><li>“It is not that we have a short time to live, but that we waste much of it.” — <strong>Seneca</strong></li><li>“He who has a why to live can bear almost any how.” — <strong>Nietzsche (cited by Viktor Frankl)</strong></li><li>“Between stimulus and response there is a space. In that space is our power to choose our response.” — <strong>Often attributed to Viktor Frankl / Stephen Covey</strong></li><li>“We are what we repeatedly do. Excellence, then, is not an act, but a habit.” — <strong>Will Durant (summarising Aristotle)</strong></li><li>“You do not rise to the level of your goals. You fall to the level of your systems.” — <strong>James Clear</strong></li><li>“Every action you take is a vote for the type of person you wish to become.” — <strong>James Clear</strong></li><li>“Seek wealth, not money or status.” — <strong>Naval Ravikant</strong></li><li>“Earn with your mind, not your time.” — <strong>Naval Ravikant</strong></li><li>“Play long-term games with long-term people.” — <strong>Naval Ravikant</strong></li><li>“Invert, always invert.” — <strong>Carl Jacobi (popularised by Charlie Munger)</strong></li><li>“I have nothing to add.” — <strong>Charlie Munger (on avoiding the urge to talk when you have no edge)</strong></li><li>“It’s not supposed to be easy. Anyone who finds it easy is stupid.” — <strong>Charlie Munger</strong></li><li>“Risk comes from not knowing what you’re doing.” — <strong>Warren Buffett</strong></li><li>“Be fearful when others are greedy, and greedy when others are fearful.” — <strong>Warren Buffett</strong></li><li>“The first rule of compounding: never interrupt it unnecessarily.” — <strong>Charlie Munger</strong></li><li>“Doing well with money has a little to do with how smart you are and a lot to do with how you behave.” — <strong>Morgan Housel</strong></li><li>“The most important thing is to stay in the game.” — <strong>Common investing proverb, often cited by Housel</strong></li><li>“The more you sweat in peace, the less you bleed in war.” — <strong>Often attributed to Sun Tzu / military proverb</strong></li><li>“If you can’t explain it simply, you don’t understand it well enough.” — <strong>Often attributed to Albert Einstein (attribution uncertain)</strong></li><li>“Any fool can criticise, condemn and complain — and most fools do.” — <strong>Dale Carnegie</strong></li><li>“The more important a call or action is to our soul’s evolution, the more Resistance we feel.” — <strong>Steven Pressfield</strong></li><li>“Clear thinking requires courage rather than intelligence.” — <strong>Thomas Szasz</strong></li><li>“What gets measured gets managed.” — <strong>Often attributed to Peter Drucker (disputed)</strong></li><li>“Whether you think you can, or you think you can’t — you’re right.” — <strong>Often attributed to Henry Ford</strong></li><li>“You miss 100% of the shots you don’t take.” — <strong>Wayne Gretzky</strong></li><li>“No is not the end of the negotiation, it’s the beginning.” — <strong>Chris Voss</strong></li><li>“The best time to plant a tree was 20 years ago. The second best time is now.” — <strong>Chinese proverb</strong></li></ol><h3>How to use a quote wall</h3><p>A quote only works if it changes behaviour: pick <strong>one</strong> per week, link it to a rule (“Invert, always invert” → pre-mortem before every decision) and review it at the end of the week.</p>",
+   "so_what": "Choose one quote above that stings a little. Write it on a sticky note on your monitor and define one behaviour it should change this week."
+  }
+ ]
+}

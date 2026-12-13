@@ -1,0 +1,52 @@
+/* ============================================================
+   style.css — Injected into every webpage
+   ============================================================
+   This stylesheet is injected into the live page by the
+   browser (declared in manifest.json under content_scripts).
+   
+   It styles the <mark> elements that content.js creates.
+   All classes are namespaced with "smartreader-" to avoid
+   clashing with the page's own CSS.
+   ============================================================ */
+
+/* ── HIGHLIGHT MARK ELEMENT ─────────────────────────────────
+   
+   This is the yellow highlight you'll see on the page.
+   content.js wraps matched sentences in <mark class="smartreader-highlight">.
+   
+   Design choices:
+   - background: semi-transparent golden yellow (not solid — 
+     lets you still read the page's original font color through it)
+   - border-bottom: a solid line for extra visibility
+   - border-radius: slight curve makes it look polished
+   - animation: gentle fade-in so highlights feel intentional
+*/
+.smartreader-highlight {
+  background-color: rgba(245, 197, 24, 0.28) !important;  /* golden, semi-transparent */
+  border-bottom: 2px solid rgba(245, 197, 24, 0.85) !important;
+  border-radius: 3px !important;
+  padding: 1px 0 !important;
+  color: inherit !important;         /* Don't override the page's text color */
+  text-decoration: none !important;
+  cursor: default !important;
+  animation: smartreader-fadein 0.5s ease-out forwards;
+  box-decoration-break: clone !important;         /* Handles multi-line highlights */
+  -webkit-box-decoration-break: clone !important;
+}
+
+/* Fade-in animation for highlights appearing on page */
+@keyframes smartreader-fadein {
+  from {
+    background-color: rgba(245, 197, 24, 0) !important;
+    border-bottom-color: transparent !important;
+  }
+  to {
+    background-color: rgba(245, 197, 24, 0.28) !important;
+    border-bottom-color: rgba(245, 197, 24, 0.85) !important;
+  }
+}
+
+/* Hover: slightly brighter highlight when moused over */
+.smartreader-highlight:hover {
+  background-color: rgba(245, 197, 24, 0.45) !important;
+}

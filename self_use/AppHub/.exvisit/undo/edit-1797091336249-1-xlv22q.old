@@ -1,0 +1,8 @@
+$shell = New-Object -ComObject WScript.Shell
+$exe = "$env:LOCALAPPDATA\AppHub\AppHub.exe"
+Get-Process AppHub -ErrorAction SilentlyContinue | Stop-Process -Force
+Start-Sleep -Seconds 1
+$places = [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Startup')
+Get-ChildItem $places -Filter *.lnk | Where-Object { $shell.CreateShortcut($_.FullName).TargetPath -eq $exe } | Remove-Item
+Remove-Item "$env:LOCALAPPDATA\AppHub" -Recurse -Force -ErrorAction SilentlyContinue
+Write-Host "Removed. Your group lists are kept in $env:APPDATA\AppHub"
