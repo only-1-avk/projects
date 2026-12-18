@@ -1,0 +1,54 @@
+# Start-LocalModel.ps1 - user-level local LLM helper (no admin, no system changes).
+# Starts an Ollama server on a private port if none is running there, then optionally benchmarks a model.
+#   powershell -NoProfile -ExecutionPolicy Bypass -File devkit\ai\Start-LocalModel.ps1 -Model qwen2.5-coder:3b -Benchmark
+#   ... -Stop   stops only the server this script started.
+param(
+    [string]$Model = 'qwen2.5-coder:3b',
+    [int]$Port = 11599,
+    [switch]$Benchmark,
+    [switch]$Stop
+)
+$ErrorActionPreference = 'Stop'
+$ollama = Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama.exe'
+if (-not (Test-Path $ollama)) { throw "Ollama not found at $ollama. Install it from https://ollama.com/download (user install)." }
+$base = "http://127.0.0.1:$Port"
+$pidFile = Join-Path $env:LOCALAPPDATA 'devkit-ollama.pid'
+
+function Test-Server { try { [void](Invoke-RestMethod "$base/api/version" -TimeoutSec 2); $true } catch { $false } }
+
+if ($Stop) {
+    if (Test-Path $pidFile) {
+        $id = [int](Get-Content $pidFile)
+        Stop-Process -Id $id -ErrorAction SilentlyContinue
+        Remove-Item $pidFile -ErrorAction SilentlyContinue
+        Write-Host "Stopped devkit Ollama server (pid $id)."
+    } else { Write-Host 'No devkit-started server to stop.' }
+    return
+}
+
+if (-not (Test-Server)) {
+    $env:OLLAMA_HOST = "127.0.0.1:$Port"
+    $p = Start-Process -FilePath $ollama -ArgumentList 'serve' -WindowStyle Hidden -PassThru
+    Set-Content $pidFile $p.Id
+    for ($i = 0; $i -lt 30 -and -not (Test-Server); $i++) { Start-Sleep -Milliseconds 500 }
+    if (-not (Test-Server)) { throw 'Server did not start within 15 s.' }
+    Write-Host "Started Ollama on $base (pid $($p.Id))."
+} else { Write-Host "Server already running on $base." }
+
+$env:OLLAMA_HOST = "127.0.0.1:$Port"
+$have = (Invoke-RestMethod "$base/api/tags").models.name
+if ($have -notcontains $Model) {
+    Write-Host "Model $Model not present. Pull it with:  ollama pull $Model  (downloads several GB into your user profile)."
+    return
+}
+
+if ($Benchmark) {
+    $body = @{ model = $Model; prompt = 'Write a PowerShell function that lists files older than 30 days.'
+               stream = $false; options = @{ num_predict = 200; num_ctx = 4096 } } | ConvertTo-Json
+    $r = Invoke-RestMethod "$base/api/generate" -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 300
+    $tps = [math]::Round($r.eval_count / ($r.eval_duration / 1e9), 1)
+    $ps = (Invoke-RestMethod "$base/api/ps").models | Where-Object name -eq $Model | Select-Object -First 1
+    $vram = if ($ps) { [math]::Round($ps.size_vram / 1GB, 2) } else { 'n/a' }
+    $total = if ($ps) { [math]::Round($ps.size / 1GB, 2) } else { 'n/a' }
+    Write-Host "$Model : $tps tok/s  | model in GPU memory: $vram GB of $total GB"
+}

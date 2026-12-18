@@ -1,10 +1,12 @@
-# Study Hub
+# Study Hub v2.1
 
-Open `index.html` in any browser. No install, no server.
+Open `index.html` in any browser. No install, no server, no build step.
 
-- Dates: Week 1 starts Mon 7 Dec 2026, Week 8 ends Sun 31 Jan 2027. Change the start on the Progress page.
-- Progress and notes are saved in this browser. Use Progress > Export to back them up.
-- Today reopens the last plan day you visited; it starts at Day 1 if you have not selected a day yet.
-- `node tools/check-integrity.js` checks link ids, time blocks, skills, glossary and program numbers.
+- Plan: 3 phases, 19 Dec 2026 to 28 Mar 2027, about 5 units a week. A unit is one module day, written `W1.D2`.
+- No start date and no current-date logic: **Next up** shows the first unit you have not finished.
+- Calendar, phases, Phase 3 drills, routine, rules and job track live in `data/schedule.js`.
+- Progress and notes are saved in this browser (`localStorage` key `studyhub.v1`, same as v1, so old ticks carry over). Use Progress > Export to back up.
+- `node tools/check-integrity.js` checks resource ids, blocks, schedule, skills and glossary.
 - `node tools/check-links.js` opens every link and lists dead ones (run it on your own computer).
-- Add a link: add one row to `data/resources.js`, then use its id in a week file.
+- Keyboard: `/` search, `n` next up, `p` plan, `c` calendar, `j`/`k` next/previous unit, `?` all shortcuts.
+- v2.1 (18 Dec 2026): gaps from a job-listing check added as "B+" add-on blocks (Django/DRF, MCP and AI coding tools, Kubernetes on kind with Helm, Azure awareness, LangGraph, LoRA). Redis, Celery and Kafka builds in W5 are trimmed to Aware level and shown as optional. See `trim` and `addons` in `data/schedule.js`.

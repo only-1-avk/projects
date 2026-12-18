@@ -127,7 +127,18 @@ HUB.res2 = [
   ["hfdocs","Hugging Face docs","https://huggingface.co/docs","ai","Models, datasets, transformers.","","w"],
   /* Career */
   ["starmethod","STAR method guide","https://www.themuse.com/advice/star-interview-method","jobs","Structure behavioural answers.","","w"],
-  ["negotiate","Negotiating a tech offer (Levels.fyi guide)","https://www.levels.fyi/blog/","jobs","Compare offers and negotiate.","","w"]
+  ["negotiate","Negotiating a tech offer (Levels.fyi guide)","https://www.levels.fyi/blog/","jobs","Compare offers and negotiate.","","w"],
+  /* ---- v2.1 additions from the job-listing check (18 Dec 2026; links not yet verified live) ---- */
+  ["djangotut","Django tutorial (official)","https://docs.djangoproject.com/en/stable/intro/tutorial01/","learn","Polls app tutorial, parts 1-7.","","w"],
+  ["drfquick","Django REST Framework quickstart","https://www.django-rest-framework.org/tutorial/quickstart/","learn","Serializers, viewsets, routers.","","w"],
+  ["azaws","Azure for AWS professionals","https://learn.microsoft.com/en-us/azure/architecture/aws-professional/","learn","Service-by-service AWS to Azure map.","","w"],
+  ["kind","kind (Kubernetes in Docker)","https://kind.sigs.k8s.io/","tools","Local Kubernetes cluster in Docker.","",""],
+  ["peft","Hugging Face PEFT (LoRA)","https://huggingface.co/docs/peft","ai","Parameter-efficient fine-tuning library.","","w"],
+  ["mcppy","MCP Python SDK","https://github.com/modelcontextprotocol/python-sdk","ai","Build MCP servers in Python.","","w"],
+  ["claudecode","Claude Code","https://www.anthropic.com/claude-code","tools","Agentic coding tool in the terminal.","","w"],
+  ["copilot","GitHub Copilot","https://github.com/features/copilot","tools","AI pair programmer in the editor.","","w"],
+  ["reactlearn","React: Learn","https://react.dev/learn","learn","Official React tutorial.","","w"],
+  ["springrest","Spring guide: REST service","https://spring.io/guides/gs/rest-service","learn","Build a REST API with Spring Boot.","","w"]
 ];
 HUB.res2.forEach(function (r) {
   HUB.res.push(r);

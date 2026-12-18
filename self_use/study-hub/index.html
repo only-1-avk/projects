@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study Hub</title>
+<title>Study Hub v2</title>
+<meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <button id="menu" class="icon" aria-label="Toggle menu">Menu</button>
-  <a class="brand" href="#/today">Study Hub</a>
+  <a class="brand" href="#/next"><span class="pr">~/</span>study-hub <span class="ver">v2.1</span></a>
   <div class="search">
-    <input id="q" type="search" placeholder="Search topics, tools, links (press /)" autocomplete="off" aria-label="Search">
+    <input id="q" type="search" placeholder="search units, skills, commands, links   [/]" autocomplete="off" aria-label="Search">
     <div id="results" hidden></div>
   </div>
   <div class="overall" title="Overall progress"><div class="bar"><span id="overallBar" class="fill"></span></div><span id="overallPct">0%</span></div>
@@ -34,9 +35,11 @@
 <script src="data/glossary.js"></script>
 <script src="data/standards.js"></script>
 <script src="data/skills.js"></script>
+<script src="data/schedule.js"></script>
 <script src="js/core.js"></script>
 <script src="js/views.js"></script>
 <script src="js/views2.js"></script>
+<script src="js/plan.js"></script>
 <script>HUB.boot();</script>
 </body>
 </html>

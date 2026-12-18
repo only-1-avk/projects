@@ -33,189 +33,7 @@
   }
   function td(x, cls) { return h("td", { class: cls || "" }, x); }
   function mono(x) { return h("code", { class: "m", text: x }); }
-  /* ---------- Today ---------- */
-  V.today = function (p) {
-    var total = H.config.weeks * 7, w, di, lastDay = H.state.lastDay;
-    if (p.length >= 2 && validPlanIndex(p[0], 1, H.config.weeks) && validPlanIndex(p[1], 0, 6)) { w = +p[0]; di = +p[1]; }
-    else if (lastDay && validPlanIndex(lastDay.week, 1, H.config.weeks) && validPlanIndex(lastDay.day, 0, 6)) { w = +lastDay.week; di = +lastDay.day; }
-    else { w = 1; di = 0; }
-    if (!lastDay || lastDay.week !== w || lastDay.day !== di) {
-      H.state.lastDay = { week: w, day: di };
-      H.store.save();
-    }
-    var g = (w - 1) * 7 + di, plan = H.plan[w - 1], day = plan.days[di], date = H.dateOf(w, di);
-    var slots = H.slotsFor(di);
-    var root = h("div", { class: "page today" });
-    root.appendChild(h("header", { class: "dayhead" },
-      h("div", null,
-        h("h1", { text: H.fmt(date, true) }),
-        h("p", { class: "lead", text: "Week " + w + ", day " + (g + 1) + " of " + total + ". " + day.f + "." }),
-        h("p", { class: "phase", text: phaseOf(w) + ": " + plan.title })),
-      h("div", { class: "daynav" },
-        g > 0 ? h("a", { class: "btn", href: "#/today/" + Math.floor((g - 1) / 7 + 1) + "/" + ((g - 1) % 7) }, "Previous day") : null,
-        g < total - 1 ? h("a", { class: "btn", href: "#/today/" + Math.floor((g + 1) / 7 + 1) + "/" + ((g + 1) % 7) }, "Next day") : null,
-        h("a", { class: "btn", href: "#/week/" + w }, "This week"))));
-    root.appendChild(h("div", { class: "dayprog" }, bar("day:" + w + ":" + di), h("span", { class: "small", "data-live": "day:" + w + ":" + di })));
-    root.appendChild(h("p", { class: "minimum" }, h("b", { text: "Daily minimum: " }), "one coding task, one Git commit, one 5-line note. Do these even on a bad day."));
-
-    var board = h("section", { class: "board", "aria-label": "Time slots for the day" });
-    slots.forEach(function (s) {
-      var b = day.b[s.key];
-      var row = h("article", { class: "slot" });
-      row.appendChild(h("div", { class: "when" },
-        h("div", { class: "clock", text: s.time }),
-        h("div", { class: "sname", text: s.name }),
-        h("div", { class: "shours", text: s.hours + (s.hours === 1 ? " hour" : " hours") })));
-      var body = h("div", { class: "work" });
-      body.appendChild(h("h3", { text: b.t }));
-      if (s.key === "of") body.appendChild(h("p", { class: "hint", text: "Browser only, nothing to install. If a site is blocked, use the next link in the list." }));
-      var ul = h("ul", { class: "tasks" });
-      b.k.forEach(function (t, i) { ul.appendChild(h("li", null, check(["t", w, di, s.key, i].join("."), t))); });
-      body.appendChild(ul);
-      body.appendChild(chips(b.r));
-      row.appendChild(body);
-      board.appendChild(row);
-    });
-    root.appendChild(board);
-
-    var key = "day." + w + "." + di;
-    var ta = h("textarea", { id: "dayNote", rows: 4, placeholder: "Five lines: what I did, what broke, what I fixed, what I will redo tomorrow." });
-    ta.value = H.state.notes[key] || "";
-    ta.addEventListener("input", function () { H.store.setNote(key, ta.value); });
-    root.appendChild(h("section", { class: "notebox" }, h("h2", { text: "Day note" }), h("label", { for: "dayNote", class: "small", text: "Saved in this browser as you type." }), ta));
-    if (!H.storeOk) root.appendChild(h("p", { class: "banner", text: "This browser is not saving progress (private window or blocked storage). Use Progress, then Export, before you close the tab." }));
-    return root;
-  };
-  function validPlanIndex(value, min, max) {
-    var n = Number(value);
-    return isFinite(n) && Math.floor(n) === n && n >= min && n <= max;
-  }
-  function phaseOf(w) {
-    var name = "";
-    H.config.phases.forEach(function (p) { if (w >= p.from && w <= p.to) name = p.name; });
-    return name;
-  }
-
-  /* ---------- Plan ---------- */
-  V.plan = function () {
-    var root = h("div", { class: "page" });
-    root.appendChild(pageHead("8-week plan", H.fmt(H.dateOf(1, 0), true) + " to " + H.fmt(H.dateOf(H.config.weeks, 6), true) + ". Week 1 and 2 are base and tools only. DSA and system design start in Week 3."));
-    var last = "";
-    H.plan.forEach(function (wk) {
-      var ph = phaseOf(wk.n);
-      if (ph !== last) { root.appendChild(h("h2", { class: "phasehead", text: ph })); last = ph; }
-      var cells = h("div", { class: "cells" }, wk.days.map(function (d, i) {
-        var g = (wk.n - 1) * 7 + i;
-        return h("a", { class: "cell", href: "#/today/" + wk.n + "/" + i, "data-live": "dayc:" + wk.n + ":" + i, title: H.dayNames[i] + " " + H.fmt(H.dateOf(wk.n, i)) + ": " + d.f },
-          h("span", { class: "dn", text: H.dayNames[i] }), h("span", { class: "dd", text: String(H.dateOf(wk.n, i).getDate()) }));
-      }));
-      root.appendChild(h("section", { class: "weekrow" },
-        h("div", { class: "wl" },
-          h("a", { class: "wtitle", href: "#/week/" + wk.n }, "Week " + wk.n + ": " + wk.title),
-          h("p", { class: "small", text: H.fmt(H.dateOf(wk.n, 0)) + " to " + H.fmt(H.dateOf(wk.n, 6)) }),
-          h("p", { text: wk.theme }),
-          h("div", { class: "dayprog" }, bar("week:" + wk.n), h("span", { class: "small", "data-live": "week:" + wk.n }))),
-        cells));
-    });
-    return root;
-  };
-  /* day cells use a 'dayc' live key */
-  var oldRefresh = H.refreshProgress;
-  H.refreshProgress = function () {
-    oldRefresh();
-    document.querySelectorAll("[data-live^='dayc:']").forEach(function (el) {
-      var q = el.getAttribute("data-live").split(":"), s = H.dayStats(+q[1], +q[2]), pp = H.pct(s);
-      el.style.setProperty("--p", pp + "%");
-      el.classList.toggle("full", pp === 100);
-    });
-  };
-
-  V.week = function (p) {
-    var n = +p[0]; if (!(n >= 1 && n <= H.config.weeks)) n = 1;
-    var wk = H.plan[n - 1], root = h("div", { class: "page" });
-    root.appendChild(pageHead("Week " + n + ": " + wk.title, H.fmt(H.dateOf(n, 0), true) + " to " + H.fmt(H.dateOf(n, 6), true) + ". " + phaseOf(n) + ".",
-      h("div", { class: "daynav" },
-        n > 1 ? h("a", { class: "btn", href: "#/week/" + (n - 1) }, "Previous week") : null,
-        n < H.config.weeks ? h("a", { class: "btn", href: "#/week/" + (n + 1) }, "Next week") : null,
-        h("a", { class: "btn", href: "#/plan" }, "All weeks"))));
-    root.appendChild(h("p", { class: "lead", text: wk.theme }));
-    root.appendChild(h("div", { class: "dayprog" }, bar("week:" + n), h("span", { class: "small", "data-live": "week:" + n })));
-    root.appendChild(h("div", { class: "two" },
-      h("section", null, h("h2", { text: "By the end of this week you can" }), h("ul", { class: "plain" }, wk.outcomes.map(function (o) { return h("li", { text: o }); }))),
-      h("section", null, h("h2", { text: "Deliverable" }), h("p", { text: wk.deliverable }),
-        h("h2", { text: "Proof it is done" }), h("div", null, wk.proof.map(function (x, i) { return check("w." + n + ".proof." + i, x); })))));
-    root.appendChild(h("h2", { text: "Days" }));
-    root.appendChild(h("div", { class: "daylist" }, wk.days.map(function (d, i) {
-      var st = H.dayStats(n, i);
-      return h("a", { class: "dayitem", href: "#/today/" + n + "/" + i },
-        h("b", { text: H.dayNames[i] + " " + H.fmt(H.dateOf(n, i)) }),
-        h("span", { text: d.f }),
-        h("small", { "data-live": "day:" + n + ":" + i, text: st.done + " of " + st.total + " tasks" }));
-    })));
-    return root;
-  };
-
-  /* ---------- Progress ---------- */
-  V.progress = function () {
-    var root = h("div", { class: "page" }), all = H.allStats();
-    root.appendChild(pageHead("Progress", "Everything is saved in this browser. Export a backup every Sunday."));
-    root.appendChild(h("div", { class: "stats" },
-      stat("Tasks done", all.done + " of " + all.total),
-      stat("Overall", H.pct(all) + "%"),
-      stat("Active days", activeDays() + ""),
-      stat("Current streak", streak() + " days"),
-      stat("DSA problems", dsaDone() + " of " + dsaTotal()),
-      stat("Programs", progDone() + " of " + H.programs.length),
-      stat("Designs practised", designDone() + " of " + H.design.designs.length)));
-    root.appendChild(h("h2", { text: "By week" }));
-    root.appendChild(h("div", { class: "weeklist" }, H.plan.map(function (wk) {
-      return h("a", { class: "wk", href: "#/week/" + wk.n }, h("b", { text: "Week " + wk.n }), h("span", { text: wk.title }), bar("week:" + wk.n), h("small", { "data-live": "week:" + wk.n }));
-    })));
-    root.appendChild(h("h2", { text: "Settings and backup" }));
-    var date = h("input", { type: "date", id: "startDate", value: H.state.start });
-    date.addEventListener("change", function () {
-      var d = H.parseDate(date.value);
-      if (isNaN(d)) return;
-      H.state.start = date.value; H.store.save(); H.render();
-    });
-    var imp = h("input", { type: "file", accept: "application/json", id: "importFile", class: "hidden" });
-    imp.addEventListener("change", function () {
-      var f = imp.files[0]; if (!f) return;
-      var r = new FileReader();
-      r.onload = function () {
-        try { var s = JSON.parse(r.result); if (!s || typeof s !== "object" || !s.done) throw new Error("bad"); H.state = Object.assign(H.state, s); H.store.save(); H.render(); }
-        catch (e) { msg.textContent = "That file is not a Study Hub backup."; }
-      };
-      r.readAsText(f);
-    });
-    var msg = h("p", { class: "small", role: "status" });
-    var exp = h("button", { class: "btn", type: "button", text: "Export backup" });
-    exp.addEventListener("click", function () {
-      var blob = new Blob([JSON.stringify(H.state, null, 2)], { type: "application/json" });
-      var a = h("a", { href: URL.createObjectURL(blob), download: "study-hub-backup-" + new Date().toISOString().slice(0, 10) + ".json" });
-      document.body.appendChild(a); a.click(); a.remove(); msg.textContent = "Backup saved to your downloads folder.";
-    });
-    var reset = h("button", { class: "btn danger", type: "button", text: "Reset all progress" });
-    reset.addEventListener("click", function () {
-      if (window.confirm("Delete all ticks and notes in this browser? Export a backup first if unsure.")) { H.state.done = {}; H.state.notes = {}; H.store.save(); H.render(); }
-    });
-    root.appendChild(h("div", { class: "settings" },
-      h("label", { class: "field", for: "startDate" }, "Week 1 starts on (choose a Monday)", date),
-      h("div", { class: "row" }, exp, h("label", { class: "btn", for: "importFile" }, "Import backup"), imp, reset), msg,
-      h("p", { class: "small", text: H.storeOk ? "Storage works in this browser." : "Storage is blocked in this browser. Progress will be lost when you close the tab; use Export." })));
-    return root;
-  };
   function stat(k, v) { return h("div", { class: "stat" }, h("b", { text: v }), h("span", { text: k })); }
-  function activeDays() { var n = 0; for (var g = 0; g < H.config.weeks * 7; g++) if (H.dayStats(Math.floor(g / 7) + 1, g % 7).done > 0) n++; return n; }
-  function streak() {
-    var idx = Math.min(H.dayIndexOfToday(), H.config.weeks * 7 - 1), n = 0;
-    if (idx < 0) return 0;
-    for (var g = idx; g >= 0; g--) {
-      var s = H.dayStats(Math.floor(g / 7) + 1, g % 7);
-      if (s.done > 0) n++; else if (g === idx) continue; else break;
-    }
-    return n;
-  }
   function dsaTotal() { var n = 0; H.dsa.patterns.forEach(function (p) { n += p.problems.length; }); return n; }
   function dsaDone() { var n = 0; H.dsa.patterns.forEach(function (p) { p.problems.forEach(function (_, i) { if (H.state.done["p:" + p.id + ":" + i]) n++; }); }); return n; }
   function progDone() { var n = 0; H.programs.forEach(function (p) { if (H.state.done["g:" + p[0]]) n++; }); return n; }
@@ -235,7 +53,7 @@
       root.appendChild(h("div", { class: "chips" }, [H.chip("neetmap"), H.chip("neet150"), H.chip("leetcode"), H.chip("visualgo"), H.chip("bigo")]));
       H.dsa.patterns.forEach(function (pt) {
         var done = 0; pt.problems.forEach(function (_, i) { if (H.state.done["p:" + pt.id + ":" + i]) done++; });
-        var sum = h("summary", null, h("b", { text: pt.name }), h("span", { class: "meta", text: "Week " + pt.week }), h("span", { class: "meta count", id: "cnt_" + pt.id, text: done + " of " + pt.problems.length }));
+        var sum = h("summary", null, h("b", { text: pt.name }), h("span", { class: "meta", text: "Module W" + pt.week }), h("span", { class: "meta count", id: "cnt_" + pt.id, text: done + " of " + pt.problems.length }));
         var d = h("details", { id: pt.id, open: open === pt.id }, sum);
         d.appendChild(h("p", { text: pt.idea }));
         d.appendChild(h("p", { class: "small" }, h("b", { text: "Cost: " }), pt.cost));
@@ -315,7 +133,7 @@
     } else if (t === "designs") {
       root.appendChild(h("p", { class: "lead", text: "Tick a design when you can explain it aloud in 35 minutes without notes. " + designDone() + " of 12 done." }));
       D.designs.forEach(function (d) {
-        var det = h("details", { id: "sd" + d.n }, h("summary", null, h("b", { text: d.n + ". " + d.name }), h("span", { class: "meta", text: "Week " + d.week })));
+        var det = h("details", { id: "sd" + d.n }, h("summary", null, h("b", { text: d.n + ". " + d.name }), h("span", { class: "meta", text: "Module W" + d.week })));
         det.appendChild(h("p", { text: d.ask }));
         det.appendChild(check("sd:" + d.n, "I can explain this design aloud without notes"));
         [["Requirements", d.req], ["API", d.api], ["Data", d.data], ["Core design", d.core], ["Deep dive", d.deep], ["What can go wrong", d.fails]].forEach(function (s) {
@@ -468,4 +286,6 @@
     draw();
     return root;
   };
+  H.ui = { check: check, bar: bar, tabs: tabs, copyBtn: copyBtn, code: code, pageHead: pageHead, chips: chips, table: table, td: td, mono: mono, stat: stat,
+    dsaTotal: dsaTotal, dsaDone: dsaDone, progDone: progDone, designDone: designDone };
 })();

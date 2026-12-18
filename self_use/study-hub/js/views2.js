@@ -14,7 +14,7 @@
     return lab;
   }
   function totalText() { var rows = allRows(); return counts(rows) + " of " + rows.length + " skills ticked"; }
-  function whenText(r) { return r.w ? h("a", { href: "#/week/" + r.w, text: "Week " + r.w }) : h("span", { class: "tag ext", text: "Extension queue" }); }
+  function whenText(r) { return r.w ? h("a", { href: "#/week/" + r.w, text: "Module W" + r.w }) : h("span", { class: "tag ext", text: "Extension queue" }); }
 
   function skillTable(rows) {
     var tb = h("tbody");
@@ -33,7 +33,7 @@
     var cur = p[0] || "overview", root = h("div", { class: "page" });
     var rows = allRows(), queue = rows.filter(function (r) { return !r.w; });
     root.appendChild(h("header", { class: "phead" }, h("h1", { text: "Skill map" }),
-      h("p", { class: "lead", text: rows.length + " skills in " + H.skillAreas.length + " areas. Skills with a week are in the 8-week plan. The extension queue is the rest: take as long as you need, in the order shown, so nothing is missing when an interviewer asks." }),
+      h("p", { class: "lead", text: rows.length + " skills in " + H.skillAreas.length + " areas. Skills with a module are taught in Phases 1-3 (modules W1-W8). The extension queue is the rest: take as long as you need, in the order shown, so nothing is missing when an interviewer asks." }),
       h("p", { class: "small", id: "skTotal", text: totalText() })));
     var items = [["overview", "Overview"]].concat(H.skillAreas.map(function (a) { return [slug(a.name), a.name]; })).concat([["queue", "Extension queue (" + queue.length + ")"]]);
     root.appendChild(h("nav", { class: "tabs wrap" }, items.map(function (t) { return h("a", { href: "#/skills/" + t[0], class: t[0] === cur ? "on" : "" }, t[1]); })));
@@ -51,17 +51,17 @@
         h("thead", null, h("tr", null, ["Area", "Skills", "Build", "Practise", "Aware", "In extension queue", "Progress", "Why it matters"].map(function (x) { return h("th", { text: x }); }))), tb)));
       root.appendChild(h("h2", { text: "Depth levels" }));
       root.appendChild(h("ul", { class: "plain" }, Object.keys(DEPTH).map(function (k) { return h("li", null, h("b", { text: k + ": " }), DEPTH[k] + "."); })));
-      root.appendChild(h("h2", { text: "Week by week" }));
+      root.appendChild(h("h2", { text: "Module by module" }));
       var wk = h("tbody");
       H.plan.forEach(function (w) {
         var list = rows.filter(function (r) { return r.w === w.n; });
-        wk.appendChild(h("tr", null, h("td", null, h("a", { href: "#/week/" + w.n, text: "Week " + w.n + ": " + w.title })), h("td", { text: list.map(function (r) { return r.n; }).join("; ") })));
+        wk.appendChild(h("tr", null, h("td", null, h("a", { href: "#/week/" + w.n, text: "W" + w.n + ": " + w.title })), h("td", { text: list.map(function (r) { return r.n; }).join("; ") })));
       });
-      root.appendChild(h("div", { class: "tw" }, h("table", null, h("thead", null, h("tr", null, ["Week", "Skills taught"].map(function (x) { return h("th", { text: x }); }))), wk)));
+      root.appendChild(h("div", { class: "tw" }, h("table", null, h("thead", null, h("tr", null, ["Module", "Skills taught"].map(function (x) { return h("th", { text: x }); }))), wk)));
       return root;
     }
     if (cur === "queue") {
-      root.appendChild(h("p", { class: "lead", text: "Work through these after Week 8, or fit them into weekend 12–2 PM and 10:30 PM slots when a day finishes early. Do the Practise items first, then Aware." }));
+      root.appendChild(h("p", { class: "lead", text: "Work through these after 28 Mar, or in a slot when a unit finishes early. Do the Practise items first, then Aware." }));
       var ordered = queue.slice().sort(function (a, b) { var o = { Build: 0, Practise: 1, Aware: 2 }; return o[a.d] - o[b.d]; });
       root.appendChild(skillTable(ordered));
       return root;

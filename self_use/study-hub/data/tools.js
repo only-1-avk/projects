@@ -161,12 +161,12 @@ HUB.tools = {
       ["docker compose down -v", "Stop and remove containers and volumes"]
     ]},
     { name: "Postgres in Docker", items: [
-      ["docker run -d --name pg -e POSTGRES_PASSWORD=dev -p 5432:5432 -v pgdata:/var/lib/postgresql/data postgres:16", "Start Postgres with a volume so data survives restarts"],
+      ["docker run -d --name pg -e POSTGRES_PASSWORD=dev -p 5432:5432 -v pgdata:/var/lib/postgresql/data postgres:17", "Start Postgres with a volume so data survives restarts"],
       ["docker exec -it pg psql -U postgres", "Open psql"],
       ["docker exec -i pg psql -U postgres -d study < schema.sql", "Run a SQL file"]
     ]}
   ],
-  dockerfile: "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd -m appuser\nUSER appuser\nEXPOSE 8000\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]",
+  dockerfile: "FROM python:3.13-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd -m appuser\nUSER appuser\nEXPOSE 8000\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]",
   psql: [
     ["\\l", "List databases"], ["\\c dbname", "Connect to a database"], ["\\dt", "List tables"], ["\\d table", "Describe a table"],
     ["\\di", "List indexes"], ["\\x", "Toggle expanded output"], ["\\timing", "Show query time"], ["\\i file.sql", "Run a SQL file"],

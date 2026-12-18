@@ -29,12 +29,12 @@
   /* ---------- storage ---------- */
   var KEY = "studyhub.v1";
   var mem = null;
-  H.state = { start: H.config.start, lastDay: { week: 1, day: 0 }, done: {}, notes: {}, theme: "" };
+  H.state = { done: {}, notes: {}, theme: "" };
   H.store = {
     load: function () {
       try {
         var raw = window.localStorage.getItem(KEY);
-        if (raw) { var s = JSON.parse(raw); H.state = Object.assign(H.state, s); H.state.done = s.done || {}; H.state.notes = s.notes || {}; }
+        if (raw) { var s = JSON.parse(raw); delete s.start; H.state = Object.assign(H.state, s); H.state.done = s.done || {}; H.state.notes = s.notes || {}; }
         H.storeOk = true;
       } catch (e) { H.storeOk = false; if (mem) H.state = mem; }
     },
@@ -54,18 +54,9 @@
     }
   };
 
-  /* ---------- dates ---------- */
-  H.parseDate = function (s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); };
-  H.dayMs = 86400000;
-  H.startDate = function () { return H.parseDate(H.state.start || H.config.start); };
-  H.dateOf = function (week, day) { var d = H.startDate(); d.setDate(d.getDate() + (week - 1) * 7 + day); return d; };
-  H.dayIndexOfToday = function () {
-    var t = new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-    return Math.round((t - H.startDate()) / H.dayMs);
-  };
-  H.fmt = function (d, long) {
-    return d.toLocaleDateString("en-IN", long ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "short" });
-  };
+  /* ---------- labels (no clock, no start date: the plan uses fixed labels from data/schedule.js) ---------- */
+  H.uid = function (w, d) { return "W" + w + ".D" + d; };
+  H.unitHref = function (w, d) { return "#/unit/" + w + "/" + d; };
   H.dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   H.slotsFor = function (di) { return di < 5 ? H.config.weekdaySlots : H.config.weekendSlots; };
 
@@ -77,12 +68,16 @@
     return h("a", { class: "chip", href: r.url, target: "_blank", rel: "noopener noreferrer", title: r.note }, r.name);
   };
   H.lcUrl = function (name) { return "https://leetcode.com/problemset/?search=" + encodeURIComponent(name); };
+  H.trimOf = function (w, di) { var V = H.v2 || {}; return (V.trim || {})[w + "." + (di + 1)] || {}; };
+  H.addonOf = function (w, di) { var V = H.v2 || {}; return (V.addons || {})[w + "." + (di + 1)] || null; };
   H.taskIds = function (w, di) {
-    var out = [], day = H.plan[w - 1].days[di];
+    var out = [], day = H.plan[w - 1].days[di], trim = H.trimOf(w, di), add = H.addonOf(w, di);
     H.slotsFor(di).forEach(function (s) {
+      if (trim[s.key]) return;
       var b = day.b[s.key];
       b.k.forEach(function (_, i) { out.push(["t", w, di, s.key, i].join(".")); });
     });
+    if (add) add.k.forEach(function (_, i) { out.push(["x", w, di, i].join(".")); });
     return out;
   };
   H.dayStats = function (w, di) {
@@ -121,19 +116,22 @@
   /* ---------- router ---------- */
   H.views = {};
   H.nav = [
-    ["Plan", [["today", "Today"], ["plan", "8-week plan"], ["progress", "Progress"]]],
+    ["Plan", [["next", "Next up"], ["plan", "3-phase plan"], ["calendar", "Calendar"], ["phase3", "Phase 3 drills"], ["modules", "Modules"], ["rules", "Routine and rules"], ["jobs", "Job track"], ["progress", "Progress"]]],
     ["Reference", [["skills", "Skill map"], ["dsa", "DSA"], ["design", "System design"], ["git", "Git, CMD and tools"], ["programs", "Python programs"]]],
-    ["Library", [["hub", "Resource hub"], ["practice", "Practice sites"], ["glossary", "Standards and protocols"]]]
+    ["Library", [["hub", "Resource hub"], ["practice", "Practice sites"], ["glossary", "Standards and protocols"]]],
+    ["Dev", [["dev", "Developer details"]]]
   ];
   H.go = function (hash) { if (location.hash === "#" + hash) H.render(); else location.hash = hash; };
   H.render = function () {
-    var raw = (location.hash || "#/today").replace(/^#\/?/, ""), parts = raw.split("/");
-    var name = parts[0] || "today", main = document.getElementById("main");
-    var view = H.views[name] || H.views.today;
+    H.curUnit = null;
+    var raw = (location.hash || "#/next").replace(/^#\/?/, ""), parts = raw.split("/");
+    var name = parts[0] || "next", main = document.getElementById("main");
+    if (name === "today") name = "unit";
+    var view = H.views[name] || H.views.next;
     main.textContent = "";
     var out = view(parts.slice(1));
     if (out) main.appendChild(out);
-    document.querySelectorAll("#rail a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-route") === (H.views[name] ? name : "today")); });
+    document.querySelectorAll("#rail a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-route") === (H.views[name] ? (name === "unit" ? "calendar" : name === "week" ? "modules" : name) : "next")); });
     document.body.classList.remove("nav-open");
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
@@ -156,8 +154,8 @@
     H.tools.gitGroups.forEach(function (g) { g.items.forEach(function (i) { idx.push({ k: "Git", t: i[0], s: i[1], route: "git/git", q: (i[0] + " " + i[1]).toLowerCase() }); }); });
     H.tools.cmdGroups.forEach(function (g) { g.items.forEach(function (i) { idx.push({ k: "Command line", t: i[0] + ": " + i[1], s: i[2] + " | " + i[3], route: "git/cmd", q: (i[0] + " " + i[1] + " " + i[2] + " " + i[3]).toLowerCase() }); }); });
     H.plan.forEach(function (w) {
-      idx.push({ k: "Week " + w.n, t: w.title, s: w.theme, route: "week/" + w.n, q: (w.title + " " + w.theme).toLowerCase() });
-      w.days.forEach(function (d, i) { idx.push({ k: "Week " + w.n + " " + H.dayNames[i], t: d.f, s: "", route: "today/" + w.n + "/" + i, q: (d.f + " " + w.title).toLowerCase() }); });
+      idx.push({ k: "Module W" + w.n, t: w.title, s: w.theme, route: "week/" + w.n, q: ("w" + w.n + " " + w.title + " " + w.theme).toLowerCase() });
+      w.days.forEach(function (d, i) { var u = H.uid(w.n, i + 1); idx.push({ k: "Unit " + u, t: d.f, s: w.title, route: "unit/" + w.n + "/" + (i + 1), q: (u + " " + d.f + " " + w.title).toLowerCase() }); });
     });
     H.index = idx;
   };
@@ -195,17 +193,23 @@
     box.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { closeList(); box.blur(); } });
     document.addEventListener("click", function (ev) { if (!ev.target.closest(".search")) closeList(); });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); box.focus(); }
+      if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (ev.key === "/") { ev.preventDefault(); box.focus(); return; }
+      if (ev.key === "?") { ev.preventDefault(); H.go("/dev/keys"); return; }
+      var map = { n: "/next", p: "/plan", c: "/calendar", g: "/progress", d: "/dsa", s: "/design", t: "/rules" };
+      if (map[ev.key]) { ev.preventDefault(); H.go(map[ev.key]); return; }
+      if ((ev.key === "j" || ev.key === "k") && H.curUnit) {
+        var btn = document.querySelector(ev.key === "j" ? "[data-nav=next]" : "[data-nav=prev]");
+        if (btn) btn.click();
+      }
     });
     document.getElementById("menu").addEventListener("click", function () { document.body.classList.toggle("nav-open"); });
     document.getElementById("themeBtn").addEventListener("click", function () {
-      var cur = document.documentElement.getAttribute("data-theme");
-      var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      H.state.theme = dark ? "light" : "dark"; H.store.save(); H.applyTheme();
+      H.state.theme = H.state.theme === "light" ? "dark" : "light"; H.store.save(); H.applyTheme();
     });
   };
   H.applyTheme = function () {
-    if (H.state.theme) document.documentElement.setAttribute("data-theme", H.state.theme);
+    if (H.state.theme === "light") document.documentElement.setAttribute("data-theme", "light");
     else document.documentElement.removeAttribute("data-theme");
   };
 
