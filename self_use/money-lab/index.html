@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Money Lab tracker</title>
+<meta name="claude:search" content="A personal side-income hub with three tracks in one place: a client and pitching pipeline with follow-ups, a product pipeline from idea to paying users with an idea scorer, a plan for a personal service website, a small gigs section, and money helpers such as an income log, price calculator, subscriptions, weekly check and tax notes. Like a freelancer CRM, product board and finance log combined, laid out along a metro-line plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#eef1f5);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#262c36);--card:light-dark(#f6f7f9,#161b23);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--blue)}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.6vw,34px);margin-bottom:6px}h3{font-size:19px;margin-bottom:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--blue);color:#fff;padding:26px 0 20px}
+header p{margin:6px 0 0;max-width:75ch;opacity:.92}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.13);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.kpi span{font-size:13px;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px 0}
+nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+nav a:hover{background:var(--card)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+section{padding:30px 0 40px}
+section[hidden]{display:none}
+p.lead{color:var(--mute);margin:0 0 18px;max-width:78ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.mt{margin-top:22px}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mute);font-weight:600}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.x{background:transparent;color:var(--mute);padding:4px 10px;min-height:36px;font-weight:600}
+td select{min-height:36px;padding:4px 8px;margin:0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.status{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:1em}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;border-radius:7px}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:10px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
+.funnel{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.funnel div{flex:1 1 90px;background:var(--bg);border-radius:10px;padding:8px 10px;border-top:6px solid var(--c)}
+.funnel b{display:block;font-size:24px;font-weight:800}
+.funnel span{font-size:13px;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.col{background:var(--card);border-radius:12px;padding:10px;border-top:6px solid var(--c)}
+.col h3{font-size:16px}
+.pc{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;border:1px solid var(--line)}
+.pc b{display:block}
+.pc .note{display:block}
+.pc .acts{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.metro{position:relative;margin-top:10px}
+.stn{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-bottom:24px}
+.stn:before{content:"";position:absolute;left:18px;top:8px;bottom:0;width:8px;background:var(--c)}
+.stn:last-child:before{display:none}
+.dot{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--bg);border:8px solid var(--c)}
+.stn.now .dot{background:var(--c)}
+.stn h3 small{font-weight:600;color:var(--mute);font-size:14px;margin-left:6px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.task input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.task label{font-size:16px;color:var(--ink);font-weight:400}
+.task.done label{color:var(--mute);text-decoration:line-through}
+.task em{font-style:normal;color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+.ok{color:var(--green);font-weight:700}.nv{color:var(--red);font-weight:700}
+pre{background:var(--card);padding:14px;border-radius:10px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+.tpl{margin-bottom:18px}
+.tpl .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+ul{padding-left:20px}li{margin:5px 0}
+.banner{background:var(--amber);color:#14171c;padding:10px 0;font-weight:600;font-size:15px}
+.banner[hidden]{display:none}
+.today li b{font-weight:700}
+.big{font-size:32px;font-weight:800;line-height:1.1}
+footer{padding:20px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Money Lab</h1>
+    <p id="phase">Prep until 10 Jan 2027, live from 11 Jan. Study Lab slots stay untouched.</p>
+    <div class="kpis">
+      <div class="kpi"><b id="kEarn">₹0</b><span>Earned (received)</span></div>
+      <div class="kpi"><b id="kNet">₹0</b><span>Net after costs</span></div>
+      <div class="kpi"><b id="kHrs">0 h</b><span>Hours</span></div>
+      <div class="kpi"><b id="kLeads">0</b><span>Open leads</span></div>
+      <div class="kpi"><b id="kProd">0</b><span>Products live</span></div>
+      <div class="kpi"><b id="kDue">0</b><span>Follow-ups due</span></div>
+    </div>
+  </div>
+</header>
+<div class="banner" id="banner" hidden><div class="wrap" id="bannerT"></div></div>
+<nav><div class="wrap scroll" id="nav">
+  <a href="#home">Today</a><a href="#clients">Clients and pitching</a><a href="#products">Products</a><a href="#website">Service website</a><a href="#gigs">Gigs</a><a href="#money">Money</a><a href="#plan">Plan</a>
+</div></nav>
+
+<!-- TODAY -->
+<section id="v-home" data-view="home"><div class="wrap">
+  <h2>Today</h2>
+  <p class="lead">What needs you now, pulled from every track. Main engine: your own clients and products. Gigs are a side door.</p>
+  <div class="grid2">
+    <div class="card"><h3>Do next</h3><ul class="today" id="todo"></ul></div>
+    <div class="card"><h3 id="exTitle">Current experiment</h3><p class="note" id="exDesc" style="margin:0"></p>
+      <div class="pf">
+        <div><b>₹ received</b><div class="bar"><i id="bEarn" style="width:0;background:var(--green)"></i></div><span class="note" id="tEarn"></span></div>
+        <div><b>Hours used</b><div class="bar"><i id="bHrs" style="width:0;background:var(--amber)"></i></div><span class="note" id="tHrs"></span></div>
+        <div><b>Days</b><div class="bar"><i id="bDays" style="width:0;background:var(--blue)"></i></div><span class="note" id="tDays"></span></div>
+        <div><b>Verdict</b><div style="margin-top:6px"><span class="pill" id="verdict" style="background:var(--mute)">Not started</span></div></div>
+      </div>
+      <p class="note" id="exRule" style="margin:12px 0 0"></p>
+    </div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card"><h3>Client pipeline</h3><div class="funnel" id="hLeads"></div><a href="#clients">Open clients</a></div>
+    <div class="card"><h3>Product pipeline</h3><div class="funnel" id="hProds"></div><a href="#products">Open products</a></div>
+  </div>
+</div></section>
+
+<!-- CLIENTS -->
+<section id="v-clients" data-view="clients" hidden><div class="wrap">
+  <h2>Clients and pitching</h2>
+  <p class="lead">Every person or business you could build for. Pitch one to one, by name, with a reason. No bulk messages, no bought lists, no messages to numbers that never contacted you or published themselves for business.</p>
+  <div class="funnel" id="cFunnel"></div>
+  <div class="grid2 mt">
+    <form id="fLead" class="card">
+      <h3 id="lHead">Add a lead</h3>
+      <input type="hidden" id="lId">
+      <div class="row">
+        <div><label for="lName">Person or business</label><input id="lName" required placeholder="Sharma Medical, Dadar"></div>
+        <div><label for="lType">Type</label><input id="lType" list="ltypes" placeholder="Pharmacy"></div>
+      </div>
+      <div class="row">
+        <div><label for="lContact">How to reach (public or given to you)</label><input id="lContact" placeholder="Shop visit, LinkedIn, referral from Rohan"></div>
+        <div><label for="lSource">Source</label><select id="lSource"><option>Friend or family</option><option>Referral</option><option>LinkedIn</option><option>Walk-in / local</option><option>Website enquiry</option><option>Upwork</option><option>Fiverr</option><option>Contra</option><option>Other</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="lNeed">Problem they have</label><input id="lNeed" placeholder="Billing in a notebook, no stock report"></div>
+        <div><label for="lOffer">What you'd build</label><select id="lOffer"><option>Excel/CSV cleanup or report</option><option>Automation script</option><option>Small web app</option><option>Website</option><option>SQL fix or tuning</option><option>One of my products</option><option>Other</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="lValue">Deal value ₹ (estimate)</label><input type="number" id="lValue" min="0" value="0"></div>
+        <div><label for="lStage">Stage</label><select id="lStage"></select></div>
+        <div><label for="lNext">Next follow-up</label><input type="date" id="lNext"></div>
+      </div>
+      <div class="row"><div><label for="lNotes">Notes</label><textarea id="lNotes"></textarea></div></div>
+      <button type="submit" id="lSave">Save lead</button> <button type="button" class="ghost" id="lCancel" hidden>Cancel edit</button>
+      <p class="status" id="sLead"></p>
+      <datalist id="ltypes"><option>Shop</option><option>Clinic</option><option>CA firm</option><option>Coaching class</option><option>Startup</option><option>Freelancer</option><option>Restaurant</option></datalist>
+    </form>
+    <div class="card">
+      <h3>Pitch rhythm (from 11 Jan)</h3>
+      <ul>
+        <li>5 personal pitches a week, each naming the problem you noticed.</li>
+        <li>Follow up once after 3 days, once more after 7, then mark it Lost.</li>
+        <li>Offer a small paid first step (₹500 to ₹2,000 estimate) instead of a big project.</li>
+        <li>Every Won deal gets an invoice from the Money tab and a line in the income log.</li>
+        <li>Ask every happy client for one referral and permission to show the work.</li>
+      </ul>
+      <p class="note">Rates are estimates for a first client, not market data.</p>
+    </div>
+  </div>
+  <div class="scroll mt"><table class="stack" id="tLeads"><thead><tr><th>Lead</th><th>Problem → offer</th><th>Source</th><th class="n">Value</th><th>Stage</th><th>Follow-up</th><th></th></tr></thead><tbody></tbody></table></div>
+  <h3 class="mt">Pitch templates</h3>
+  <div id="pitchTpls"></div>
+</div></section>
+
+<!-- PRODUCTS -->
+<section id="v-products" data-view="products" hidden><div class="wrap">
+  <h2>Products: build, ship, sell</h2>
+  <p class="lead">Score an idea before building it. A product moves right only when its gate is met: 5 conversations before code, a live URL before selling, a payment before calling it a win.</p>
+  <div class="board" id="pBoard"></div>
+  <div class="grid2 mt">
+    <form id="fProd" class="card">
+      <h3 id="pHead">Add a product idea</h3>
+      <input type="hidden" id="pId">
+      <div class="row"><div><label for="pName">Name</label><input id="pName" required placeholder="Shop bill helper"></div><div><label for="pStage">Stage</label><select id="pStage"></select></div></div>
+      <div class="row"><div><label for="pProblem">Problem, in the buyer's words</label><input id="pProblem" placeholder="Making GST bills by hand takes an hour a day"></div></div>
+      <div class="row"><div><label for="pBuyer">Buyer who already pays for something worse</label><input id="pBuyer" placeholder="Small shops paying a billing clerk or app"></div></div>
+      <div class="row">
+        <div><label for="sPain">Pain 1-5</label><input type="number" id="sPain" min="1" max="5" value="3"></div>
+        <div><label for="sPay">They pay now 1-5</label><input type="number" id="sPay" min="1" max="5" value="3"></div>
+        <div><label for="sBuild">2-weekend build 1-5</label><input type="number" id="sBuild" min="1" max="5" value="3"></div>
+        <div><label for="sEdge">Your edge 1-5</label><input type="number" id="sEdge" min="1" max="5" value="3"></div>
+      </div>
+      <div class="row">
+        <div><label for="pTalks">Customer conversations</label><input type="number" id="pTalks" min="0" value="0"></div>
+        <div><label for="pPrice">Price ₹</label><input type="number" id="pPrice" min="0" value="199"></div>
+        <div><label for="pUsers">Paying users</label><input type="number" id="pUsers" min="0" value="0"></div>
+      </div>
+      <div class="row"><div><label for="pUrl">Live URL (https)</label><input id="pUrl" type="url" placeholder="https://"></div><div><label for="pNext">Next step</label><input id="pNext"></div></div>
+      <button type="submit">Save product</button> <button type="button" class="ghost" id="pCancel" hidden>Cancel edit</button>
+      <p class="status" id="sProd"></p>
+    </form>
+    <div class="card">
+      <h3>Starter ideas in your stack</h3>
+      <p class="note" style="margin-top:0">Untested ideas, not recommendations yet. Competitors exist for most, so the 5 conversations decide.</p>
+      <div id="ideas"></div>
+    </div>
+  </div>
+  <div class="card mt">
+    <h3>Ship checklist for every product</h3>
+    <div class="grid3" id="shipSteps"></div>
+  </div>
+</div></section>
+
+<!-- WEBSITE -->
+<section id="v-website" data-view="website" hidden><div class="wrap">
+  <h2>Your service website</h2>
+  <p class="lead">One open storefront for everything: the services clients can hire you for, the products they can buy, and proof of work. Pitches and profiles all link here. I build and deploy it; you approve the words.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Site map</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>What goes on it</th></tr></thead><tbody id="tSite"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Build steps</h3>
+      <div id="webTasks"></div>
+      <h3 class="mt">Stack and hosting</h3>
+      <ul>
+        <li>Version 1: static site in a public GitHub repo, hosted free on GitHub Pages. <span class="nv">Not verified today</span></li>
+        <li>Contact: a WhatsApp click-to-chat link and an email address, no backend needed.</li>
+        <li>Version 2 (for products): FastAPI + PostgreSQL in Docker on a cheap host. Hosts and free tiers <span class="nv">not verified</span>; I'll check before we pick.</li>
+        <li>Optional .in domain, roughly ₹500 to ₹1,000 a year (estimate, <span class="nv">not verified</span>).</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- GIGS -->
+<section id="v-gigs" data-view="gigs" hidden><div class="wrap">
+  <h2>Gigs (side door)</h2>
+  <p class="lead">Profiles stay open so marketplace clients can find you, but this gets at most 1 hour a week. Marketplace leads go into Clients like any other.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Site</th><th>Use it for</th><th>Your cost</th><th>Status</th></tr></thead><tbody id="tSites"></tbody></table></div>
+  <p class="note">Checked 18 Dec 2026. Verified means read on the platform or a recent source that day.</p>
+  <h3 class="mt">Gig templates</h3>
+  <div id="gigTpls"></div>
+</div></section>
+
+<!-- MONEY -->
+<section id="v-money" data-view="money" hidden><div class="wrap">
+  <h2>Money</h2>
+  <p class="lead">Log every rupee and hour across all tracks. Earned means received, not promised.</p>
+  <div class="grid2">
+    <form id="fEntry" class="card">
+      <h3>Log an entry</h3>
+      <div class="row">
+        <div><label for="eDate">Date</label><input type="date" id="eDate" required></div>
+        <div><label for="eTrack">Track</label><select id="eTrack"><option>Clients</option><option>Products</option><option>Gigs</option><option>Money helpers</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="eSrc">Source</label><input id="eSrc" list="srcs" placeholder="Client name, product, platform" required></div>
+        <div><label for="eHrs">Hours</label><input type="number" id="eHrs" min="0" step="0.25" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label for="eEarn">₹ earned</label><input type="number" id="eEarn" min="0" value="0"></div>
+        <div><label for="eSpent">₹ spent</label><input type="number" id="eSpent" min="0" value="0"></div>
+      </div>
+      <div class="row"><div><label for="eNote">Note (task, proof link)</label><input id="eNote"></div></div>
+      <button type="submit">Add entry</button>
+      <p class="status" id="sEntry"></p>
+      <datalist id="srcs"><option>Upwork</option><option>Fiverr</option><option>Contra</option><option>LinkedIn</option><option>Referral</option><option>Website</option></datalist>
+    </form>
+    <div class="card">
+      <h3>Totals</h3>
+      <div class="pf" style="margin-top:0">
+        <div><span class="note">Spent</span><div class="big" id="mSpent">₹0</div></div>
+        <div><span class="note">Net ₹ per hour</span><div class="big" id="mRate">–</div></div>
+        <div><span class="note" id="mTaxL">Tax set-aside</span><div class="big" id="mTax">₹0</div></div>
+      </div>
+      <h3 class="mt">By track</h3><div id="byTrack" class="note">No entries yet. Log ₹0 today as your baseline.</div>
+      <form id="fSet" class="row mt" style="margin-bottom:0">
+        <div><label for="sTax">Tax set-aside %</label><input type="number" id="sTax" min="0" max="50" value="10"></div>
+        <div style="align-self:end"><button type="submit" class="ghost">Save</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="scroll mt"><table class="stack" id="tEntries"><thead><tr><th>Date</th><th>Track</th><th>Source</th><th class="n">Hours</th><th class="n">Earned</th><th class="n">Spent</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+
+  <div class="grid2 mt">
+    <div class="card">
+      <h3>Price calculator</h3>
+      <form id="fCalc" class="row" style="margin:0">
+        <div><label for="cHrs">Hours of work</label><input type="number" id="cHrs" min="0" step="0.5" value="6"></div>
+        <div><label for="cRate">₹ per hour you want</label><input type="number" id="cRate" min="0" value="600"></div>
+        <div><label for="cFee">Platform fee %</label><input type="number" id="cFee" min="0" max="50" value="0"></div>
+        <div><label for="cBuf">Revision buffer %</label><input type="number" id="cBuf" min="0" max="100" value="25"></div>
+      </form>
+      <p style="margin:12px 0 0">Quote <b class="big" id="cOut">₹0</b></p>
+      <p class="note" id="cNote"></p>
+    </div>
+    <div class="card">
+      <h3>Subscriptions and recurring costs</h3>
+      <form id="fSub" class="row" style="margin-bottom:6px">
+        <div><label for="bName">Name</label><input id="bName" required placeholder="Domain, hosting"></div>
+        <div><label for="bAmt">₹ per month</label><input type="number" id="bAmt" min="0" value="0"></div>
+        <div><label for="bDate">Renews on</label><input type="date" id="bDate"></div>
+        <div style="align-self:end"><button type="submit" class="ghost">Add</button></div>
+      </form>
+      <div id="subs" class="note">None. Keep it that way until something earns.</div>
+    </div>
+  </div>
+
+  <div class="grid2 mt">
+    <form id="fWeek" class="card">
+      <h3>Weekly check (Sundays, 5 min)</h3>
+      <div class="row">
+        <div><label for="wDate">Week ending</label><input type="date" id="wDate" required></div>
+        <div><label for="wHrs">Hours</label><input type="number" id="wHrs" min="0" step="0.25"></div>
+        <div><label for="wEarn">₹ earned</label><input type="number" id="wEarn" min="0"></div>
+        <div><label for="wSpent">₹ spent</label><input type="number" id="wSpent" min="0"></div>
+      </div>
+      <div class="row"><div><label for="wLesson">What worked or didn't</label><input id="wLesson"></div></div>
+      <div class="row"><div><label for="wNext">Next action (under 30 min)</label><input id="wNext" required></div></div>
+      <button type="submit">Save week</button> <button type="button" class="ghost" id="wFill">Fill from log</button>
+      <p class="status" id="sWeek"></p>
+    </form>
+    <div class="scroll"><table class="stack" id="tWeeks"><thead><tr><th>Week</th><th class="n">Hours</th><th class="n">Earned</th><th class="n">Spent</th><th>Next action</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <h3 class="mt">Money templates</h3>
+  <div id="moneyTpls"></div>
+
+  <div class="grid2 mt">
+    <div class="card">
+      <h3>Tax (confirm with a CA before your first filing)</h3>
+      <ul>
+        <li><b>GST:</b> registration needed once service turnover passes ₹20 lakh a year (₹10 lakh in a few special-category states). Export services count toward turnover. <span class="ok">Verified</span></li>
+        <li><b>Income Tax Act, 2025</b> is in force from 1 Apr 2026 and uses "tax year". <span class="ok">Verified</span></li>
+        <li><b>Side income</b> is business or profession income, so you likely move off ITR-1. Ask a CA which form. <span class="nv">Not verified</span></li>
+        <li><b>Presumptive scheme</b> for professionals (Section 58, 50% of receipts treated as profit). Whether your work qualifies: <span class="nv">not verified</span>.</li>
+        <li><b>New regime rebate</b> may keep total income up to ₹12 lakh tax-free. Status under the new Act: <span class="nv">not verified</span>, so 10% is set aside anyway.</li>
+        <li><b>Advance tax</b> if side-income tax passes ₹10,000 a year (mid-Jun, Sep, Dec, Mar). <span class="nv">Not verified</span> for the new Act.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ground rules</h3>
+      <ul>
+        <li>Study Lab slots and the job offer by 31 Jan 2027 come first.</li>
+        <li>One experiment at a time, 14 days, pass/fail in ₹ and hours. New ideas go to the later list.</li>
+        <li>Check your employer's policy on outside work and keep the exact line or an HR email saved. Never in office hours, on an employer laptop, or with any employer or client code, data or knowledge.</li>
+        <li>Separate account or UPI handle for side income. An invoice for every payment.</li>
+        <li>Scam signs: pay to start, fixed daily returns, MLM, trading or betting tips, fake reviews, "send OTP". Walk away.</li>
+        <li>Never touch EMI money or savings, and never borrow to grow faster.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- PLAN -->
+<section id="v-plan" data-view="plan" hidden><div class="wrap">
+  <h2>The plan, station by station</h2>
+  <p class="lead">Time budget (assumption): about 5 hours a week outside Study Lab, mainly weekends 10 AM to 12 PM plus two weekday half-hours around 10 PM. "Claude" means I do it and hand it to you.</p>
+  <div class="metro" id="metro"></div>
+  <div class="grid2 mt">
+    <form id="fLater" class="card">
+      <h3>Later list</h3>
+      <p class="note" style="margin-top:0">Every new idea parks here. We pick from it only at a review.</p>
+      <label for="lText">Idea</label><input id="lText" required>
+      <div style="margin-top:10px"><button type="submit">Park it</button></div>
+    </form>
+    <ul id="lList"></ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap" id="foot">Your data is saved privately to your account. Only you can read it.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayNum=s=>{const[y,m,d]=String(s).split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return d+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+
+const LSTAGES=[['New','var(--mute)'],['Pitched','var(--blue)'],['Replied','var(--amber)'],['Call','var(--amber)'],['Proposal sent','var(--blue)'],['Won','var(--green)'],['Paid','var(--green)'],['Lost','var(--red)']];
+const PSTAGES=[['Idea','var(--mute)','Score it. Gate: total 14 or more'],['Validating','var(--amber)','Gate: 5 conversations, 2 say they would pay'],['Building','var(--blue)','Gate: live URL and payment link'],['Live','var(--green)','Gate: first paid user'],['Selling','var(--green)','Grow: price, reviews, referrals'],['Dropped','var(--red)','Lesson logged']];
+
+const EXPS=[
+ {id:'e1',title:'Experiment 1: Pitch and win a first paid client',from:'2027-01-11',to:'2027-01-24',target:1000,hrs:20,tracks:['Clients','Gigs'],
+  desc:'Sell small builds (Excel cleanup, automation, simple web apps) to people and local businesses through your website and personal pitches. Gig profiles stay open on the side.',
+  rule:'Pass: ₹1,000 or more received in 20 hours or less. Fail: ₹0 after 14 days or 20 hours, then stop. Spend cap ₹1,000. Odds (estimate): 15 to 35% for a first paid job in 14 days.'},
+ {id:'e2',title:'Experiment 2: Ship product 1',from:'2027-01-25',to:'2027-02-07',target:199,hrs:20,tracks:['Products'],
+  desc:'Take the top-scored idea, hold 5 customer conversations, then build and deploy an MVP with a payment link.',
+  rule:'Pass: at least one paying customer (₹199 or more) and a live URL in 20 hours or less. Fail: fewer than 2 of 5 people say they would pay, so drop it before building.'}
+];
+
+const STATIONS=[
+ {id:'p1',c:'var(--red)',t:'Prep 1: Ground rules',d:'18 to 24 Dec',from:'2026-12-18',to:'2026-12-24',tasks:[
+  ['p1a','Save the exact employer policy line (or an HR email) that allows part-time or self-earning, in a private folder','20 min'],
+  ['p1b','Pick one bank account or UPI handle used only for side income','15 min'],
+  ['p1c','Log ₹0 today as your baseline (Money tab)','2 min'],
+  ['p1d','Claude: draft your website copy, profile text and pitch messages','Claude']]},
+ {id:'p2',c:'var(--amber)',t:'Prep 2: Proof and storefront',d:'25 to 31 Dec',from:'2026-12-25',to:'2026-12-31',tasks:[
+  ['p2a','Claude: portfolio repo 1, a Python tool that turns a messy CSV into a clean Excel report','Claude'],
+  ['p2b','Claude: portfolio repo 2, slow-vs-fast PostgreSQL query rewrites on a public dataset','Claude'],
+  ['p2e','Claude: build version 1 of your service website (Service website tab)','Claude'],
+  ['p2c','Review the repos and the site, run them once, pin the repos','2 h']]},
+ {id:'p3',c:'var(--green)',t:'Prep 3: Shop open',d:'1 to 10 Jan',from:'2027-01-01',to:'2027-01-10',tasks:[
+  ['p3e','Approve the site words and put it live; buy a domain only if you want one','1 h'],
+  ['p3f','Add 20 to 30 leads in Clients: people you know, referrals, local businesses with a visible problem','1.5 h'],
+  ['p3g','Score the 6 starter product ideas and move your top one to Validating','40 min'],
+  ['p3a','Open Upwork, Contra and Fiverr profiles with the drafted text (side door)','1 h']]},
+ {id:'e1',c:'var(--blue)',t:'Experiment 1: First paid client',d:'11 to 24 Jan',from:'2027-01-11',to:'2027-01-24',tasks:[
+  ['e1f','Send 5 personal pitches a week from the Clients tab','2 h/wk'],
+  ['e1g','Follow up after 3 and 7 days, then mark Lost','20 min/wk'],
+  ['e1b','One LinkedIn post a week showing a repo or a build','20 min/wk'],
+  ['e1h','Answer only good-fit gig invites, 1 hour a week at most','≤1 h/wk'],
+  ['e1d','Weekly check on 17 Jan','5 min']]},
+ {id:'r1',c:'var(--red)',t:'Review and choose',d:'24 Jan',from:'2027-01-24',to:'2027-01-24',tasks:[
+  ['r1a','Pass: keep pitching, ask for a referral and a review, raise your price 20%','15 min'],
+  ['r1b','Either way: start Experiment 2 with the top product idea','15 min']]},
+ {id:'e2',c:'var(--green)',t:'Experiment 2: Ship product 1',d:'25 Jan to 7 Feb',from:'2027-01-25',to:'2027-02-07',tasks:[
+  ['e2c','5 customer conversations by 29 Jan; drop it if fewer than 2 would pay','2 h'],
+  ['e2d','Claude: build the MVP and landing page, deploy it, add it to your website','Claude'],
+  ['e2f','Add a payment link and charge from day one (₹199 or more)','30 min'],
+  ['e2g','Show it to everyone you talked to and to your client list','1 h']]},
+ {id:'n1',c:'var(--blue)',t:'After the job offer',d:'Feb onward',from:'2027-02-08',to:'2027-12-31',tasks:[
+  ['e2b','Reset hours and targets around the new salary and free time','30 min'],
+  ['n1a','Aim for 2 to 3 repeat clients and one product with paying users (targets, not promises)','ongoing']]}
+];
+
+const WEBTASKS=[['w1','Claude: write the copy for every page from your skills (no employer names)'],['w2','You: pick a brand name and approve the copy'],['w3','Claude: build the site and deploy it from a public GitHub repo'],['w4','Add the site link to every profile, pitch and LinkedIn'],['w5','Add each shipped product to the Products page'],['w6','After the first client: add a short case study (with their permission)']];
+const SITEMAP=[['Home','One-line offer ("Small tools that save small businesses hours"), 3 services, one button to WhatsApp or email'],['Services','Excel and CSV cleanup, automation scripts, small web apps and APIs, SQL fixes. "From ₹…" prices you set with the calculator'],['Work','The 2 portfolio repos as case studies: problem, what you built, result'],['Products','Each live product with price and a buy link'],['About','Who you are, your stack (Python, SQL, FastAPI, PostgreSQL), how you work, response time'],['Contact','WhatsApp click-to-chat and email, plus 3 questions to answer before a call']];
+
+const IDEAS=[
+ ['Shop bill helper','Small shops making GST bills by hand or in Excel','Many billing apps already exist; you would need a sharper angle (one trade, local language, WhatsApp bill)',4,3,3,3],
+ ['Daily sales report to WhatsApp','Owners who want a daily summary from their Excel or POS export','Fits your Pandas/ETL skills; buyer must already export data',3,3,4,4],
+ ['Oracle PL/SQL to Python/PostgreSQL helper','Teams migrating old Oracle code','Your real edge; buyers are companies, so slower sales. Use only public examples',4,4,2,5],
+ ['Document Q&A for small firms','CA, insurance or legal offices with their own documents','Uses your RAG study; data privacy must be handled carefully',4,3,3,4],
+ ['SQL formatter and explainer','Developers and students reading messy SQL','Easy to build, many free tools exist, hard to charge',2,1,5,4],
+ ['Python and SQL interview kit','Job seekers like you','Fast to make from your own notes; must be fully your own content',3,3,5,3]
+];
+const SHIP=[['1. Problem statement','One sentence in the buyer\'s words.'],['2. Five conversations','Ask how they solve it today and what it costs them. No pitching.'],['3. Landing page','Problem, promise, price, a "notify me" or buy button.'],['4. One-page MVP','The smallest thing that solves the core problem.'],['5. Deploy','Docker image on a cheap or free host; link it from your website.'],['6. Charge from day one','Payment link, ₹199 or more. Razorpay India onboarding not verified yet.'],['7. Measure','Visits, sign-ups, payments, hours. Log rupees in Money.']];
+
+const SITES=[
+ ['Upwork','https://www.upwork.com','Marketplace for SQL, Python and data jobs','Fee 0 to 15% per contract. Proposals cost Connects at $0.15 each (minimum 10). Skip Freelancer Plus ($19.99/month).','ok'],
+ ['Fiverr','https://www.fiverr.com','Fixed-price gig listing buyers search','20% of every order. Money clears after 14 days. India withdrawal fees not checked.','ok'],
+ ['Contra','https://contra.com','Portfolio plus commission-free projects','0% for you; the client pays $19 per contract. Skip Pro ($29/month).','ok'],
+ ['LinkedIn','https://www.linkedin.com','Weekly post, referrals','Free to post. Services page rules not checked.','nv'],
+ ['GitHub','https://github.com/only-1-avk','Portfolio repos and free site hosting','Free for public repos (Pages limits not checked today)','nv'],
+ ['Freelancer.com','https://www.freelancer.com','Backup marketplace only','Fees not checked today','nv']
+];
+
+const PITCH=[
+ ['Personal pitch (someone you know or were referred to)',`Hi {name}, {referrer} mentioned you {spend time on / struggle with} {problem}.
+
+I build small tools that fix exactly this. For example, {one-line example from your repos}.
+
+For you I could {specific outcome, e.g. "turn your daily sales sheet into a one-page report that updates itself"}. A first version would take about {X} days and cost {₹ amount}.
+
+Would a 15-minute call this week help? Here's my work: {website link}
+
+Ankit`],
+ ['Local business pitch (in person, or after they contacted you)',`Namaste {name}. I'm Ankit, a software developer from Mumbai.
+
+I noticed you {observation, e.g. "write bills by hand and check stock in a notebook"}. I make simple tools for shops like yours, such as {example}.
+
+I can set up a small version for {₹ amount}. If it doesn't save you time in the first week, you don't pay.
+
+My work and contact: {website link}`],
+ ['LinkedIn message (to a connection)',`Hi {name}, saw your post about {topic}. I help small teams with {Excel/SQL/Python problem}. Recently built {example} ({link}). If {problem} is on your list, happy to suggest a fix for free in a 10-minute chat.`],
+ ['Follow-up after 3 days',`Hi {name}, just checking you saw my note about {problem}. Happy to start with a small paid trial so you can see the result first. Ankit`],
+ ['Short quote',`Quote for {client}
+Work: {what you will deliver}
+Includes: {1 round of changes}, a short how-to note
+Not included: {anything out of scope}
+Price: {₹ amount}, 50% before start, 50% on delivery
+Time: {X} working days from go-ahead
+Valid until: {date}`]
+];
+const GIG=[
+ ['Profile summary (Upwork / Contra)',`Backend and data engineer with nearly 5 years of experience in SQL, PL/SQL and Python.
+
+I help small teams with:
+- Cleaning messy Excel and CSV data into reliable reports
+- Finding and fixing slow SQL queries (PostgreSQL, Oracle)
+- Automating repetitive reports with Python and Pandas
+- Small APIs that connect a spreadsheet to other tools (FastAPI)
+
+Clean, documented work and quick replies. Samples: github.com/only-1-avk`],
+ ['Upwork proposal',`Hi {client name},
+
+You need {their problem in their words}. I can do this.
+
+How I'd handle it:
+1. {first step}
+2. {second step}
+3. Hand over the result with a short note on how to rerun it.
+
+Relevant work: {repo link} - {one-line result}.
+
+First version in {X} days for {price}. One question so I get it right: {specific question}?
+
+Ankit`],
+ ['Fiverr gig',`Title: I will clean your messy Excel or CSV data and automate it with Python
+
+Basic ({price}): one file up to 5,000 rows, fix formats and duplicates, 2 days
+Standard ({price}): up to 50,000 rows plus a summary sheet, 3 days
+Premium ({price}): Standard plus a reusable Python script, 4 days`]
+];
+const MONEYT=[
+ ['Invoice',`INVOICE  No. ML-{0001}          Date: {DD Mon YYYY}
+
+From: Ankit {surname}, Mumbai, India
+Email: {side-income email}
+(Not registered under GST: turnover below threshold)
+
+To: {client name / company}
+
+Work                                   Amount
+{Description of work}                  {₹ amount}
+
+Total due: {amount}
+Pay to: {side-income UPI handle or platform}
+Due by: {date}`],
+ ['Ask for a review or referral',`Hi {name}, thanks for the work on {project}. If you were happy with it, a short review on {platform/Google} would help a lot. And if you know one other {shop/team} with the same problem, I'd be grateful for an introduction.`]
+];
+
+let mode='local',db=null,uidv=null;
+const COLLS=['entries','weeks','later','tasks','leads','products','subs'];
+const S={entries:{},weeks:{},later:{},tasks:{},leads:{},products:{},subs:{},settings:{tax:10}};
+const LS='moneylab.v1';
+const lsLoad=()=>{try{const j=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in j)if(k in S)S[k]=j[k]}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const col=n=>'data/users/'+uidv+'/lists/'+n;
+function flash(t){$('banner').hidden=false;$('bannerT').textContent=t}
+async function put(c,id,obj){S[c][id]=obj;render();if(mode==='db'){try{await db.doc(col(c)+'/'+id).set(obj)}catch(e){flash('Could not save: '+(e.message||e))}}else lsSave()}
+async function del(c,id){delete S[c][id];render();if(mode==='db'){try{await db.doc(col(c)+'/'+id).delete()}catch(e){flash('Could not delete: '+(e.message||e))}}else lsSave()}
+async function saveSettings(){render();if(mode==='db'){try{await db.doc(col('settings')+'/main').set(S.settings)}catch(e){flash('Could not save settings')}}else lsSave()}
+const list=c=>Object.entries(S[c]).map(([id,v])=>({id,...v}));
+const totals=l=>{let e=0,s=0,h=0;for(const x of l){e+=+x.earned||0;s+=+x.spent||0;h+=+x.hours||0}return{e,s,h}};
+const score=p=>(+p.pain||0)+(+p.pay||0)+(+p.build||0)+(+p.edge||0);
+const tplBlock=(arr,key)=>arr.map((t,i)=>`<div class="tpl"><div class="hd"><b>${esc(t[0])}</b><button class="ghost" data-copy="${key}:${i}">Copy</button></div><pre>${esc(t[1])}</pre></div>`).join('');
+const TPLMAP={p:PITCH,g:GIG,m:MONEYT};
+const check=(k,txt,meta)=>{const on=!!S.tasks[k]?.done;return `<div class="task${on?' done':''}"><input type="checkbox" id="t_${k}" data-task="${k}"${on?' checked':''}><label for="t_${k}">${esc(txt)}${meta?` <em>· ${esc(meta)}</em>`:''}</label></div>`};
+
+function funnel(items,stages,key){return stages.map(s=>`<div style="--c:${s[1]}"><b>${items.filter(x=>(x[key]||stages[0][0])===s[0]).length}</b><span>${esc(s[0])}</span></div>`).join('')}
+
+function render(){
+  const T=today(),tn=dayNum(T);
+  const ents=list('entries').sort((a,b)=>String(b.date).localeCompare(a.date)||(b.ts||0)-(a.ts||0));
+  const t=totals(ents),st=S.settings;
+  const leads=list('leads'),prods=list('products');
+  const openLeads=leads.filter(l=>!['Paid','Lost'].includes(l.stage));
+  const due=openLeads.filter(l=>l.next&&l.next<=T).sort((a,b)=>a.next.localeCompare(b.next));
+  $('kEarn').textContent=inr(t.e);$('kNet').textContent=inr(t.e-t.s);$('kHrs').textContent=(Math.round(t.h*4)/4)+' h';
+  $('kLeads').textContent=openLeads.length;$('kProd').textContent=prods.filter(p=>['Live','Selling'].includes(p.stage)).length;$('kDue').textContent=due.length;
+  // money
+  $('mSpent').textContent=inr(t.s);$('mRate').textContent=t.h?inr((t.e-t.s)/t.h):'–';
+  $('mTax').textContent=inr(Math.max(0,t.e-t.s)*st.tax/100);$('mTaxL').textContent='Tax set-aside ('+st.tax+'%)';
+  if(document.activeElement!==$('sTax'))$('sTax').value=st.tax;
+  $('tEntries').tBodies[0].innerHTML=ents.length?ents.map(x=>`<tr><td>${esc(fmtD(x.date))}</td><td>${esc(x.track)}</td><td>${esc(x.src)}</td><td class="n">${esc(x.hours)}</td><td class="n">${inr(x.earned)}</td><td class="n">${inr(x.spent)}</td><td>${esc(x.note)}</td><td><button class="x" data-del="entries" data-id="${esc(x.id)}">Delete</button></td></tr>`).join(''):'<tr><td colspan="8" class="note">Nothing logged yet.</td></tr>';
+  const by={};for(const x of ents){const k=x.track||'Other';by[k]=by[k]||{e:0,s:0,h:0};by[k].e+=+x.earned||0;by[k].s+=+x.spent||0;by[k].h+=+x.hours||0}
+  const ks=Object.keys(by);
+  $('byTrack').innerHTML=ks.length?'<table><thead><tr><th>Track</th><th class="n">Hours</th><th class="n">Earned</th><th class="n">Spent</th></tr></thead><tbody>'+ks.map(k=>`<tr><td>${esc(k)}</td><td class="n">${by[k].h}</td><td class="n">${inr(by[k].e)}</td><td class="n">${inr(by[k].s)}</td></tr>`).join('')+'</tbody></table>':'No entries yet. Log ₹0 today as your baseline.';
+  const subs=list('subs');const sm=subs.reduce((a,b)=>a+(+b.amt||0),0);
+  $('subs').innerHTML=subs.length?'<table><tbody>'+subs.map(s=>`<tr><td>${esc(s.name)}</td><td class="n">${inr(s.amt)}/mo</td><td>${s.date?'renews '+esc(fmtD(s.date)):''}</td><td><button class="x" data-del="subs" data-id="${esc(s.id)}">Remove</button></td></tr>`).join('')+`</tbody></table><p class="note">Total ${inr(sm)} a month, ${inr(sm*12)} a year.</p>`:'None. Keep it that way until something earns.';
+  const wk=list('weeks').sort((a,b)=>String(b.date).localeCompare(a.date));
+  $('tWeeks').tBodies[0].innerHTML=wk.length?wk.map(x=>`<tr><td>${esc(fmtD(x.date))}</td><td class="n">${esc(x.hours)}</td><td class="n">${inr(x.earned)}</td><td class="n">${inr(x.spent)}</td><td>${esc(x.next)}${x.lesson?'<br><span class="note">'+esc(x.lesson)+'</span>':''}</td><td><button class="x" data-del="weeks" data-id="${esc(x.id)}">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="note">First check: this Sunday.</td></tr>';
+  // clients
+  $('cFunnel').innerHTML=funnel(leads,LSTAGES,'stage');$('hLeads').innerHTML=funnel(leads,LSTAGES.slice(0,7),'stage');
+  const ls=leads.slice().sort((a,b)=>(['Paid','Lost'].includes(a.stage)-['Paid','Lost'].includes(b.stage))||String(a.next||'9').localeCompare(b.next||'9'));
+  $('tLeads').tBodies[0].innerHTML=ls.length?ls.map(l=>`<tr><td><b>${esc(l.name)}</b><br><span class="note">${esc(l.type)}${l.contact?' · '+esc(l.contact):''}</span></td><td>${esc(l.need)}${l.offer?' → '+esc(l.offer):''}${l.notes?'<br><span class="note">'+esc(l.notes)+'</span>':''}</td><td>${esc(l.source)}</td><td class="n">${inr(l.value)}</td><td><select data-lstage="${esc(l.id)}" aria-label="Stage">${LSTAGES.map(s=>`<option${s[0]===l.stage?' selected':''}>${s[0]}</option>`).join('')}</select></td><td>${l.next?`<span class="${l.next<=T&&!['Paid','Lost'].includes(l.stage)?'nv':''}">${esc(fmtD(l.next))}</span>`:''}</td><td><button class="x" data-edit-lead="${esc(l.id)}">Edit</button><button class="x" data-del="leads" data-id="${esc(l.id)}">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="note">No leads yet. Start with 10 people you already know who run a business or a team.</td></tr>';
+  // products
+  $('pBoard').innerHTML=PSTAGES.map(s=>{const ps=prods.filter(p=>(p.stage||'Idea')===s[0]).sort((a,b)=>score(b)-score(a));
+    return `<div class="col" style="--c:${s[1]}"><h3>${s[0]} <span class="note">${ps.length}</span></h3><span class="note">${esc(s[2])}</span>`+ps.map(p=>{const u=safeUrl(p.url);return `<div class="pc"><b>${esc(p.name)}</b><span class="note">Score ${score(p)}/20 · ${+p.talks||0} talks · ${inr(p.price)} · ${+p.users||0} paying</span>${p.problem?`<span class="note">${esc(p.problem)}</span>`:''}${p.next?`<span class="note">Next: ${esc(p.next)}</span>`:''}${u?`<a href="${esc(u)}">${esc(u)}</a>`:''}<div class="acts"><button class="x" data-edit-prod="${esc(p.id)}">Edit</button>${s[0]!=='Selling'&&s[0]!=='Dropped'?`<button class="x" data-move="${esc(p.id)}">Move right</button>`:''}<button class="x" data-del="products" data-id="${esc(p.id)}">Delete</button></div></div>`}).join('')+'</div>'}).join('');
+  $('hProds').innerHTML=funnel(prods,PSTAGES.slice(0,5),'stage');
+  // experiment
+  const ex=EXPS.find(e=>T<=e.to)||EXPS[EXPS.length-1];
+  const exE=ents.filter(x=>x.date>=ex.from&&x.date<=ex.to&&ex.tracks.includes(x.track)),et=totals(exE);
+  $('exTitle').textContent=ex.title;$('exDesc').textContent=ex.desc+' ('+fmtD(ex.from)+' to '+fmtD(ex.to)+')';$('exRule').textContent=ex.rule;
+  $('bEarn').style.width=Math.min(100,et.e/ex.target*100)+'%';$('tEarn').textContent=inr(et.e)+' of '+inr(ex.target);
+  $('bHrs').style.width=Math.min(100,et.h/ex.hrs*100)+'%';$('tHrs').textContent=(Math.round(et.h*4)/4)+' of '+ex.hrs+' h';
+  const s0=dayNum(ex.from),d=Math.max(0,Math.min(14,tn-s0+1));
+  $('bDays').style.width=(d/14*100)+'%';$('tDays').textContent=tn<s0?('Starts in '+(s0-tn)+' days'):('Day '+d+' of 14');
+  let vt='Not started',vc='var(--mute)';
+  if(tn>=s0){if(et.e>=ex.target&&et.h<=ex.hrs){vt='Pass';vc='var(--green)'}else if(d>=14||et.h>=ex.hrs){vt=et.e>0?'Partial: review':'Fail: stop and switch';vc=et.e>0?'var(--amber)':'var(--red)'}else{vt='Running';vc='var(--blue)'}}
+  $('verdict').textContent=vt;$('verdict').style.background=vc;
+  // plan
+  const cur=STATIONS.find(s=>T>=s.from&&T<=s.to);
+  $('phase').textContent=cur?('Now: '+cur.t+' ('+cur.d+'). Study Lab slots stay untouched.'):'Study Lab slots stay untouched.';
+  $('metro').innerHTML=STATIONS.map(s=>{const dn=s.tasks.filter(k=>S.tasks[k[0]]?.done).length,now=cur&&cur.id===s.id;
+    return `<div class="stn${now?' now':''}" style="--c:${s.c}"><div class="dot" aria-hidden="true"></div><div><h3>${esc(s.t)}<small>${esc(s.d)} · ${dn}/${s.tasks.length}${now?' · you are here':''}</small></h3>`+s.tasks.map(k=>check(k[0],k[1],k[2])).join('')+'</div></div>'}).join('');
+  $('webTasks').innerHTML=WEBTASKS.map(w=>check(w[0],w[1])).join('');
+  const lt=list('later').sort((a,b)=>(a.ts||0)-(b.ts||0));
+  $('lList').innerHTML=lt.length?lt.map(x=>`<li>${esc(x.text)} <button class="x" data-del="later" data-id="${esc(x.id)}">Remove</button></li>`).join(''):'<li class="note">Empty.</li>';
+  // today list
+  const todo=[];
+  for(const l of due.slice(0,5))todo.push(`<b>Follow up</b> ${esc(l.name)} (${esc(l.stage||'New')}, due ${esc(fmtD(l.next))})`);
+  const pend=[];for(const s of STATIONS){if(s.from>T&&pend.length)break;for(const k of s.tasks)if(!S.tasks[k[0]]?.done&&s.to>=T)pend.push([k,s])}
+  for(const [k,s] of pend.slice(0,4))todo.push(`<b>${esc(s.t.split(':')[0])}</b> ${esc(k[1])} <span class="note">· ${esc(k[2])}</span>`);
+  if(!ents.length)todo.unshift('<b>Money</b> Log ₹0 as your baseline');
+  const val=prods.find(p=>p.stage==='Validating'&&(+p.talks||0)<5);if(val)todo.push(`<b>Product</b> ${esc(val.name)}: ${5-(+val.talks||0)} more conversations needed`);
+  const dow=new Date().getDay();if(dow===0)todo.push('<b>Weekly check</b> It\'s Sunday: hours, ₹ earned, ₹ spent, next action');
+  $('todo').innerHTML=todo.length?todo.map(x=>`<li>${x}</li>`).join(''):'<li>Nothing due. Rest or study.</li>';
+  calc();
+}
+
+function calc(){const h=+$('cHrs').value||0,r=+$('cRate').value||0,f=Math.min(90,+$('cFee').value||0),b=+$('cBuf').value||0;
+  const base=h*r*(1+b/100),q=base/(1-f/100),tax=base*(S.settings.tax||0)/100;
+  $('cOut').textContent=inr(Math.ceil(q/50)*50);$('cNote').textContent=`You keep about ${inr(base)} after the platform fee and ${inr(base-tax)} after your ${S.settings.tax}% tax set-aside. Rounded up to the nearest ₹50.`}
+
+function staticRender(){
+  $('tSites').innerHTML=SITES.map(s=>`<tr><td><a href="${s[1]}">${esc(s[0])}</a></td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td>${s[4]==='ok'?'<span class="ok">Verified</span>':'<span class="nv">Not verified</span>'}</td></tr>`).join('');
+  $('tSite').innerHTML=SITEMAP.map(s=>`<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td></tr>`).join('');
+  $('pitchTpls').innerHTML=tplBlock(PITCH,'p');$('gigTpls').innerHTML=tplBlock(GIG,'g');$('moneyTpls').innerHTML=tplBlock(MONEYT,'m');
+  $('ideas').innerHTML=IDEAS.map((x,i)=>`<div class="pc"><b>${esc(x[0])}</b><span class="note">${esc(x[1])}</span><span class="note">${esc(x[2])}</span><span class="note">Suggested score ${x[3]+x[4]+x[5]+x[6]}/20 (pain ${x[3]}, pay ${x[4]}, build ${x[5]}, edge ${x[6]})</span><div class="acts"><button class="x" data-idea="${i}">Add to pipeline</button></div></div>`).join('');
+  $('shipSteps').innerHTML=SHIP.map(s=>`<div><b>${esc(s[0])}</b><br><span class="note">${esc(s[1])}</span></div>`).join('');
+  $('lStage').innerHTML=LSTAGES.map(s=>`<option>${s[0]}</option>`).join('');$('pStage').innerHTML=PSTAGES.map(s=>`<option>${s[0]}</option>`).join('');
+}
+
+// routing
+const VIEWS=['home','clients','products','website','gigs','money','plan'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;
+  for(const a of document.querySelectorAll('#nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+// lead form
+const LF={name:'lName',type:'lType',contact:'lContact',source:'lSource',need:'lNeed',offer:'lOffer',value:'lValue',stage:'lStage',next:'lNext',notes:'lNotes'};
+function resetLead(){$('fLead').reset();$('lId').value='';$('lHead').textContent='Add a lead';$('lCancel').hidden=true}
+$('fLead').addEventListener('submit',e=>{e.preventDefault();const id=$('lId').value||uid();const o={ts:S.leads[id]?.ts||Date.now()};
+  for(const k in LF)o[k]=k==='value'?(+$(LF[k]).value||0):$(LF[k]).value.trim();
+  put('leads',id,o);resetLead();$('sLead').textContent='Saved.';setTimeout(()=>$('sLead').textContent='',1500)});
+$('lCancel').addEventListener('click',resetLead);
+// product form
+const PF={name:'pName',stage:'pStage',problem:'pProblem',buyer:'pBuyer',pain:'sPain',pay:'sPay',build:'sBuild',edge:'sEdge',talks:'pTalks',price:'pPrice',users:'pUsers',url:'pUrl',next:'pNext'};
+const PNUM=['pain','pay','build','edge','talks','price','users'];
+function resetProd(){$('fProd').reset();$('pId').value='';$('pHead').textContent='Add a product idea';$('pCancel').hidden=true}
+$('fProd').addEventListener('submit',e=>{e.preventDefault();const id=$('pId').value||uid();const o={ts:S.products[id]?.ts||Date.now()};
+  for(const k in PF)o[k]=PNUM.includes(k)?(+$(PF[k]).value||0):$(PF[k]).value.trim();
+  if(o.url&&!safeUrl(o.url)){$('sProd').textContent='The URL must start with https://';return}
+  put('products',id,o);resetProd();$('sProd').textContent='Saved.';setTimeout(()=>$('sProd').textContent='',1500)});
+$('pCancel').addEventListener('click',resetProd);
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del){del(b.dataset.del,b.dataset.id)}
+  if(b.dataset.copy){const[k,i]=b.dataset.copy.split(':');try{await navigator.clipboard.writeText(TPLMAP[k][i][1]);b.textContent='Copied'}catch(err){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)}
+  if(b.dataset.editLead){const l=S.leads[b.dataset.editLead];if(!l)return;for(const k in LF)$(LF[k]).value=l[k]??'';$('lId').value=b.dataset.editLead;$('lHead').textContent='Edit lead';$('lCancel').hidden=false;$('fLead').scrollIntoView({block:'start'});$('lName').focus()}
+  if(b.dataset.editProd){const p=S.products[b.dataset.editProd];if(!p)return;for(const k in PF)$(PF[k]).value=p[k]??'';$('pId').value=b.dataset.editProd;$('pHead').textContent='Edit product';$('pCancel').hidden=false;$('fProd').scrollIntoView({block:'start'});$('pName').focus()}
+  if(b.dataset.move){const p=S.products[b.dataset.move];if(!p)return;const i=PSTAGES.findIndex(s=>s[0]===(p.stage||'Idea'));put('products',b.dataset.move,{...p,stage:PSTAGES[Math.min(4,i+1)][0]})}
+  if(b.dataset.idea){const x=IDEAS[b.dataset.idea];put('products',uid(),{name:x[0],stage:'Idea',problem:x[1],buyer:'',pain:x[3],pay:x[4],build:x[5],edge:x[6],talks:0,price:199,users:0,url:'',next:'Rescore after 2 conversations',ts:Date.now()});b.textContent='Added'}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset?.task;if(k)put('tasks',k,{done:e.target.checked,at:today()});
+  const ls=e.target.dataset?.lstage;if(ls&&S.leads[ls])put('leads',ls,{...S.leads[ls],stage:e.target.value})});
+
+$('fEntry').addEventListener('submit',e=>{e.preventDefault();
+  put('entries',uid(),{date:$('eDate').value,track:$('eTrack').value,src:$('eSrc').value.trim(),hours:+$('eHrs').value||0,earned:+$('eEarn').value||0,spent:+$('eSpent').value||0,note:$('eNote').value.trim(),ts:Date.now()});
+  for(const f of['eHrs','eEarn','eSpent'])$(f).value=0;$('eNote').value='';$('sEntry').textContent='Saved.';setTimeout(()=>$('sEntry').textContent='',1500)});
+$('fSet').addEventListener('submit',e=>{e.preventDefault();S.settings={...S.settings,tax:+$('sTax').value||0};saveSettings()});
+$('fSub').addEventListener('submit',e=>{e.preventDefault();put('subs',uid(),{name:$('bName').value.trim(),amt:+$('bAmt').value||0,date:$('bDate').value});$('fSub').reset()});
+$('fCalc').addEventListener('input',calc);
+$('fWeek').addEventListener('submit',e=>{e.preventDefault();
+  put('weeks',uid(),{date:$('wDate').value,hours:+$('wHrs').value||0,earned:+$('wEarn').value||0,spent:+$('wSpent').value||0,lesson:$('wLesson').value.trim(),next:$('wNext').value.trim()});
+  for(const f of['wHrs','wEarn','wSpent','wLesson','wNext'])$(f).value='';$('sWeek').textContent='Saved.';setTimeout(()=>$('sWeek').textContent='',1500)});
+$('wFill').addEventListener('click',()=>{const end=$('wDate').value||today();$('wDate').value=end;const n=dayNum(end);
+  const t=totals(Object.values(S.entries).filter(x=>{const d=dayNum(x.date);return d<=n&&d>n-7}));$('wHrs').value=t.h;$('wEarn').value=t.e;$('wSpent').value=t.s});
+$('fLater').addEventListener('submit',e=>{e.preventDefault();const v=$('lText').value.trim();if(!v)return;put('later',uid(),{text:v,ts:Date.now()});$('lText').value=''});
+
+addEventListener('claude:export',e=>{e.detail.setRows('#tLeads',list('leads').map(l=>({Lead:l.name,Type:l.type,Contact:l.contact,Source:l.source,Problem:l.need,Offer:l.offer,Value:l.value,Stage:l.stage,'Follow-up':l.next,Notes:l.notes})))});
+
+$('eDate').value=today();$('wDate').value=today();
+staticRender();lsLoad();route();render();
+
+const fallback=t=>{mode='local';flash(t);$('foot').textContent='Saved in this browser only. It will not appear on other devices.';render()};
+(async()=>{
+  const timer=setTimeout(()=>fallback('Your account storage did not answer, so changes save in this browser only for now.'),10000);
+  try{
+    const c=window.claude;db=c?await c.use('db'):null;const u=c?await c.use('user'):null;
+    if(!db||!u){clearTimeout(timer);fallback('Sign in to claude.ai to save to your account. Changes save in this browser only for now.');return}
+    uidv=await u.id();
+    let n=0;const ready=()=>{if(++n===COLLS.length+1){clearTimeout(timer);mode='db';$('banner').hidden=true;$('foot').textContent='Your data is saved privately to your account. Only you can read it.';render()}};
+    for(const name of COLLS){let got=false;db.collection(col(name)).onSnapshot(snap=>{if(snap.metadata?.fromCache&&!got&&snap.docs.length===0)return;const o={};for(const d of snap.docs)o[d.id]=d.data();S[name]=o;render();if(!got){got=true;ready()}},err=>{clearTimeout(timer);fallback('Could not load saved data: '+(err.message||err))})}
+    let gs=false;db.doc(col('settings')+'/main').onSnapshot(snap=>{if(snap.exists)S.settings={...S.settings,...snap.data()};render();if(!gs){gs=true;ready()}},()=>{if(!gs){gs=true;ready()}});
+  }catch(e){clearTimeout(timer);fallback('Could not reach account storage: '+(e.message||e))}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#fEntry input,#fEntry select,#fWeek input,#fLater input,#fLead input,#fLead select,#fLead textarea,#fProd input,#fProd select,#fCalc input,#fSub input').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
