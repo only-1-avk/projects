@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noindex"><!-- sample only: remove this line on the real domain -->
-<title>Rent agreement cost and registration help</title>
-<meta name="description" content="See the full cost of a leave and licence agreement in Maharashtra: stamp duty, registration fee, handling charge and service fee. Then send your request on WhatsApp, email or SMS.">
+<!--SEO-->
 <meta name="theme-color" content="#0f4440">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,13 +20,14 @@
 <div class="hero">
   <svg class="guilloche" id="guilloche" aria-hidden="true" viewBox="-500 -500 1000 1000"></svg>
   <header>
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M9 22V10l7 7 7-7v12"/></svg><span id="brand">MakeMyAgreement</span></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M9 22V10l7 7 7-7v12"/></svg><span>MakeMyAggrement</span></a>
     <nav aria-label="Page">
-      <a href="#steps" data-t="nav_steps">Steps</a><a href="#docs" data-t="nav_docs">Documents</a><a href="#faq" data-t="nav_faq">Questions</a>
+      <a href="#steps" data-t="nav_steps">Steps</a><a href="#docs" data-t="nav_docs">Documents</a><a href="#faq" data-t="nav_faq">Questions</a><a data-href="guide" href="guide/" data-t="nav_guide">Help guide</a>
     </nav>
     <div class="tools">
       <label class="langpick"><span class="vh" data-t="lang">Language</span>
         <select id="lang"><option value="en" lang="en">English</option><option value="hi" lang="hi">हिंदी</option><option value="hl" lang="hi-Latn">Hinglish</option></select></label>
+      <button id="big" type="button" data-label="big" aria-pressed="false" aria-label="Bigger text">A+</button>
       <button id="theme" type="button" data-label="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
     </div>
   </header>
@@ -61,20 +60,21 @@
       <details id="more"><summary data-t="more">Non-refundable deposit</summary>
         <div class="field"><label for="nonref" data-t="nonref">Amount, if any</label><div class="money"><input id="nonref" inputmode="numeric" autocomplete="off" maxlength="13" aria-describedby="nonref-e"></div><p class="err" id="nonref-e" role="alert"></p></div></details>
     </div>
-    <details id="you"><summary data-t="you">Your details (optional)</summary>
+    <fieldset id="you"><legend data-t="you">Your details</legend>
       <div class="two">
         <div class="field"><label for="name" data-t="name">Name</label><input id="name" autocomplete="name" maxlength="60"></div>
-        <div class="field"><label for="mobile" data-t="mobile">Mobile number</label><input id="mobile" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" aria-describedby="mobile-e"><p class="err" id="mobile-e" role="alert"></p></div>
+        <div class="field"><label for="mobile" data-t="mobile">Mobile number</label><input id="mobile" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required aria-describedby="mobile-e"><p class="err" id="mobile-e" role="alert"></p></div>
       </div>
       <div class="field"><label for="place" data-t="place">Area</label><input id="place" autocomplete="address-level2" maxlength="80"></div>
-    </details>
+      <div class="trap" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+    </fieldset>
   </form>
 
   <div class="side">
     <div class="papershadow"><article class="paper" id="paper" aria-labelledby="ptitle">
       <div class="band"><svg id="paperband" aria-hidden="true" viewBox="0 0 600 46" preserveAspectRatio="none"></svg></div>
       <div class="phead"><div><h2 id="ptitle" data-t="p_title">Cost estimate</h2><p id="pservice"></p></div>
-        <svg class="seal" id="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="arc" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0"/></defs><circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="33"/><text><textPath href="#arc" textLength="250">MAKE MY AGREEMENT • ESTIMATE •</textPath></text><path d="M45 62l11 11 21-25"/></svg></div>
+        <svg class="seal" id="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="arc" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0"/></defs><circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="33"/><text><textPath href="#arc" textLength="250">MAKE MY AGGREMENT • ESTIMATE •</textPath></text><path d="M45 62l11 11 21-25"/></svg></div>
       <dl id="rows"></dl>
       <div class="totalrow"><span data-t="total">Total</span><output id="total" aria-live="polite"></output></div>
       <p class="half" id="half"></p>
@@ -82,18 +82,20 @@
       <p class="pnote" data-t="p_note">Estimate only. Not a government document.</p>
     </article></div>
     <div class="send" id="send">
-      <h2 data-t="send">Send this to Manish</h2>
+      <h2 data-t="send">Send this to the MakeMyAggrement team</h2>
       <div class="btns">
         <a class="btn wa" id="wa" href="#cost" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.5 18.9z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l.8-1.8-2.2-1-1 .9c-1-.5-1.7-1.2-2.2-2.2l.9-1-1-2.2z"/></svg><span data-t="wa">WhatsApp</span></a>
         <a class="btn" id="mail" href="#cost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 7 8.5-7"/></svg><span data-t="mail">Email</span></a>
         <a class="btn" id="sms" href="#cost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4zM8 9.5h8M8 12.5h5"/></svg><span data-t="sms">SMS</span></a>
       </div>
+      <button class="btn call" id="callback" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.5 4.5-2.2 1.7a12 12 0 0 0 5.5 5.5l1.7-2.2L20 15v4a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span data-t="callback">Ask for a call back</span></button>
+      <p class="status" id="status" role="status"></p>
+      <p class="hint" data-t="consent"></p>
       <p class="hint" data-t="send_hint">Your app opens with the message ready. Nothing goes until you press send.</p>
       <p class="hint" id="mailnote" data-t="mail_missing" hidden></p>
       <p class="hint desk" data-t="sms_pc"></p>
       <details id="previewbox"><summary data-t="preview">Read the message first</summary><pre id="preview" tabindex="0"></pre></details>
-      <div class="links"><button type="button" id="copy" data-t="copy">Copy message</button><a id="gmail" class="desk" href="#cost" target="_blank" rel="noopener noreferrer" data-t="gmail">Open in Gmail</a><button type="button" id="share" data-t="share">Share this estimate</button><button type="button" id="print" data-t="print">Print or save PDF</button></div>
-      <p class="status" id="status" role="status"></p>
+      <div class="links"><button type="button" id="listen" data-t="listen" hidden>Listen</button><button type="button" id="copy" data-t="copy">Copy message</button><a id="gmail" class="desk" href="#cost" target="_blank" rel="noopener noreferrer" data-t="gmail">Open in Gmail</a><button type="button" id="share" data-t="share">Share this estimate</button><button type="button" id="print" data-t="print">Print or save PDF</button></div>
     </div>
   </div>
 </section>
@@ -106,10 +108,10 @@
   <a class="out" href="https://leaveandlicense.igrmaharashtra.gov.in/Fees/calculator_sd" target="_blank" rel="noopener noreferrer" data-t="how_link">Check it on the government calculator</a></div>
   <div><p class="which" id="which"></p><dl id="formula"></dl></div></div></section>
 
-<section class="faq wrap" id="faq"><h2 data-t="faq_h">Common questions</h2><div id="faqlist"></div></section>
+<section class="faq wrap" id="faq"><h2 data-t="faq_h">Common questions</h2><div id="faqlist"></div><a class="out" data-href="guide" href="guide/" data-t="guide_more">Read the full help guide</a></section>
 </main>
 
-<footer><div class="wrap"><div><h2 data-t="end_h">Prefer to talk?</h2><p data-t="end_p">Call or message Manish directly.</p></div>
+<footer><div class="wrap"><div><h2 data-t="end_h">Prefer to talk?</h2><p data-t="end_p">Call or message the MakeMyAggrement team.</p></div>
   <a class="btn big" id="tel" href="#top"></a>
   <p class="foot" data-t="foot"></p></div></footer>
 
@@ -123,6 +125,7 @@
   </div>
 </dialog>
 <noscript><p class="sample">Please turn on JavaScript to see the cost, or call +91 97029 69195.</p></noscript>
-<script src="config.js"></script><script src="calc.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+<!--JSONLD-->
+<script src="config.js"></script><script src="calc.js"></script><script src="text.js"></script><script src="ui.js"></script><script src="app.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-# Publishes only clients/manish/site. Nothing else in this repository is put on the web page.
-name: Publish Manish sample site
+# Publishes only the built sample site. Nothing else in this repository is put on the web page.
+name: Publish MakeMyAggrement sample site
 on:
   push:
     branches: [main]
@@ -18,11 +18,19 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}manish/
+      url: ${{ steps.deploy.outputs.page_url }}makemyaggrement/
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - run: node --test "clients/manish/tests/*.test.js"
-      - run: mkdir _site && cp -r clients/manish/site _site/manish
+      - run: node clients/manish/build.js github
+      # The old address forwards to the new one.
+      - run: |
+          mkdir -p _site/manish
+          cp -r clients/manish/dist/github _site/makemyaggrement
+          echo '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../makemyaggrement/"><title>Moved</title><a href="../makemyaggrement/">Open the site</a></html>' > _site/manish/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

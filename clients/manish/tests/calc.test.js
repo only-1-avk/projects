@@ -1,5 +1,5 @@
 const test = require("node:test"), assert = require("node:assert/strict");
-require("../site/config.js"); require("../site/calc.js"); require("../site/i18n.js");
+require("../site/config.js"); require("../site/calc.js"); require("../site/i18n.js"); require("../site/guide-text.js");
 const { quote, leadMessage, leadStamp, links, parseAmount } = MMA, F = MMA_CONFIG.fees;
 const q = o => ({ rent: 20000, deposit: 100000, nonRefundable: 0, months: 11, area: "city", ...o });
 

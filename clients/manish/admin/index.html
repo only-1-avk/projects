@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Leads</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main id="gate" hidden>
+  <form id="login"><h1 id="gatetitle">Sign in to see leads</h1><p id="gatehelp" hidden>Choose a password of 10 letters or more. Write it down safely. Nobody else can see it.</p>
+    <input class="vh" type="text" name="username" autocomplete="username" value="team" tabindex="-1" aria-hidden="true">
+    <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required maxlength="200">
+    <div id="again" hidden><label for="pass2">Type it again</label><input id="pass2" type="password" autocomplete="new-password" maxlength="200"></div>
+    <label class="show"><input id="showpass" type="checkbox"> Show password</label>
+    <p class="err" id="gateerr" role="alert"></p><button class="main" id="go">Sign in</button></form>
+</main>
+<div id="app" hidden>
+  <header><h1>Leads</h1><div><button id="refresh" type="button">Refresh</button><button id="change" type="button">Change password</button><button id="logout" type="button">Sign out</button></div></header>
+  <main>
+    <div class="tabs" id="tabs" role="group" aria-label="Status"><button type="button" data-s="">All <b></b></button><button type="button" data-s="pending">Pending <b></b></button><button type="button" data-s="completed">Completed <b></b></button></div>
+    <div class="filters">
+      <div><label for="find">Search</label><input id="find" type="search" placeholder="Name, mobile or area"></div>
+      <div><label for="from">From date</label><input id="from" type="date"></div>
+      <div><label for="to">To date</label><input id="to" type="date"></div>
+      <button type="button" id="clear">Show all dates</button>
+      <button class="main" type="button" id="excel">Download Excel</button>
+    </div>
+    <p id="msg" role="status"></p>
+    <div id="list"></div>
+  </main>
+</div>
+<dialog id="pw"><form id="pwform"><h2>Change password</h2>
+  <input class="vh" type="text" name="username" autocomplete="username" value="team" tabindex="-1" aria-hidden="true">
+  <label for="old">Current password</label><input id="old" type="password" autocomplete="current-password" required>
+  <label for="new1">New password, 10 letters or more</label><input id="new1" type="password" autocomplete="new-password" required>
+  <label for="new2">New password again</label><input id="new2" type="password" autocomplete="new-password" required>
+  <p class="err" id="pwerr" role="alert"></p><div class="row"><button class="main">Save</button><button type="button" id="pwcancel">Cancel</button></div></form></dialog>
+<noscript>This page needs JavaScript.</noscript>
+<script src="xlsx.js"></script><script src="admin.js"></script>
+</body>
+</html>

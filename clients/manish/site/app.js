@@ -1,35 +1,11 @@
 (() => {
   "use strict";
   const C = MMA_CONFIG, { quote, inr, leadMessage, links, parseAmount } = MMA;
-  const $ = id => document.getElementById(id), root = document.documentElement;
-  const store = {
-    get(k) { try { return localStorage.getItem("mma." + k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem("mma." + k, v); } catch { /* private mode: just do not save */ } }
-  };
+  const { $, store, lang, t, say, saveLead } = MMA_UI;
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
   const radio = n => document.querySelector(`input[name=${n}]:checked`).value;
   const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-  let lang = root.dataset.lang || "en", stamped = false;
-  const t = (k, v = {}) => MMA_TEXT[lang][k].replace(/\{(\w+)\}/g, (_, x) => v[x]);
-
-  /* ---------- drawing: guilloche line work, as on stamp paper ---------- */
-  function drawLines() {
-    const ns = "http://www.w3.org/2000/svg";
-    const path = d => { const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); return p; };
-    for (let i = 0; i < 16; i++) {
-      let d = "";
-      for (let a = 0; a <= 360; a += 1.5) {
-        const r = a * Math.PI / 180, R = 330 + 95 * Math.sin(12 * r + i * Math.PI / 8) + 45 * Math.cos(5 * r);
-        d += `${a ? "L" : "M"}${(R * Math.cos(r)).toFixed(1)} ${(R * Math.sin(r)).toFixed(1)}`;
-      }
-      $("guilloche").append(path(d + "Z"));
-    }
-    for (let i = 0; i < 9; i++) {
-      let d = "";
-      for (let x = 0; x <= 600; x += 4) d += `${x ? "L" : "M"}${x} ${(23 + 20 * Math.sin(x / 24 + i * Math.PI / 4.5) * Math.cos(x / 95)).toFixed(1)}`;
-      $("paperband").append(path(d));
-    }
-  }
+  let stamped = false;
 
   /* ---------- fixed lists ---------- */
   function buildLists() {
@@ -68,9 +44,9 @@
       if (Number.isNaN(v) || (type === "percent" && v > 100)) err.inc = "e_inc"; else q.inc = { type, value: v };
     }
     const m = $("mobile").value.replace(/[\s-]/g, "").replace(/^(\+91|0)/, "");
-    if (m && !/^[6-9]\d{9}$/.test(m)) err.mobile = "e_mobile";
+    if (!/^[6-9]\d{9}$/.test(m)) err.mobile = "e_mobile";
     const clean = s => s.replace(/\s+/g, " ").trim();
-    return { q, err, name: clean($("name").value), mobile: m, place: clean($("place").value) };
+    return { q, err, name: clean($("name").value), mobile: err.mobile ? "" : m, place: clean($("place").value) };
   }
   const touched = new Set();
   function showErrors(err) {
@@ -87,7 +63,7 @@
     const r = s.calc && !Object.keys(calcErr).length ? quote(f.q, C.fees, s.fee) : null;
     return { ...f, service: s.id, svc: s, r };
   }
-  const message = l => leadMessage(l, MMA_MESSAGE[lang === "en" ? "en" : "hl"], new Date());
+  const message = l => leadMessage(l, MMA_MESSAGE, new Date());
 
   /* ---------- showing the result ---------- */
   const row = (k, v, small) => { const d = el("div"), dt = el("dt", k); if (small) dt.append(el("small", small)); d.append(dt, el("dd", v)); return d; };
@@ -128,16 +104,6 @@
     if (ready) { const m = message(l); $("preview").textContent = `${m.subject}\n\n${m.body}`; }
   }
 
-  function setLang(next) {
-    lang = next; root.lang = { en: "en", hi: "hi", hl: "hi-Latn" }[next]; root.dataset.lang = next; $("lang").value = next;
-    for (const n of document.querySelectorAll("[data-t]")) n.textContent = t(n.dataset.t);
-    for (const n of document.querySelectorAll("[data-label]")) n.setAttribute("aria-label", t(n.dataset.label));
-    document.title = t("title");
-    const p = C.phone.slice(-10), tel = $("tel"); tel.href = "tel:+" + C.phone; tel.textContent = `${t("call")} +91 ${p.slice(0, 5)} ${p.slice(5)}`;
-    buildLists(); render();
-  }
-  const say = s => { $("status").textContent = s; clearTimeout(say.t); say.t = setTimeout(() => { $("status").textContent = ""; }, 4000); };
-
   /* ---------- sending ---------- */
   function prepare() {
     const l = lead(), bad = Object.keys(l.err);
@@ -150,8 +116,29 @@
     return message(l);
   }
   for (const [id, key] of [["wa", "whatsapp"], ["mail", "email"], ["sms", "sms"], ["gmail", "gmail"]]) {
-    $(id).addEventListener("click", e => { const m = prepare(); if (!m) { e.preventDefault(); return; } $(id).href = links(m, C, isApple)[key]; });
+    $(id).addEventListener("click", e => { const m = prepare(); if (!m) { e.preventDefault(); return; } $(id).href = links(m, C, isApple)[key]; saveLead(record(), key === "gmail" ? "email" : key); });
   }
+  // What is stored for the team. The same request keeps one id, so tapping two buttons does not make two leads.
+  let lastKey = "", lastId = "";
+  function record() {
+    const l = lead(), { q, r } = l;
+    const d = { service: l.service, name: l.name, mobile: l.mobile, place: l.place, lang, website: $("website").value };
+    if (r) Object.assign(d, { rent: q.rent, deposit: q.deposit, nonref: q.nonRefundable, months: q.months, inc: q.inc && q.inc.value ? (q.inc.type === "percent" ? q.inc.value + "%" : "Rs " + q.inc.value) : "", area: q.area, duty: r.duty, reg: r.registration, dhc: r.handling, fee: r.service, total: r.total });
+    const key = JSON.stringify(d);
+    if (key !== lastKey) { lastKey = key; lastId = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join(""); }
+    return { id: lastId, ...d };
+  }
+  $("callback").addEventListener("click", async () => {
+    if (!prepare()) return;
+    $("callback").disabled = true; say(t("cb_wait"), 0);
+    const ok = await saveLead(record(), "callback");
+    $("callback").disabled = false; say(t(ok ? "cb_ok" : "cb_fail"), 0);
+  });
+  const speech = MMA_UI.speaker($("listen"));
+  $("listen").addEventListener("click", () => {
+    const { r, svc } = lead();
+    speech(r ? t("speak", { s: t("s_" + svc.id), a: r.duty, b: r.registration, c: r.handling, d: r.service, e: r.total }) : t(svc.calc ? "wait" : "other_note"));
+  });
   async function copyText(s, done) {
     try { await navigator.clipboard.writeText(s); say(done); }
     catch { $("previewbox").open = true; getSelection().selectAllChildren($("preview")); }
@@ -194,22 +181,11 @@
     render();
   });
   $("chips").addEventListener("click", e => { if (e.target.dataset.m) { $("months").value = e.target.dataset.m; render(); } });
-  $("lang").addEventListener("change", e => { store.set("lang", e.target.value); setLang(e.target.value); });
-  $("theme").addEventListener("click", () => {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark"; store.set("theme", root.dataset.theme);
-  });
   $("barsend").addEventListener("click", () => { if (prepare()) $("send").scrollIntoView({ block: "center" }); });
   new IntersectionObserver(([x]) => $("bar").classList.toggle("off", x.isIntersecting)).observe($("send"));
   addEventListener("hashchange", loadShared);
 
   /* ---------- start ---------- */
-  $("brand").textContent = C.brand; $("sample").hidden = !C.sample; $("mailnote").hidden = !!C.email;
-  drawLines(); setLang(lang); loadShared();
-  if (!store.get("lang")) {
-    const w = $("welcome");
-    w.addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b) { setLang(b.dataset.l); w.close(); } });
-    w.addEventListener("close", () => store.set("lang", lang));
-    w.showModal();
-  }
+  $("mailnote").hidden = !!C.email;
+  buildLists(); render(); loadShared();
 })();
