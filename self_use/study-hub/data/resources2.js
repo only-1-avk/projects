@@ -138,7 +138,13 @@ HUB.res2 = [
   ["claudecode","Claude Code","https://www.anthropic.com/claude-code","tools","Agentic coding tool in the terminal.","","w"],
   ["copilot","GitHub Copilot","https://github.com/features/copilot","tools","AI pair programmer in the editor.","","w"],
   ["reactlearn","React: Learn","https://react.dev/learn","learn","Official React tutorial.","","w"],
-  ["springrest","Spring guide: REST service","https://spring.io/guides/gs/rest-service","learn","Build a REST API with Spring Boot.","","w"]
+  ["springrest","Spring guide: REST service","https://spring.io/guides/gs/rest-service","learn","Build a REST API with Spring Boot.","","w"],
+  /* ---- v2.2: verification track (19 Dec 2026) ---- */
+  ["hypothesis","Hypothesis (property-based testing)","https://hypothesis.readthedocs.io/","learn","Generate many inputs; shrink failures to a minimal case.","","w"],
+  ["kiropbt","Kiro: property-based testing against a spec","https://kiro.dev/blog/property-based-testing/","ai","Turning spec requirements into properties for AI-written code.","","w"],
+  ["learntla","Learn TLA+","https://learntla.com/","learn","Free guide to writing and model-checking specs.","","w"],
+  ["lean","Lean","https://lean-lang.org/","learn","Proof assistant where most AI-proof work happens.","","w"],
+  ["kleppfv","Kleppmann: AI will make formal verification mainstream","https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html","news","Why cheap AI proofs change verification.","","w"]
 ];
 HUB.res2.forEach(function (r) {
   HUB.res.push(r);

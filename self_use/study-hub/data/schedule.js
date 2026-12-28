@@ -9,7 +9,7 @@
      kind "test"  = phase exit test day
      kind "done"  = already finished before plan v2 */
 HUB.v2 = {
-  version: "2.1.0",
+  version: "2.2.0",
   built: "2026-12-18",
   finish: "Sun 28 Mar 2027",
   pace: "5 units a week: Mon-Tue = 1 unit, Wed-Thu = 1 unit, Fri = 1 unit, Sat = 1 unit, Sun = 1 unit.",
@@ -34,6 +34,7 @@ HUB.v2 = {
         "LedgerAssist RAG app with a LangGraph agent, a written eval set and guardrails",
         "One LoRA fine-tuning exercise on a small Hugging Face model, with a note on when to fine-tune vs RAG",
         "Explain how App Service, AKS and Azure OpenAI map to AWS",
+        "PayLedger has Hypothesis property tests for 2 money invariants, and one AI-made change shipped spec-first",
         "About 50 DSA problems done (Easy and Medium)",
         "5 system designs written: URL shortener, pastebin, rate limiter, notification, payment",
         "Resume v2 out and 25+ applications or referral requests sent"
@@ -73,14 +74,14 @@ HUB.v2 = {
     ["Fri 15 Jan", "unit", 3, 7, "Release PayLedger v0.1; update LinkedIn"],
     ["Sat 16 Jan", "unit", 4, 1, ""],
     ["Sun 17 Jan", "unit", 4, 2, ""],
-    ["Mon 18 to Tue 19 Jan", "split", 4, 3, ""],
+    ["Mon 18 to Tue 19 Jan", "split", 4, 3, "Plus property-based tests (verification track)"],
     ["Wed 20 to Thu 21 Jan", "split", 4, 4, ""],
     ["Fri 22 Jan", "unit", 4, 5, "Designs: pastebin, rate limiter"],
     ["Sat 23 Jan", "unit", 4, 6, ""],
     ["Sun 24 Jan", "unit", 4, 7, "Release v0.2; resume v2"],
     ["Mon 25 to Tue 26 Jan", "split", 5, 1, "Redis at Aware level; Django part 1"],
     ["Wed 27 to Thu 28 Jan", "split", 5, 2, "Django and DRF CRUD"],
-    ["Fri 29 Jan", "unit", 5, 3, "Celery at Aware level; MCP server and AI coding tools"],
+    ["Fri 29 Jan", "unit", 5, 3, "Celery at Aware level; MCP server, AI coding tools, spec-first"],
     ["Sat 30 Jan", "unit", 5, 4, "Kafka at Aware level; Kubernetes on kind"],
     ["Sun 31 Jan", "unit", 5, 5, "Designs: notification, payment; first 5 referral asks"],
     ["Mon 1 to Tue 2 Feb", "split", 5, 6, ""],
@@ -112,6 +113,10 @@ HUB.v2 = {
     "5.4": { ni: "Aware level: explain the event flow aloud; skip the consumer build." }
   },
   addons: {
+    "4.3": { t: "Property-based tests for money invariants (verification track, about 1 hour)", k: [
+      "Install Hypothesis; write a property: any sequence of valid transfers keeps the total balance unchanged",
+      "Second property: no account balance ever goes below zero",
+      "Break the code on purpose and read the shrunk counterexample"], r: ["hypothesis", "kiropbt"] },
     "5.1": { t: "Django part 1 (replaces the Redis build)", k: [
       "Django tutorial parts 1-2: project, app, models, migrations, admin",
       "Compare Django ORM with SQLAlchemy in 5 lines in your notes"], r: ["djangotut"] },
@@ -124,7 +129,9 @@ HUB.v2 = {
       "Build an MCP server with the Python SDK exposing 2 read-only PayLedger tools: get_balance, list_transfers",
       "Connect it to an MCP client (Claude Desktop or Claude Code) and call both tools",
       "Use an AI coding assistant for one PayLedger change; review every line and write tests yourself",
-      "Write ai-tools.md: what you let the tool do, what you always check"], r: ["mcppy", "mcp", "claudecode", "copilot"] },
+      "Spec first: write spec.md for that change (inputs, rules, invariants) before prompting the tool",
+      "Accept the AI's code only when your tests and Hypothesis properties pass; log what it got wrong",
+      "Write ai-tools.md: what you let the tool do, what you always check"], r: ["mcppy", "mcp", "claudecode", "copilot", "kiropbt"] },
     "5.4": { t: "Kubernetes on a local cluster (replaces the Kafka consumer build)", k: [
       "Create a kind cluster; kubectl get nodes",
       "Deploy PayLedger and Postgres with Deployment, Service, ConfigMap and Secret YAML",
@@ -175,7 +182,8 @@ HUB.v2 = {
       "SQL interview set: LeetCode SQL 50",
       "Design redo: AI chat, agent platform, ride booking",
       "Write 8 STAR stories from your 3 projects (40% query speed-up, 2% accuracy gain, 24/7 support)",
-      "Record the PayLedger demo video; certification exam prep"] },
+      "Record the PayLedger demo video; certification exam prep",
+      "Formal verification awareness (one evening): read a small TLA+ spec of a money transfer on learntla.com; explain what model checking finds that tests miss"] },
     { wk: "P3-5", dates: "22 Mar to 28 Mar", units: [[8, 6], [8, 7]], tasks: [
       "DSA: mixed timed sets on weak patterns only",
       "Full mock loop every other day: DSA, design, behavioural",

@@ -57,5 +57,11 @@ HUB.glossary = [
   ["CI/CD","Method","Automatic test and deploy on every change.","ghactions"],
   ["SRE golden signals","Method","Latency, traffic, errors, saturation.","sre"],
   ["SLA, SLO, SLI","Method","The promise to customers, the internal target, and the measurement.","sre"],
-  ["Well-Architected","Method","Cloud design review across reliability, security, cost, performance and operations.","wellarch"]
+  ["Well-Architected","Method","Cloud design review across reliability, security, cost, performance and operations.","wellarch"],
+  ["Property-based testing","Testing","Test a rule that must hold for all inputs, with many generated inputs, instead of a few examples.","hypothesis"],
+  ["Invariant","Testing","Something that is always true, for example: money is never created or lost by a transfer.","hypothesis"],
+  ["Spec-driven development","Practice","Write the specification first, then let people or AI agents implement it and check the code against it.","kiropbt"],
+  ["Formal verification","Testing","Proving with maths that code meets its spec for every input, not only the tested ones.","kleppfv"],
+  ["TLA+","Testing","A language for specifying system designs and model-checking them for bugs like race conditions.","learntla"],
+  ["Lean","Testing","A proof assistant; AI tools increasingly write Lean proofs that a checker then verifies.","lean"]
 ];

@@ -1,0 +1,5 @@
+requests
+feedparser
+praw
+python-dotenv
+pyyaml

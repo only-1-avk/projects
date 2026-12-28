@@ -16,6 +16,7 @@ HUB.skillAreas = [];
     ["py-conc", "Threads, processes and asyncio", "Build", 4, "GIL, IO-bound versus CPU-bound, ThreadPoolExecutor, ProcessPoolExecutor, async/await, gather, never block the loop.", ["threaddoc", "asynciodoc"]],
     ["py-internal", "Python internals: memory, GIL, how code runs", "Aware", 8, "Reference counting plus garbage collector, bytecode, interning, why dict is ordered.", ["pylib"]],
     ["py-pkg", "Virtual environments, pip, uv, pyproject, packaging", "Build", 1, "Create venv, pin dependencies, lock file, build a wheel.", ["pypackaging", "uv"]],
+    ["py-pbt", "Property-based testing with Hypothesis", "Practise", 4, "Write properties (invariants) instead of single examples; read a shrunk counterexample.", ["hypothesis", "kiropbt"]],
     ["py-test", "pytest: fixtures, parametrize, mocks", "Build", 4, "Arrange-act-assert, fixtures, monkeypatch, test a FastAPI app with a test client.", ["pytest"]],
     ["py-quality", "ruff, Bandit, pre-commit", "Build", 4, "Lint, format and security scan before every commit.", ["ruff", "bandit", "precommit"]],
     ["py-profile", "Profiling and performance", "Practise", 0, "Use cProfile and timeit; fix the real hotspot, not a guess.", ["cprofile", "pytime"]],
@@ -149,6 +150,8 @@ HUB.skillAreas = [];
     ["pe-degrade", "Graceful degradation and failure handling", "Practise", 0, "Fallbacks, timeouts, partial results; test with a killed dependency.", ["mspatterns"]],
     ["pe-perf", "Performance and capacity", "Practise", 0, "Find the bottleneck with profiling and load tests before scaling.", ["locust", "cprofile"]],
     ["pe-debt", "Refactoring and technical debt", "Aware", 0, "Small safe steps with tests.", ["refactoring"]],
+    ["pe-spec", "Specs, invariants and spec-driven work with AI agents", "Practise", 5, "Write spec.md before prompting; turn each requirement into a test or property; accept AI code only when they pass.", ["kiropbt", "hypothesis"]],
+    ["pe-formal", "Formal verification awareness: TLA+, Lean, model checking", "Aware", 8, "Explain what a model checker or proof finds that tests miss; read one small TLA+ spec.", ["learntla", "lean", "kleppfv"]],
     ["pe-review", "Code review", "Practise", 4, "Review a pull request for bugs, tests, naming and risk.", ["ghdocs"]]
   ]);
 

@@ -1,0 +1,266 @@
+[
+  {
+    "id": 204,
+    "source": "arXiv cs.LG",
+    "title": "Noise-conditioned Q-Adjoint Anchoring",
+    "summary": "We propose Noise-conditioned Q-Adjoint Anchoring (NQA), an inference-efficient technique that advances the state-of-the-art in offline-to-online reinforcement learning (RL). Expressive RL approaches combining generative policies, distributional critics, and action chunking achieve strong performance, yet incur substantial computational overhead. For efficient inference, multi-step integration in diffusion and flow policies can be replaced with straight flow sampling, but existing approaches enco"
+  },
+  {
+    "id": 203,
+    "source": "arXiv cs.LG",
+    "title": "Curvature-Regularized KANs Outperform Tuned MLPs on Raw Tabular Features",
+    "summary": "Kolmogorov--Arnold networks (KANs) replace the linear maps and fixed activations of a multilayer perceptron (MLP) with learned univariate functions on every edge. This seems a natural fit for tabular data, but the evidence that they outperform a well-tuned MLP is mixed. We compare KANs with MLPs and XGBoost, each tuned over size, learning rate and regularization, on 18 tables of up to ten million rows. We regularize the KAN by the curvature penalty of penalized splines, applied to every B-spline"
+  },
+  {
+    "id": 202,
+    "source": "arXiv cs.LG",
+    "title": "One Free Knob: Sampling Temperature as an Untested Axis in Speech Deepfake Detection",
+    "summary": "Open zero-shot text-to-speech systems expose their sampling temperature as one argument of the inference call, yet anti-spoofing corpora mostly draw their spoofs at the published default. We build GenVariSpoof, 178,495 spoofed and 34,502 bonafide clips from ten zero-shot voice-cloning systems in four families, three bonafide sources and eight temperatures per system, with seeds shared across temperatures. Temperature changes more than fine texture: at low temperature, flow-matching systems turn "
+  },
+  {
+    "id": 201,
+    "source": "arXiv cs.LG",
+    "title": "What Connected-Vehicle Data Can and Cannot Verify about Congestion-Onset Warnings",
+    "summary": "Connected-vehicle trajectories are proposed for congestion early warning, but the onset labels that score warnings come from the same sparse journeys. This paper measured how observation loss changes which onsets are labelled and which warning opportunities can be scored. One persistent-onset rule and one frozen warning protocol were applied to two California loop-detector networks and to 412 virtual detectors built from Wejo connected-vehicle journeys on three El Paso freeways. Journey thinning"
+  },
+  {
+    "id": 200,
+    "source": "arXiv cs.LG",
+    "title": "Residual Stream Expansion in Practice: Costs, Trade-offs, and Embedding Skip Connections",
+    "summary": "Recent methods such as Hyper-Connections, Attention Residuals, and Gated Residuals expand the transformer residual stream with additional capacity or explicit access to earlier layers and improve model quality. However, they add memory, memory-traffic, or compute overhead that grows with the added capacity, and keeping it low often requires substantial kernel and infrastructure engineering. We compare mHC, Block AttnRes, and Gated Residuals under a common setup, scaling models from 300M to 6B pa"
+  },
+  {
+    "id": 199,
+    "source": "arXiv cs.LG",
+    "title": "SelfBlock: Self-Block Diffusion for Sequence Modeling",
+    "summary": "Block diffusion denoises tokens in parallel within each block and generates blocks in sequence. Many existing block diffusion language models condition noisy blocks on a clean prefix through dual-stream training and cache historical keys and values (KV) at each layer during generation. Self-Block Diffusion (SelfBlock) uses separate KV sources for nearby and distant history. A chunk-local context encoder processes unmasked tokens independently within each chunk, supplying KV for completed blocks "
+  },
+  {
+    "id": 198,
+    "source": "arXiv cs.LG",
+    "title": "GP-JEPA: Learning Distributional World Models under Partial Observability with Gaussian Processes",
+    "summary": "Partial observability creates two distinct challenges for a world model: preserving information about the system and predicting a distribution over its future given uncertain measurements. We introduce GP-JEPA, an action-free joint-embedding predictive architecture that propagates uncertainty from causal Gaussian process (GP) observation filtering through a shared deep GP encoder to probabilistic latent dynamics. The predictive objective matches the encoded future distribution by Kullback-Leible"
+  },
+  {
+    "id": 197,
+    "source": "arXiv cs.LG",
+    "title": "Multi-Dimensional Weighted Agreement",
+    "summary": "Crowdsourcing typically consists of sourcing annotations from a pool of non-experts. Although effective for large datasets, this approach must deal with inconsistent labeling. Agreement measures quantify the extent to which multiple annotators assign the same labels to the same items and are essential for assessing annotation quality, inter-annotator reliability, validating models against non-expert judgments, and guiding decisions about label consolidation. In this work, Multi-Dimensional Weigh"
+  },
+  {
+    "id": 196,
+    "source": "arXiv cs.LG",
+    "title": "Statistical Obstructions and Algorithms in Learning with Partial Missingness",
+    "summary": "We consider parameter estimation tasks when high-dimensional observations have missing coordinates. We focus on the realizable contamination model, where an $\\varepsilon$-fraction of the observations are subject to an arbitrary (and unknown) missing not at random mechanism, while the rest are missing completely at random. Prior work has focused on the important case where the missing patterns are all-or-nothing (i.e., each datapoint is either entirely missing or completely observed), leaving par"
+  },
+  {
+    "id": 195,
+    "source": "arXiv cs.LG",
+    "title": "End-to-End Scaling Ladders via Item-Response Scaling Laws",
+    "summary": "Scaling ladders provide a strong methodology for hill-climbing in pretraining but are uncommon in post-training. This is a major development efficiency challenge as relative post-training compute allocations grow and base model sizes increase. Inspired by observational scaling laws and Item Response Scaling Laws, we pretrain and post-train a ladder of 16 models at five sizes and fit item-response capabilities to their answers on 15 benchmarks. From 470M to 8B, we observe that latent capability i"
+  },
+  {
+    "id": 194,
+    "source": "arXiv cs.LG",
+    "title": "Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision",
+    "summary": "Passive limit-order execution depends on the volume resting ahead in the price-level queue, which is exact in order-by-order (Level-3, L3) feeds but unobservable in aggregated depth-by-price (Level-2, L2) feeds. Existing L2 backtesters and execution engines either assume fixed heuristics based on queue fraction or ignore cancellations altogether. We cast L2 queue-position tracking as an online estimation problem supervised by L3 ground-truth labels via sequential imitation learning (DAgger), sub"
+  },
+  {
+    "id": 193,
+    "source": "arXiv cs.LG",
+    "title": "Collision-Aware Grant-Free Near-Field Localization with Reconfigurable Intelligent Surfaces",
+    "summary": "Near-field localization with reconfigurable intelligent surfaces (RISs) offers a promising approach to high-precision three-dimensional (3-D) positioning. However, existing approaches often assume known user counts, perfect channel knowledge, or collision-free pilots. These assumptions are difficult to satisfy in practical grant-free networks. In particular, when several users select the same pilot, stronger signals can mask weaker users, making both user counting and localization difficult. To "
+  },
+  {
+    "id": 192,
+    "source": "arXiv cs.LG",
+    "title": "MicroAgent: Agentic Learning for Microstructure Quantification from Diffusion MRI",
+    "summary": "Self-supervised learning can improve microstructure quantification from sparsely sampled diffusion MRI (dMRI), but its performance depends on data-specific choices of input representation, network architecture, and training strategy. We present MicroAgent, a physics-informed agentic framework that learns to design self-supervised quantification algorithms conditioned on data characteristics and the target diffusion model. Using in-context reinforcement learning (ICRL), MicroAgent iteratively ref"
+  },
+  {
+    "id": 191,
+    "source": "arXiv cs.LG",
+    "title": "Bayesian Active Ranking from Pairwise Comparisons: A Unified Framework for LLM Leaderboards",
+    "summary": "Chatbot Arena is a live platform that ranks large language models (LLMs) using human judgments of paired responses. Human judgments are costly and noisy, so the platform must use them efficiently and reassess the reliability of its leaderboard as votes arrive. Our Bayesian framework uses a joint posterior over model qualities to report rankings, quantify uncertainty, and plan comparison budgets. At each step, we report the ranking that minimizes the posterior expected Kemeny distance. We define "
+  },
+  {
+    "id": 190,
+    "source": "arXiv cs.LG",
+    "title": "Learning the Logical Construction of Concepts: Autonomous, Completely Reducible and Intervenable Hierarchies",
+    "summary": "Concept bottleneck models (CBMs) make intermediate concept values explicit, but predicting which concepts hold does not explain how they are constructed or organised. We introduce the Completely Reducible Concept Bottleneck Model (CR-CBM), an architecture that learns which intermediate concepts to construct and how to organise them under a single minimum description length (MDL) objective. At every depth, it separates individuation from predication, so one concept can define the individuals that"
+  },
+  {
+    "id": 189,
+    "source": "arXiv cs.LG",
+    "title": "CoRePo: Co-optimized Refinement Poisoning Attacks on Sequential Recommenders",
+    "summary": "Poisoning attacks threaten sequential recommender systems by injecting malicious user profiles into training data to promote target items. Existing autoregressive methods train surrogate generators and construct poisoning sequences using target-oriented next-item predictions. However, their attack-oriented design introduces two limitations: (1) during generator training, overly restrictive formulations of target-oriented objectives may distort the generator's learned preference structure, leadin"
+  },
+  {
+    "id": 188,
+    "source": "arXiv cs.AI",
+    "title": "Graph Diffusion Generates Biological Pathways Supported by Independent Transcriptomic Evidence",
+    "summary": "Curated metabolic reconstructions encode established biochemical knowledge but remain incomplete. We develop a graph diffusion framework that generates biological pathway candidates by jointly modeling genes, enzymes and metabolites as well as their interaction connectivity. Using human and Escherichia coli metabolic reconstructions, we test the capability of 3 competing diffusion models as well as a VAE baseline to construct pathways consistent with transcriptomic co-expression and perturbation"
+  },
+  {
+    "id": 187,
+    "source": "arXiv cs.AI",
+    "title": "Moran-Guided Pyramid Spatio-Temporal Graph Network for Multilevel Virtual Activity Forecasting on Web Map",
+    "summary": "Web-map interactions such as panning, zooming, and searching generate large volumes of tile requests that reflect collective spatial attention. Forecasting these requests across multiple zoom levels is useful for both virtual-activity analysis and map-service optimization, yet existing spatio-temporal models rarely exploit the deterministic hierarchy of web-map tiles or explicitly represent time-varying spatial autocorrelation. We propose MP-STGNet, a Moran-guided Pyramid Spatio-Temporal Graph N"
+  },
+  {
+    "id": 186,
+    "source": "arXiv cs.AI",
+    "title": "ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master",
+    "summary": "As AI accelerators evolve, so must the software that realizes their performance. LLM agents can automate kernel optimization, yet their effectiveness on a particular accelerator depends on hardware-specific knowledge of what to optimize and how to realize it. We introduce ARTISAN, which acquires this knowledge through practice on a few expert kernels without updating model weights. Rather than imitating experts, ARTISAN uses expert-agent discrepancies to discover missed optimization decisions, m"
+  },
+  {
+    "id": 185,
+    "source": "arXiv cs.AI",
+    "title": "Within-Day Movement of Wildfire Ignition Risk: A Forecast-Driven Detection and Intensity Framework",
+    "summary": "Wildfire ignitions are not spread evenly across the day, yet the forecasts used to prepare for them are issued as a single daily map. This creates a temporal mismatch as response resources are staged hour by hour, while ignition risk is reported as one value per day. Furthermore, ignition forecasts are typically read in isolation from the intensity a fire would reach once it starts. This research addresses these gaps by establishing a forecast-driven sub-daily framework that resolves ignition ri"
+  },
+  {
+    "id": 184,
+    "source": "arXiv cs.AI",
+    "title": "Goal Recognition in Incomplete Domain Models: Rationality as Model Evidence",
+    "summary": "Goal recognition aims to infer an actor's intended goal from a sequence of observed actions. Existing approaches commonly assume a complete domain model, whereas in many real-world scenarios an observer has only partial knowledge of the environment and action dynamics. We address this setting by using the observations to reason jointly about the actor's goal and the possible completions of the incomplete domain model. They impose hard constraints that rule out inconsistent completions, and they "
+  },
+  {
+    "id": 183,
+    "source": "arXiv cs.AI",
+    "title": "Multiscale Local Extended Nearest Neighbors via Bidirectional Evidence",
+    "summary": "Extended nearest neighbor (ENN) classification improves on ordinary k-nearest neighbors (KNN) by considering both the neighbors of a query and training samples for which the query becomes a neighbor. Its global coherence objective, however, uses one neighborhood scale and can be influenced by graph regions unaffected by a query. We introduce Multiscale Local Extended Nearest Neighbors (ML-ENN), which fuses locally radius-normalized forward and reverse class evidence over several neighborhood siz"
+  },
+  {
+    "id": 182,
+    "source": "arXiv cs.AI",
+    "title": "CausalCache: Aligning Computation with Action in Diffusion Policies",
+    "summary": "Accelerating diffusion robot policies requires identifying computation that can be reused without compromising control. Feature similarity offers a convenient signal, but overlooks how approximation errors are transformed before they reach the robot: the remaining denoising network can absorb or amplify a local perturbation, while robot kinematics can turn similar joint-command errors into different end-effector displacements and rotations. We therefore view cache allocation as preserving task-s"
+  },
+  {
+    "id": 181,
+    "source": "arXiv cs.AI",
+    "title": "Stage-adaptive versus single-prompt large language model counseling service with the same persona prompt under two conversation models in a public kiosk service",
+    "summary": "Background: Large language model (LLM) counseling services usually run on one fixed prompt with no representation of where the conversation stands. Whether a server-held stage state fed back to the model changes conversations, and whether any difference follows the architecture or the model, is not known. Methods: We analyzed 8416 free-conversation sessions from Weromy, an AI counseling kiosk in Korean public sites (2025-2026). Three deployments ran identical persona prompts: Orange-public (sing"
+  },
+  {
+    "id": 180,
+    "source": "arXiv cs.AI",
+    "title": "Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated",
+    "summary": "AI coding agents ask people to approve their actions through permission requests, also called approval prompts, and people approve almost all of them. One vendor calls the result approval fatigue. It now lets a classifier built on a large language model (LLM) decide in the person's place. A permission request asks whether an action may run. We ask what else developers did with it, and what changes when the decision is automated. We analyze 88,787 tasks and 1,142,417 tool calls from real sessions"
+  },
+  {
+    "id": 179,
+    "source": "arXiv cs.AI",
+    "title": "Neuro-Symbolic LLM Agents for Social Deduction Games: Belief Tracking under Deception",
+    "summary": "Social deduction games demand reasoning and decision-making under uncertainty and deception. Existing LLM-based and neuro-symbolic agents track beliefs over hidden roles, but they select actions by prompting, heuristics, or policies trained for a single game rather than by planning over their beliefs. We formulate these games as Partially Observable Stochastic Games. Taking the perspective of a single controlled agent with opponent models of the others, we reduce the problem to a POMDP over the "
+  },
+  {
+    "id": 178,
+    "source": "arXiv cs.AI",
+    "title": "The Winner Effect in LLM Multi-Agent Systems",
+    "summary": "Winning begets winning: individuals with a history of victories are more likely to win again, in part because others defer to them. As large language models (LLMs) have become cheap and easy to call, multi-agent systems in which models consult one another have matured rapidly, and their final judgments depend on how each model weighs what it is told. If a model favors an answer because its source is presented as a winner rather than because the answer has merit, this bias can propagate and disto"
+  },
+  {
+    "id": 177,
+    "source": "arXiv cs.AI",
+    "title": "Perturbed Visual Keys and Values as a Contrastive Reference for Multi-Image Reasoning",
+    "summary": "Multi-image reasoning requires multimodal large language models (MLLMs) to integrate visual evidence across images. However, how cross-image interaction shapes the visual representations used for generation remains unclear. We examine this interaction through visual Keys and Values, which govern how text queries attend to and aggregate visual information. We observe that cross-image interaction changes both components: disabling its induced change in either one lowers accuracy. Describing later-"
+  },
+  {
+    "id": 176,
+    "source": "arXiv cs.AI",
+    "title": "DiffuMamba-H-8B: Efficient Diffusion Language Modeling with a Hybrid State-Space Backbone",
+    "summary": "Masked diffusion language models (MDLMs) can generate many tokens in parallel yet their decoding throughput is still limited. Vanilla MDLMs denoise the whole sequence at every step precluding the use of exact KV-cache. Block diffusion language models (BDLMs) enable exact caching but with full attention cache memory grows linearly with sequence length, thus limiting throughput. We present DiffuMamba-H-8B, a hybrid BDLM trained from scratch that combines state-space and attention layers to address"
+  },
+  {
+    "id": 175,
+    "source": "arXiv cs.AI",
+    "title": "Social Deduction Games for LLM Social Skills Improvement",
+    "summary": "Large language models are increasingly deployed as interactive agents, yet their social ability remains limited: they tend to be overly compliant and struggle with strategic interaction such as negotiation or balanced cooperation. Existing approaches rely on large-scale annotated data, reward modeling, or fixed-game reinforcement learning that generalizes poorly across social contexts. We propose a template-based framework that automatically generates programmable social environments for trainin"
+  },
+  {
+    "id": 174,
+    "source": "arXiv cs.AI",
+    "title": "CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism",
+    "summary": "Pipeline parallelism partitions large models across multiple accelerators to overcome single-device memory limits, but inter-stage communication poses a severe bottleneck under bandwidth-constrained networks. While recent extreme compression techniques show promise in reducing communication volume, we uncover a fundamental structural limitation: they project representations into a static, data-oblivious subspace, which severely restricts representational capacity and starves orthogonal latent di"
+  },
+  {
+    "id": 173,
+    "source": "arXiv cs.AI",
+    "title": "Agentic Optimization for Hardware-Aware Large Language Model Compression",
+    "summary": "Large language model (LLM) compression policies can combine weight quantization, low-rank key-value (KV) representations, and sparse attention. These choices affect both model quality and inference efficiency, with trade-offs that vary across models, workloads, and deployment objectives. We present Agentic Compression Optimizer (ACO) for joint weight and attention compression. ACO uses LLM guidance to decide where to search next based on measured feedback, then deterministically selects a compre"
+  },
+  {
+    "id": 172,
+    "source": "arXiv cs.AI",
+    "title": "Do Neurons Stay Clean When a Language Model Becomes a Retriever?",
+    "summary": "Search and recommendation systems increasingly build retrievers from large language models, often as encoders that turn a request or item into one vector. If such a retriever could be understood by reading its neurons, one could check why an item was retrieved. \\citet{cammarata2026clean} had a model explain neurons in Qwen3-32B, and 89.6\\% of explanations passed a test: a tester, seeing only an explanation, generates examples that should activate the neuron and near misses that should not, and, "
+  },
+  {
+    "id": 171,
+    "source": "arXiv cs.AI",
+    "title": "VE-Coder: Harnessing Coding Agents for Video Editing",
+    "summary": "Instruction-driven video editing requires models to make requested changes while preserving relevant source content and temporal consistency. We introduce VE-Coder, a video-editing harness that places a general-purpose coding agent at the center of an adaptive workflow combining video-generation models with task-specific programs. VE-Coder integrates three capabilities: grounded edit execution, which uses source-video observations to guide generation and code; persistent editing state, which tra"
+  },
+  {
+    "id": 170,
+    "source": "arXiv cs.AI",
+    "title": "CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks",
+    "summary": "Voice agents now answer customer phone lines and act on what callers say: they cancel bookings, issue refunds and read out account details. CK-Red attacks such agents in speech, turn by turn, with an attacker that changes tactics after every refusal. We test twelve voice agents from nine vendors: nine speech-to-speech models and three cascaded platforms. Each runs the same airline customer-service agent from $\u03c4^2$-bench, with its policy, 14 tools and a database of 500 customers. An LLM testing a"
+  },
+  {
+    "id": 169,
+    "source": "arXiv cs.AI",
+    "title": "Self-Persisting Prompt Injection and Suffix-Cache Staleness in Context Language Models",
+    "summary": "Modern AI agents save compute by editing or deleting parts of their own prompt mid-task. Context Language Models (CLMs) pair those live edits with Suffix Cache Reuse, which keeps GPU key-value memory for surviving text and shifts its positions backward instead of recomputing from scratch. That shortcut leaves a hidden security flaw. Deleting malicious text does not erase its influence. Hidden commands can survive inside shortened working notes or linger invisibly inside the reused GPU cache behi"
+  },
+  {
+    "id": 168,
+    "source": "arXiv cs.AI",
+    "title": "NILES: A Circuit Language for Foundation Models in Generative Physical Design",
+    "summary": "NILES is a language that represents an implemented circuit as aligned token sequences, analogous to SMILES for molecular graphs. Each sequence is a traversal with branch delimiters for fan-out and paired markers for reconvergent loops, and aligned tracks carry relative pointers, logic function, electrical characterization, and physical implementation. A single grammar describes the inside of a standard cell, a routed net, and a connected netlist subgraph, so transformers can read circuit structu"
+  },
+  {
+    "id": 167,
+    "source": "arXiv cs.AI",
+    "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+    "summary": "LLM agents must deliver relevant evidence from growing interaction histories within limited reader contexts. Preserved interactions can still be excluded during retrieval and context selection. TagGraph preserves source interactions and indexes them with grounded hierarchical Who, What, When, Where, Why, and Extra tags. Explicit candidate admission, ranking, and whole-body packing make evidence selection inspectable. Matched retrieval comparisons use frozen Qwen- and provisional Gemma-ingested L"
+  },
+  {
+    "id": 166,
+    "source": "arXiv cs.AI",
+    "title": "Scale-aware Identifiers for Generative Recommendation",
+    "summary": "Generative recommendation predicts the next item by autoregressively generating its semantic identifier (SID), making SID construction critical to recommendation performance. Existing hierarchical SID methods commonly use residual quantization (RQ), where each level selects a codeword and directly subtracts it from the residual. This update ignores the projection magnitude along the selected codeword and can produce non-orthogonal, non-minimum-norm residuals, leading to redundant decomposition a"
+  },
+  {
+    "id": 165,
+    "source": "arXiv cs.AI",
+    "title": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting",
+    "summary": "Test-time scaling (TTS) has recently emerged as a powerful paradigm for improving Vision-Language-Action (VLA) models without requiring expensive fine-tuning. However, existing TTS approaches typically rely on training external verifiers or are strictly limited to autoregressive action decoders. To address these limitations, we introduce Likelihood-Based Visual Prompting (LVP), a training-free, verifier-free test-time scaling framework and reveal that generalist VLA policies can serve as their o"
+  },
+  {
+    "id": 164,
+    "source": "arXiv cs.AI",
+    "title": "LEAH: Jointly Training LLM Agents to Act and Revise Their Harness",
+    "summary": "Large language model (LLM) agents rely on a harness that structures their context and mediates their interactions with tools and the environment. A useful harness must fit what the model can already do and adapt to what the task requires at each step. Most existing approaches fall short on both counts: they optimize either the model or the harness while holding the other fixed, and the resulting harness applies the same guidance throughout a task. We propose LEAH, which jointly trains an agent t"
+  },
+  {
+    "id": 163,
+    "source": "Product Hunt",
+    "title": "Koji",
+    "summary": "<p>\n            Talk to 100 customers this week without booking one call\n          </p>\n          <p>\n            <a href=\"https://www.producthunt.com/products/koji-ai-native-research-platform?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a>\n            |\n            <a href=\"https://www.producthunt.com/r/p/1349448?app_id=339\">Link</a>\n          </p>"
+  },
+  {
+    "id": 162,
+    "source": "Hacker News (front page)",
+    "title": "Tell HN: Upvote interesting stories on /newest",
+    "summary": "<p>Friendly reminder: You can influence what appears on the HN frontpage.<p>Use the \"upvote\" triangle button next to any story to boost its points. The /newest page is the best place to catch stories early.<p>[0] <a href=\"https://news.ycombinator.com/newest\">https://news.ycombinator.com/newest</a><p>There are no \"downvote\" buttons on stories, but you can promote content that you personally prefer.<p>If there are no interesting stories on /newest, consider sharing some on /submit.<p>[1] <a href=\""
+  },
+  {
+    "id": 161,
+    "source": "Hacker News (front page)",
+    "title": "Ask HN: AI Labs, are there adults in the room?",
+    "summary": "<p>Obviously it's getting harder to know what's true and what's just hype/marketing/fud etc ... but worrying signals keep flashing.<p>I'm not even talking about the constant barrage of massive hacks across the world, but i'm focusing on what (the hell) is going on at the labs.<p>Ex:<p>- \"Executives at OpenAI & Meta are reportedly hiring \"witches,\" astrologers, & psychics for business guidance amid the AI race.\"<p>https://x.com/Polymarket/status/2135483129083359506<p>- AI Researchers and CEOs Bun"
+  }
+]
